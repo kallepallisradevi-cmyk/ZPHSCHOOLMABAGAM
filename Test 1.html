@@ -4,37 +4,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SSC Life Processes Quiz</title>
+<title>SSC Life Processes - Test 1</title>
 <style>
-body{font-family:Arial;background:#f1f5ff;margin:0;padding:20px;color:#17213b}
-main{max-width:520px;margin:25px auto;background:white;padding:22px;border-radius:18px;box-shadow:0 5px 20px #0002}
+body{font-family:Arial;background:#f1f5ff;margin:0;padding:16px;color:#17213b}
+main{max-width:520px;margin:20px auto;background:white;padding:22px;border-radius:18px;box-shadow:0 5px 20px #0002}
 h2{text-align:center;color:#1746a2}
-#question{font-size:20px;margin-top:25px}
-.option{display:block;width:100%;padding:14px;margin:10px 0;background:#fff;border:2px solid #d5dcec;border-radius:10px;text-align:left;font-size:16px}
+#question{font-size:20px;margin-top:24px}
+.option{display:block;width:100%;padding:14px;margin:10px 0;background:white;border:2px solid #d5dcec;border-radius:10px;text-align:left;font-size:16px}
 .option.selected{background:#e4edff;border-color:#245bd1}
-button.primary{width:100%;padding:14px;background:#1746a2;color:white;border:0;border-radius:10px;font-size:17px;margin-top:15px}
+.primary{width:100%;padding:14px;background:#1746a2;color:white;border:0;border-radius:10px;font-size:17px;margin-top:15px}
 button:disabled{opacity:.5}
 #result{text-align:center}
 .score{font-size:40px;color:#1746a2;font-weight:bold}
+.review-item{text-align:left;padding:12px;margin:12px 0;border:1px solid #d5dcec;border-radius:10px}
+.correct{color:green}
+.wrong{color:#d22}
 </style>
 </head>
 <body>
 <main>
 <h2>SSC Science – Life Processes</h2>
-<p style="text-align:center">10 Questions | 10 Marks</p>
+<p style="text-align:center">Test 1 | 10 Questions | 10 Marks</p>
+
 <div id="quiz">
 <p id="count"></p>
 <div id="question"></div>
 <div id="options"></div>
 <button class="primary" id="next" disabled>Next Question</button>
 </div>
+
 <div id="result" hidden>
-<h2>Quiz Completed!</h2>
+<h2>Test Completed!</h2>
 <div class="score" id="score"></div>
 <p id="message"></p>
-<button class="primary" onclick="restart()">Retake Quiz</button>
+<h3>Answer Review</h3>
+<div id="review"></div>
+<button class="primary" onclick="restart()">Retake Test</button>
 </div>
 </main>
+
 <script>
 const questions=[
 ["Which process provides energy to living organisms?",["Nutrition","Respiration","Excretion","Transportation"],1],
@@ -48,39 +56,99 @@ const questions=[
 ["Where does gas exchange take place in the lungs?",["Trachea","Bronchi","Alveoli","Diaphragm"],2],
 ["Which process breaks down glucose to release energy in the absence of oxygen?",["Aerobic respiration","Anaerobic respiration","Photosynthesis","Transpiration"],1]
 ];
-let n=0,chosen=-1,marks=0;
-const q=document.getElementById("question"),opts=document.getElementById("options"),next=document.getElementById("next");
+
+let n=0,chosen=-1,marks=0,answers=[];
+
+const q=document.getElementById("question");
+const opts=document.getElementById("options");
+const next=document.getElementById("next");
+
 function show(){
- chosen=-1;next.disabled=true;
+ chosen=-1;
+ next.disabled=true;
  document.getElementById("count").textContent="Question "+(n+1)+" of 10";
- q.textContent=questions[n][0];opts.innerHTML="";
+ q.textContent=questions[n][0];
+ opts.innerHTML="";
+
  questions[n][1].forEach((v,i)=>{
- let b=document.createElement("button");b.className="option";
- b.textContent=String.fromCharCode(65+i)+". "+v;
- b.onclick=()=>{chosen=i;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");next.disabled=false};
- opts.appendChild(b);
+  const b=document.createElement("button");
+  b.className="option";
+  b.textContent=String.fromCharCode(65+i)+". "+v;
+  b.onclick=()=>{
+   chosen=i;
+   opts.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));
+   b.classList.add("selected");
+   next.disabled=false;
+  };
+  opts.appendChild(b);
  });
+
  next.textContent=n===9?"Submit Quiz":"Next Question";
 }
+
 next.onclick=()=>{
  if(chosen<0)return;
+
+ answers.push(chosen);
  if(chosen===questions[n][2])marks++;
  n++;
- if(n<10)show();
- else{
- document.getElementById("quiz").hidden=true;
- document.getElementById("result").hidden=false;
- document.getElementById("score").textContent=marks+"/10";
- document.getElementById("message").textContent="Well done! Keep practising.";
+
+ if(n<10){
+  show();
+ }else{
+  document.getElementById("quiz").hidden=true;
+  document.getElementById("result").hidden=false;
+  document.getElementById("score").textContent=marks+"/10";
+  document.getElementById("message").textContent="Your Test 1 Result";
+  showReview();
  }
 };
+
+function showReview(){
+ const review=document.getElementById("review");
+ review.innerHTML="";
+
+ questions.forEach((item,i)=>{
+  const correct=answers[i]===item[2];
+  const box=document.createElement("div");
+  box.className="review-item";
+
+  const heading=document.createElement("b");
+  heading.textContent="Q"+(i+1)+". "+item[0];
+  box.appendChild(heading);
+
+  const status=document.createElement("p");
+  status.className=correct?"correct":"wrong";
+  status.textContent=correct?"✓ Correct":"✗ Wrong";
+  box.appendChild(status);
+
+  const yours=document.createElement("p");
+  yours.textContent="Your answer: "+String.fromCharCode(65+answers[i])+". "+item[1][answers[i]];
+  box.appendChild(yours);
+
+  if(!correct){
+   const right=document.createElement("p");
+   right.className="correct";
+   right.textContent="Correct answer: "+String.fromCharCode(65+item[2])+". "+item[1][item[2]];
+   box.appendChild(right);
+  }
+
+  review.appendChild(box);
+ });
+}
+
 function restart(){
- n=0;marks=0;
+ n=0;
+ chosen=-1;
+ marks=0;
+ answers=[];
  document.getElementById("quiz").hidden=false;
  document.getElementById("result").hidden=true;
  show();
 }
+
 show();
 </script>
 </body>
 </html>
+
