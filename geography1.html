@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSC Geography Test 1</title>
+<style>
+*{box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:#f1f5ff;
+  color:#243047;
+  margin:0;
+  padding:15px;
+}
+.container{
+  max-width:700px;
+  margin:20px auto;
+  background:white;
+  padding:22px;
+  border-radius:14px;
+  box-shadow:0 3px 12px #0001;
+}
+h1{text-align:center;color:#153e90}
+.subtitle{text-align:center;color:#64748b}
+.progress{
+  height:9px;
+  background:#e2e8f0;
+  border-radius:10px;
+  overflow:hidden;
+  margin:20px 0;
+}
+#progressBar{
+  height:100%;
+  width:0%;
+  background:#2878d0;
+}
+.question{
+  font-size:19px;
+  font-weight:bold;
+  margin:20px 0;
+}
+.option{
+  display:block;
+  padding:13px;
+  margin:10px 0;
+  border:1px solid #cbd5e1;
+  border-radius:9px;
+  cursor:pointer;
+}
+.option:has(input:checked){
+  background:#e0edff;
+  border-color:#2878d0;
+}
+button{
+  background:#2878d0;
+  color:white;
+  border:0;
+  padding:12px 20px;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+  margin:8px 5px 0 0;
+}
+button:hover{background:#153e90}
+#result{margin-top:22px}
+.review{
+  background:#f8fafc;
+  padding:13px;
+  border-radius:9px;
+  margin:12px 0;
+}
+.correct{color:#15803d;font-weight:bold}
+.wrong{color:#dc2626;font-weight:bold}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🌍 SSC Geography Quiz</h1>
+<p class="subtitle">Chapter 1 – Resources and Development</p>
+<p class="subtitle">10 Questions | 10 Marks</p>
+
+<div class="progress">
+  <div id="progressBar"></div>
+</div>
+
+<div id="quiz"></div>
+
+<button id="nextBtn" onclick="nextQuestion()">Next Question</button>
+<button id="submitBtn" onclick="submitQuiz()" style="display:none">
+Submit Test
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+const questions = [
+{
+q:"1. What is a resource?",
+o:[
+"Anything available in the environment that can satisfy human needs",
+"Only money",
+"Only machines",
+"Only forests"
+],
+a:0,
+e:"A resource is anything available in the environment that can satisfy human needs."
+},
+{
+q:"2. Which of the following is a renewable resource?",
+o:["Coal","Petroleum","Solar energy","Natural gas"],
+a:2,
+e:"Solar energy is renewable because it is naturally replenished."
+},
+{
+q:"3. Which resource is formed over millions of years?",
+o:["Wind","Coal","Sunlight","Water"],
+a:1,
+e:"Coal is a fossil fuel formed over millions of years."
+},
+{
+q:"4. What is an important cause of land degradation?",
+o:["Afforestation","Overgrazing","Rainwater harvesting","Terrace farming"],
+a:1,
+e:"Overgrazing is an important cause of land degradation."
+},
+{
+q:"5. Which soil is ideal for growing cotton?",
+o:["Black soil","Desert soil","Mountain soil","Laterite soil"],
+a:0,
+e:"Black soil is suitable for cotton cultivation."
+},
+{
+q:"6. Which soil is also known as regur soil?",
+o:["Alluvial soil","Black soil","Red soil","Laterite soil"],
+a:1,
+e:"Black soil is also called regur soil."
+},
+{
+q:"7. Which is a method of soil conservation?",
+o:["Deforestation","Overgrazing","Contour ploughing","Mining"],
+a:2,
+e:"Contour ploughing helps reduce soil erosion."
+},
+{
+q:"8. Which soil is widely found in the Northern Plains of India?",
+o:["Black soil","Alluvial soil","Laterite soil","Arid soil"],
+a:1,
+e:"Alluvial soil is widely found in the Northern Plains."
+},
+{
+q:"9. What is sustainable development?",
+o:[
+"Using all resources quickly",
+"Meeting present needs without harming future generations",
+"Stopping all development",
+"Using only minerals"
+],
+a:1,
+e:"Sustainable development meets present needs while protecting future generations."
+},
+{
+q:"10. Which of the following is a human-made resource?",
+o:["Rivers","Forests","Roads","Mountains"],
+a:2,
+e:"Roads are human-made resources created using human skills and technology."
+}
+];
+
+let current=0;
+let answers=Array(questions.length).fill(null);
+
+function showQuestion(){
+ const q=questions[current];
+ let html=`<div class="question">${q.q}</div>`;
+ q.o.forEach((option,i)=>{
+  html+=`
+  <label class="option">
+  <input type="radio" name="answer" value="${i}"
+  ${answers[current]===i?"checked":""}>
+  ${String.fromCharCode(65+i)}. ${option}
+  </label>`;
+ });
+ document.getElementById("quiz").innerHTML=html;
+ document.getElementById("progressBar").style.width=
+ ((current+1)/questions.length*100)+"%";
+
+ document.getElementById("nextBtn").style.display=
+ current===questions.length-1?"none":"inline-block";
+
+ document.getElementById("submitBtn").style.display=
+ current===questions.length-1?"inline-block":"none";
+}
+
+function saveAnswer(){
+ const selected=document.querySelector('input[name="answer"]:checked');
+ if(selected) answers[current]=Number(selected.value);
+}
+
+function nextQuestion(){
+ saveAnswer();
+ if(answers[current]===null){
+  alert("Please select an answer.");
+  return;
+ }
+ current++;
+ showQuestion();
+}
+
+function submitQuiz(){
+ saveAnswer();
+ if(answers[current]===null){
+  alert("Please select an answer.");
+  return;
+ }
+
+ let score=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===q.a) score++;
+ });
+
+ let html=`
+ <h2>Test Result</h2>
+ <h2 style="color:#153e90">Your Score: ${score}/10</h2>
+ <p>Correct Answers: ${score}</p>
+ <p>Wrong Answers: ${10-score}</p>
+ <h3>Answer Review</h3>
+ `;
+
+ questions.forEach((q,i)=>{
+  const correct=answers[i]===q.a;
+  html+=`
+  <div class="review">
+   <strong>${q.q}</strong><br><br>
+   Your Answer:
+   <span class="${correct?'correct':'wrong'}">
+   ${answers[i]===null?"Not answered":
+   String.fromCharCode(65+answers[i])+". "+q.o[answers[i]]}
+   </span><br>
+   Correct Answer:
+   <span class="correct">
+   ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}
+   </span><br><br>
+   <b>${correct?"Correct!":"Wrong!"}</b><br>
+   Explanation: ${q.e}
+  </div>`;
+ });
+
+ html+=`
+ <button onclick="location.reload()">Retake Test</button>
+ <button onclick="location.href='index.html'">Home</button>
+ `;
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("nextBtn").style.display="none";
+ document.getElementById("submitBtn").style.display="none";
+ document.querySelector(".progress").style.display="none";
+ document.getElementById("result").innerHTML=html;
+}
+
+showQuestion();
+</script>
+</body>
+</html>
