@@ -3,76 +3,102 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZPH SCHOOL MABGAM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZPH SCHOOL MABGAM - Learning Website</title>
 
 <style>
-*{
-  box-sizing:border-box;
+* {
+    box-sizing: border-box;
 }
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f1f5fb;
-  color:#17213b;
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5ff;
+    color: #243047;
 }
-header{
-  background:linear-gradient(135deg,#123d79,#2563eb);
-  color:white;
-  text-align:center;
-  padding:40px 20px;
+
+header {
+    background: linear-gradient(135deg, #153e90, #2878d0);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
 }
-header .icon{
-  font-size:50px;
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
 }
-header h1{
-  margin:12px 0;
-  font-size:29px;
+
+header p {
+    margin: 10px 0 0;
+    font-size: 17px;
 }
-header p{
-  color:#e1eaff;
+
+.tagline {
+    margin-top: 12px;
+    font-size: 14px;
 }
-main{
-  max-width:700px;
-  margin:25px auto;
-  padding:15px;
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
 }
-.section-title{
-  text-align:center;
-  color:#1746a2;
-  margin-top:30px;
+
+.section-title {
+    margin-top: 25px;
+    color: #153e90;
+    border-left: 5px solid #2878d0;
+    padding-left: 12px;
 }
-.card{
-  background:white;
-  padding:22px;
-  margin:16px 0;
-  border-radius:16px;
-  box-shadow:0 3px 12px #0001;
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
 }
-.card h3{
-  margin-top:0;
+
+.card h3 {
+    margin-top: 0;
+    color: #153e90;
 }
-.card p{
-  color:#66718a;
+
+.card p {
+    color: #64748b;
 }
-a{
-  display:block;
-  text-align:center;
-  background:#1746a2;
-  color:white;
-  text-decoration:none;
-  padding:14px;
-  border-radius:10px;
-  font-weight:bold;
+
+.card a {
+    display: inline-block;
+    background: #2878d0;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
 }
-.maths a{
-  background:#168044;
+
+.card a:hover {
+    background: #153e90;
 }
-footer{
-  text-align:center;
-  padding:25px;
-  color:#66718a;
-  font-size:14px;
+
+.science {
+    border-left: 5px solid #16a34a;
+}
+
+.maths {
+    border-left: 5px solid #f59e0b;
+}
+
+footer {
+    background: #153e90;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 35px;
 }
 </style>
 </head>
@@ -80,49 +106,49 @@ footer{
 <body>
 
 <header>
-<div class="icon">🎓</div>
-<h1>ZPH SCHOOL MABGAM</h1>
-<h2>LEARNING WEBSITE</h2>
-<p>Learn • Practice • Succeed</p>
+    <h1>ZPH SCHOOL MABGAM</h1>
+    <p>LEARNING WEBSITE</p>
+    <div class="tagline">Learn • Practice • Succeed</div>
 </header>
 
-<main>
+<div class="container">
 
-<h2 class="section-title">🔬 SCIENCE</h2>
-<p style="text-align:center">
-Chapter 5 – Life Processes
-</p>
+    <h2 class="section-title">📘 Science</h2>
 
-<div class="card">
-<h3>Science – Test 1</h3>
-<p>10 Questions | 10 Marks</p>
-<a href="Test%201.html">Start Test 1</a>
+    <div class="card science">
+        <h3>Life Processes – Test 1</h3>
+        <p>10 Questions | 10 Marks</p>
+        <a href="Test%201.html">Start Science Test 1</a>
+    </div>
+
+    <div class="card science">
+        <h3>Life Processes – Test 2</h3>
+        <p>10 Questions | 10 Marks</p>
+        <a href="test2.html">Start Science Test 2</a>
+    </div>
+
+    <h2 class="section-title">📐 Mathematics</h2>
+
+    <div class="card maths">
+        <h3>Chapter 1 – Real Numbers – Test 1</h3>
+        <p>10 Questions | 10 Marks</p>
+        <a href="maths1.html">Start Maths Test 1</a>
+    </div>
+
+    <div class="card maths">
+        <h3>Chapter 1 – Real Numbers – Test 2</h3>
+        <p>10 Questions | 10 Marks</p>
+        <a href="maths2.html">Start Maths Test 2</a>
+    </div>
+
 </div>
-
-<div class="card">
-<h3>Science – Test 2</h3>
-<p>10 Questions | 10 Marks</p>
-<a href="test2.html">Start Test 2</a>
-</div>
-
-<h2 class="section-title">📐 MATHEMATICS</h2>
-<p style="text-align:center">
-Chapter 1 – Real Numbers
-</p>
-
-<div class="card maths">
-<h3>Maths – Test 1</h3>
-<p>10 Questions | 10 Marks</p>
-<a href="maths1.html">Start Maths Test 1</a>
-</div>
-
-</main>
 
 <footer>
-<h3>ZPH SCHOOL MABGAM</h3>
-<p>Learning Today, Leading Tomorrow</p>
-<p>Keep Learning • Keep Growing</p>
+    <h3>ZPH SCHOOL MABGAM</h3>
+    <p>Learning Website</p>
+    <p>Learn • Practice • Succeed</p>
 </footer>
 
 </body>
 </html>
+
