@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSC Maths Test 2</title>
+<style>
+body{font-family:Arial;background:#eef2f7;margin:0;padding:15px}
+.container{max-width:650px;margin:20px auto;background:white;padding:22px;border-radius:15px;box-shadow:0 3px 15px #0002}
+h1{text-align:center;color:#174ea6}
+.subtitle{text-align:center;color:#555}
+#progress{text-align:center;color:#555}
+#question{font-size:19px;font-weight:bold;margin:25px 0}
+.option{display:block;padding:14px;margin:10px 0;border:1px solid #ccc;border-radius:9px;cursor:pointer}
+.option:has(input:checked){background:#e0ecff;border-color:#2563eb}
+.option input{margin-right:10px}
+button{width:100%;padding:14px;margin-top:15px;background:#2563eb;color:white;border:0;border-radius:9px;font-size:17px;cursor:pointer}
+button:disabled{background:#999}
+.hidden{display:none}
+.review-item{padding:14px;margin:14px 0;border-radius:10px;background:#f8fafc;border:1px solid #ddd}
+.correct{color:green;font-weight:bold}
+.wrong{color:#d00000;font-weight:bold}
+.score{text-align:center;font-size:25px;color:#174ea6;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>SSC Maths Quiz</h1>
+<p class="subtitle">Chapter 1 – Real Numbers</p>
+<p class="subtitle">Practice Test 2 | 10 Questions | 10 Marks</p>
+
+<div id="quiz">
+<p id="progress"></p>
+<div id="question"></div>
+<div id="options"></div>
+<button id="nextBtn" onclick="nextQuestion()" disabled>Next Question</button>
+</div>
+
+<div id="result" class="hidden">
+<h2 style="text-align:center">Test Completed!</h2>
+<div id="score" class="score"></div>
+<p id="message" style="text-align:center"></p>
+<h3>Answer Review</h3>
+<div id="review"></div>
+<button onclick="restartQuiz()">Retake Test</button>
+<button onclick="location.href='index.html'">Home</button>
+</div>
+</div>
+
+<script>
+const questions = [
+{
+q:"What is the HCF of 96 and 404?",
+o:["2","4","8","12"],
+a:1,
+e:"Using Euclid's algorithm, the HCF of 96 and 404 is 4."
+},
+{
+q:"Which of the following is a composite number?",
+o:["13","17","19","21"],
+a:3,
+e:"21 = 3 × 7, so it is a composite number."
+},
+{
+q:"The decimal expansion of 7/80 is:",
+o:["0.875","0.0875","0.00875","0.75"],
+a:1,
+e:"7 ÷ 80 = 0.0875."
+},
+{
+q:"If p is a prime number, how many positive factors does p have?",
+o:["1","2","3","4"],
+a:1,
+e:"A prime number has exactly two positive factors: 1 and itself."
+},
+{
+q:"Which pair of numbers is co-prime?",
+o:["8 and 12","9 and 15","8 and 15","12 and 18"],
+a:2,
+e:"The HCF of 8 and 15 is 1. Therefore, they are co-prime."
+},
+{
+q:"What is the LCM of 12 and 15?",
+o:["30","45","60","90"],
+a:2,
+e:"12 = 2² × 3 and 15 = 3 × 5. LCM = 2² × 3 × 5 = 60."
+},
+{
+q:"The decimal expansion of 1/7 is:",
+o:["Terminating","Non-terminating repeating","Non-terminating non-repeating","A whole number"],
+a:1,
+e:"1/7 = 0.142857142857... It is non-terminating repeating."
+},
+{
+q:"Which of the following is NOT a prime factor of 90?",
+o:["2","3","5","7"],
+a:3,
+e:"90 = 2 × 3² × 5. The number 7 is not a prime factor."
+},
+{
+q:"If HCF of two numbers is 5 and their product is 150, what is their LCM?",
+o:["15","20","30","35"],
+a:2,
+e:"HCF × LCM = Product. LCM = 150 ÷ 5 = 30."
+},
+{
+q:"Which number is divisible by both 2 and 5?",
+o:["125","230","333","417"],
+a:1,
+e:"A number divisible by both 2 and 5 ends in 0. So 230 is correct."
+}
+];
+
+let current=0;
+let answers=new Array(questions.length).fill(null);
+
+function showQuestion(){
+ const q=questions[current];
+ document.getElementById("progress").textContent=
+ "Question "+(current+1)+" of "+questions.length;
+ document.getElementById("question").textContent=
+ (current+1)+". "+q.q;
+
+ const options=document.getElementById("options");
+ options.innerHTML="";
+
+ q.o.forEach((option,index)=>{
+  const label=document.createElement("label");
+  label.className="option";
+  const radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="answer";
+  radio.value=index;
+  radio.onchange=()=>{
+   answers[current]=index;
+   document.getElementById("nextBtn").disabled=false;
+  };
+  label.appendChild(radio);
+  label.appendChild(document.createTextNode(option));
+  options.appendChild(label);
+ });
+
+ document.getElementById("nextBtn").textContent=
+ current===questions.length-1?"Submit Test":"Next Question";
+ document.getElementById("nextBtn").disabled=true;
+}
+
+function nextQuestion(){
+ if(answers[current]===null)return;
+ if(current<questions.length-1){
+  current++;
+  showQuestion();
+ }else{
+  showResult();
+ }
+}
+
+function showResult(){
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+
+ let score=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===q.a)score++;
+ });
+
+ document.getElementById("score").textContent=
+ "Your Score: "+score+" / "+questions.length;
+
+ document.getElementById("message").textContent=
+ score===10?"Excellent! All answers are correct!":
+ score>=7?"Very Good! Keep practising!":
+ score>=4?"Good effort! Try again!":
+ "Keep practising. You can improve!";
+
+ const review=document.getElementById("review");
+ review.innerHTML="";
+
+ questions.forEach((q,i)=>{
+  const isCorrect=answers[i]===q.a;
+  const item=document.createElement("div");
+  item.className="review-item";
+
+  const heading=document.createElement("p");
+  heading.textContent=(i+1)+". "+q.q;
+  item.appendChild(heading);
+
+  const status=document.createElement("p");
+  status.className=isCorrect?"correct":"wrong";
+  status.textContent=isCorrect?"✓ CORRECT":"✗ WRONG";
+  item.appendChild(status);
+
+  const selected=document.createElement("p");
+  selected.textContent="Your Answer: "+
+  (answers[i]===null?"Not answered":q.o[answers[i]]);
+  item.appendChild(selected);
+
+  const correct=document.createElement("p");
+  correct.className="correct";
+  correct.textContent="Correct Answer: "+q.o[q.a];
+  item.appendChild(correct);
+
+  const explanation=document.createElement("p");
+  explanation.textContent="Explanation: "+q.e;
+  item.appendChild(explanation);
+
+  review.appendChild(item);
+ });
+}
+
+function restartQuiz(){
+ current=0;
+ answers=new Array(questions.length).fill(null);
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ showQuestion();
+}
+
+showQuestion();
+</script>
+</body>
+</html>
