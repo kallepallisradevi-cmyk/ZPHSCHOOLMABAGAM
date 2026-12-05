@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSC Maths Test 3</title>
+<style>
+*{box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#f1f5ff;
+ color:#243047;
+ margin:0;
+ padding:15px;
+}
+.container{
+ max-width:700px;
+ margin:20px auto;
+ background:white;
+ padding:22px;
+ border-radius:14px;
+ box-shadow:0 3px 12px #0001;
+}
+h1{text-align:center;color:#153e90}
+.subtitle{text-align:center;color:#64748b}
+.progress{
+ height:9px;
+ background:#e2e8f0;
+ border-radius:10px;
+ overflow:hidden;
+ margin:20px 0;
+}
+#progressBar{
+ height:100%;
+ width:0%;
+ background:#2878d0;
+}
+.question{
+ font-size:19px;
+ font-weight:bold;
+ margin:20px 0;
+}
+.option{
+ display:block;
+ padding:13px;
+ margin:10px 0;
+ border:1px solid #cbd5e1;
+ border-radius:9px;
+ cursor:pointer;
+}
+.option:has(input:checked){
+ background:#e0edff;
+ border-color:#2878d0;
+}
+button{
+ background:#2878d0;
+ color:white;
+ border:0;
+ padding:12px 20px;
+ border-radius:8px;
+ font-size:16px;
+ cursor:pointer;
+ margin:8px 5px 0 0;
+}
+button:hover{background:#153e90}
+#result{margin-top:22px}
+.review{
+ background:#f8fafc;
+ padding:13px;
+ border-radius:9px;
+ margin:12px 0;
+}
+.correct{color:#15803d;font-weight:bold}
+.wrong{color:#dc2626;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>📐 SSC Maths Quiz</h1>
+<p class="subtitle">Chapter 1 – Real Numbers</p>
+<p class="subtitle">Test 3 | 10 Questions | 10 Marks</p>
+
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+
+<div id="quiz"></div>
+
+<button id="nextBtn" onclick="nextQuestion()">Next Question</button>
+<button id="submitBtn" onclick="submitQuiz()" style="display:none">
+Submit Test
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+const questions = [
+
+{
+q:"1. Find the HCF of 135 and 225.",
+o:["15","25","45","75"],
+a:2,
+e:"Using Euclid's algorithm: 225 = 135 × 1 + 90; 135 = 90 × 1 + 45; 90 = 45 × 2. Therefore HCF = 45."
+},
+
+{
+q:"2. Find the LCM of 18 and 24.",
+o:["48","60","72","96"],
+a:2,
+e:"18 = 2 × 3² and 24 = 2³ × 3. LCM = 2³ × 3² = 72."
+},
+
+{
+q:"3. How many distinct prime factors does 360 have?",
+o:["2","3","4","5"],
+a:1,
+e:"360 = 2³ × 3² × 5. Its distinct prime factors are 2, 3 and 5. So the count is 3."
+},
+
+{
+q:"4. Which is the prime factorisation of 156?",
+o:["2² × 3 × 13","2 × 3² × 13","2² × 3² × 13","2 × 3 × 13"],
+a:0,
+e:"156 = 2 × 78 = 2 × 2 × 39 = 2² × 3 × 13."
+},
+
+{
+q:"5. Which fraction has a terminating decimal expansion?",
+o:["7/30","11/40","13/21","5/27"],
+a:1,
+e:"11/40 has denominator 40 = 2³ × 5. Its decimal expansion terminates."
+},
+
+{
+q:"6. What is the decimal form of 7/250?",
+o:["0.28","0.028","0.0028","0.28̅"],
+a:1,
+e:"7 ÷ 250 = 0.028."
+},
+
+{
+q:"7. Find the HCF of 65 and 117.",
+o:["5","9","13","17"],
+a:2,
+e:"117 = 65 × 1 + 52; 65 = 52 × 1 + 13; 52 = 13 × 4. Therefore HCF = 13."
+},
+
+{
+q:"8. If the HCF of two numbers is 8 and their LCM is 96, what is their product?",
+o:["384","648","768","864"],
+a:2,
+e:"Product of two positive integers = HCF × LCM = 8 × 96 = 768."
+},
+
+{
+q:"9. If √5 is irrational, which expression is irrational?",
+o:["√5 × √5","√5 - √5","3 + √5","0 × √5"],
+a:2,
+e:"3 + √5 is irrational. If it were rational, subtracting 3 would make √5 rational, which is a contradiction."
+},
+
+{
+q:"10. Which statement about the prime factorisation of a composite number is correct?",
+o:[
+"It is unique apart from the order of factors",
+"It always contains exactly two prime factors",
+"It changes whenever the factors are rearranged",
+"It contains only even prime numbers"
+],
+a:0,
+e:"The Fundamental Theorem of Arithmetic states that every composite number has a unique prime factorisation apart from the order of factors."
+}
+
+];
+
+let current=0;
+let answers=Array(questions.length).fill(null);
+
+function showQuestion(){
+ const q=questions[current];
+
+ let html=`<div class="question">${q.q}</div>`;
+
+ q.o.forEach((option,i)=>{
+  html+=`
+  <label class="option">
+  <input type="radio" name="answer" value="${i}"
+  ${answers[current]===i?"checked":""}>
+  ${String.fromCharCode(65+i)}. ${option}
+  </label>`;
+ });
+
+ document.getElementById("quiz").innerHTML=html;
+
+ document.getElementById("progressBar").style.width=
+ ((current+1)/questions.length*100)+"%";
+
+ document.getElementById("nextBtn").style.display=
+ current===questions.length-1?"none":"inline-block";
+
+ document.getElementById("submitBtn").style.display=
+ current===questions.length-1?"inline-block":"none";
+}
+
+function saveAnswer(){
+ const selected=document.querySelector(
+ 'input[name="answer"]:checked'
+ );
+ if(selected){
+  answers[current]=Number(selected.value);
+ }
+}
+
+function nextQuestion(){
+ saveAnswer();
+
+ if(answers[current]===null){
+  alert("Please select an answer.");
+  return;
+ }
+
+ current++;
+ showQuestion();
+}
+
+function submitQuiz(){
+ saveAnswer();
+
+ if(answers[current]===null){
+  alert("Please select an answer.");
+  return;
+ }
+
+ let score=0;
+
+ questions.forEach((q,i)=>{
+  if(answers[i]===q.a) score++;
+ });
+
+ let html=`
+ <h2>Test Result</h2>
+ <h2 style="color:#153e90">Your Score: ${score}/10</h2>
+ <p>Correct Answers: ${score}</p>
+ <p>Wrong Answers: ${10-score}</p>
+ <h3>Answer Review</h3>
+ `;
+
+ questions.forEach((q,i)=>{
+  const correct=answers[i]===q.a;
+
+  html+=`
+  <div class="review">
+  <strong>${q.q}</strong><br><br>
+
+  Your Answer:
+  <span class="${correct?'correct':'wrong'}">
+  ${String.fromCharCode(65+answers[i])}. ${q.o[answers[i]]}
+  </span><br>
+
+  Correct Answer:
+  <span class="correct">
+  ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}
+  </span><br><br>
+
+  <b>${correct?"Correct!":"Wrong!"}</b><br>
+  Explanation: ${q.e}
+  </div>`;
+ });
+
+ html+=`
+ <button onclick="location.reload()">Retake Test</button>
+ <button onclick="location.href='index.html'">Home</button>
+ `;
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("nextBtn").style.display="none";
+ document.getElementById("submitBtn").style.display="none";
+ document.querySelector(".progress").style.display="none";
+ document.getElementById("result").innerHTML=html;
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
