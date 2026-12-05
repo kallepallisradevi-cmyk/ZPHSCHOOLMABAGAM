@@ -1,1 +1,230 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSC Maths Test 1</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:15px}
+.container{max-width:650px;margin:20px auto;background:white;padding:22px;border-radius:15px;box-shadow:0 3px 15px #0002}
+h1{text-align:center;color:#174ea6}
+.subtitle{text-align:center;color:#555}
+#progress{text-align:center;color:#555}
+#question{font-size:19px;font-weight:bold;margin:25px 0}
+.option{display:block;padding:14px;margin:10px 0;border:1px solid #ccc;border-radius:9px;cursor:pointer}
+.option:has(input:checked){background:#e0ecff;border-color:#2563eb}
+.option input{margin-right:10px}
+button{width:100%;padding:14px;margin-top:15px;background:#2563eb;color:white;border:0;border-radius:9px;font-size:17px;cursor:pointer}
+.hidden{display:none}
+.review-item{padding:14px;margin:14px 0;border-radius:10px;background:#f8fafc;border:1px solid #ddd}
+.correct{color:green;font-weight:bold}
+.wrong{color:#d00000;font-weight:bold}
+.score{text-align:center;font-size:25px;color:#174ea6;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>SSC Maths Quiz</h1>
+<p class="subtitle">Chapter 1 – Real Numbers</p>
+<p class="subtitle">Practice Test 1 | 10 Questions | 10 Marks</p>
+
+<div id="quiz">
+<p id="progress"></p>
+<div id="question"></div>
+<div id="options"></div>
+<button id="nextBtn" onclick="nextQuestion()" disabled>Next Question</button>
+</div>
+
+<div id="result" class="hidden">
+<h2 style="text-align:center">Test Completed!</h2>
+<div id="score" class="score"></div>
+<p id="message" style="text-align:center"></p>
+<h3>Answer Review</h3>
+<div id="review"></div>
+<button onclick="restartQuiz()">Retake Test</button>
+<button onclick="location.href='index.html'">Home</button>
+</div>
+
+</div>
+
+<script>
+const questions = [
+{
+q:"Which of the following is an irrational number?",
+o:["2/3","√2","0.25","5"],
+a:1,
+e:"√2 is irrational because it cannot be expressed as a ratio of two integers."
+},
+{
+q:"What is the HCF of 12 and 18?",
+o:["3","6","9","12"],
+a:1,
+e:"The common factors are 1, 2, 3 and 6. So HCF = 6."
+},
+{
+q:"Which of the following is a prime number?",
+o:["21","27","29","35"],
+a:2,
+e:"29 has only two factors: 1 and 29."
+},
+{
+q:"The decimal expansion of 13/125 is:",
+o:["0.104","0.125","0.013","1.04"],
+a:0,
+e:"13 ÷ 125 = 0.104."
+},
+{
+q:"The HCF of two consecutive positive integers is:",
+o:["0","2","1","The larger number"],
+a:2,
+e:"Two consecutive positive integers always have HCF 1."
+},
+{
+q:"Which fraction has a terminating decimal expansion?",
+o:["7/30","13/40","5/21","11/27"],
+a:1,
+e:"40 = 2³ × 5. Its prime factors are only 2 and 5, so the decimal terminates."
+},
+{
+q:"If HCF = 4 and LCM = 60, what is the product of the two numbers?",
+o:["120","240","60","480"],
+a:1,
+e:"Product of two numbers = HCF × LCM = 4 × 60 = 240."
+},
+{
+q:"The prime factorisation of 36 is:",
+o:["2 × 3","2² × 3²","2 × 3²","2³ × 3"],
+a:1,
+e:"36 = 2 × 2 × 3 × 3 = 2² × 3²."
+},
+{
+q:"Euclid's division lemma is:",
+o:["a = bq + r, 0 ≤ r < b","a = b + q + r","a = br + q","a = q - r"],
+a:0,
+e:"Euclid's division lemma states a = bq + r, where 0 ≤ r < b."
+},
+{
+q:"The product of two irrational numbers is:",
+o:["Always irrational","Always rational","May be rational or irrational","Always zero"],
+a:2,
+e:"For example, √2 × √2 = 2 (rational), but √2 × √3 = √6 (irrational)."
+}
+];
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+
+function showQuestion(){
+ const q = questions[current];
+ document.getElementById("progress").textContent =
+ "Question " + (current+1) + " of " + questions.length;
+
+ document.getElementById("question").textContent =
+ (current+1) + ". " + q.q;
+
+ const options = document.getElementById("options");
+ options.innerHTML = "";
+
+ q.o.forEach((option,index)=>{
+   const label = document.createElement("label");
+   label.className = "option";
+
+   const radio = document.createElement("input");
+   radio.type = "radio";
+   radio.name = "answer";
+   radio.value = index;
+   radio.onchange = ()=>{
+     answers[current] = index;
+     document.getElementById("nextBtn").disabled = false;
+   };
+
+   label.appendChild(radio);
+   label.appendChild(document.createTextNode(option));
+   options.appendChild(label);
+ });
+
+ document.getElementById("nextBtn").textContent =
+ current === questions.length-1 ? "Submit Test" : "Next Question";
+
+ document.getElementById("nextBtn").disabled = true;
+}
+
+function nextQuestion(){
+ if(answers[current] === null) return;
+
+ if(current < questions.length-1){
+   current++;
+   showQuestion();
+ }else{
+   showResult();
+ }
+}
+
+function showResult(){
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+
+ let score = 0;
+ questions.forEach((q,i)=>{
+   if(answers[i] === q.a) score++;
+ });
+
+ document.getElementById("score").textContent =
+ "Your Score: " + score + " / " + questions.length;
+
+ document.getElementById("message").textContent =
+ score === 10 ? "Excellent! All answers are correct!" :
+ score >= 7 ? "Very Good! Keep practising!" :
+ score >= 4 ? "Good effort! Try again to improve!" :
+ "Keep practising. You can do better!";
+
+ const review = document.getElementById("review");
+ review.innerHTML = "";
+
+ questions.forEach((q,i)=>{
+   const isCorrect = answers[i] === q.a;
+   const item = document.createElement("div");
+   item.className = "review-item";
+
+   const heading = document.createElement("p");
+   heading.textContent = (i+1) + ". " + q.q;
+   item.appendChild(heading);
+
+   const status = document.createElement("p");
+   status.className = isCorrect ? "correct" : "wrong";
+   status.textContent = isCorrect ? "✓ CORRECT" : "✗ WRONG";
+   item.appendChild(status);
+
+   const selected = document.createElement("p");
+   selected.textContent = "Your Answer: " +
+     (answers[i] === null ? "Not answered" : q.o[answers[i]]);
+   item.appendChild(selected);
+
+   const correct = document.createElement("p");
+   correct.className = "correct";
+   correct.textContent = "Correct Answer: " + q.o[q.a];
+   item.appendChild(correct);
+
+   const explanation = document.createElement("p");
+   explanation.textContent = "Explanation: " + q.e;
+   item.appendChild(explanation);
+
+   review.appendChild(item);
+ });
+}
+
+function restartQuiz(){
+ current = 0;
+ answers = new Array(questions.length).fill(null);
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ showQuestion();
+}
+
+showQuestion();
+</script>
+</body>
+</html>
+
