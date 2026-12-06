@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZPH SCHOOL - Class 7</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:15px;color:#172033}
+.container{max-width:720px;margin:20px auto;background:white;padding:22px;border-radius:16px;box-shadow:0 4px 18px #0001}
+h1,h2{text-align:center;color:#173b70}
+button{background:#1759a6;color:white;border:0;padding:12px 18px;border-radius:9px;font-size:16px;margin:6px;cursor:pointer}
+button:disabled{background:#aaa}
+select{padding:12px;width:100%;border:1px solid #bbb;border-radius:8px;font-size:16px;margin:8px 0}
+.option{display:block;background:#f0f4fa;padding:13px;margin:10px 0;border-radius:9px;cursor:pointer}
+.option input{margin-right:10px}
+#question{font-size:19px;font-weight:bold;line-height:1.5}
+#progress{color:#555;text-align:center}
+.correct{color:green;font-weight:bold}
+.wrong{color:#c62828;font-weight:bold}
+.review{background:#f5f7fb;padding:14px;margin:12px 0;border-radius:10px;line-height:1.6}
+.hidden{display:none}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>ZPH SCHOOL</h1>
+<h2>7th Class Online Tests</h2>
+
+<div id="setup">
+<label><b>Select Subject</b></label>
+<select id="subject"></select>
+<label><b>Select Test</b></label>
+<select id="test">
+<option value="0">Test 1</option>
+<option value="1">Test 2</option>
+</select>
+<div class="center">
+<button onclick="startTest()">Start Test</button>
+</div>
+</div>
+
+<div id="quiz" class="hidden">
+<p id="progress"></p>
+<p id="question"></p>
+<div id="options"></div>
+<div class="center">
+<button id="next" onclick="nextQuestion()" disabled>Continue</button>
+<button id="submit" onclick="submitTest()" class="hidden">Submit Test</button>
+</div>
+</div>
+
+<div id="result" class="hidden">
+<h2>Test Result</h2>
+<h2 id="score"></h2>
+<p id="message" class="center"></p>
+<h2>Answer Review & Explanations</h2>
+<div id="review"></div>
+<div class="center">
+<button onclick="location.reload()">Back to Tests</button>
+</div>
+</div>
+</div>
+
+<script>
+const subjects = {
+"Telugu": [
+[
+["'అమ్మ' అనే పదం ఏ పదభేదానికి చెందుతుంది?",["నామవాచకం","క్రియ","విశేషణం","అవ్యయం"],0,"'అమ్మ' ఒక వ్యక్తిని సూచిస్తుంది. కాబట్టి ఇది నామవాచకం."],
+["'మంచి బాలుడు' అనే పదబంధంలో విశేషణం ఏది?",["బాలుడు","మంచి","అనే","ఏది"],1,"'మంచి' అనే పదం బాలుడి గుణాన్ని వివరిస్తుంది."],
+["'వెలుగు' పదానికి వ్యతిరేక పదం ఏది?",["కాంతి","చీకటి","ప్రకాశం","దీపం"],1,"వెలుగుకు వ్యతిరేక పదం చీకటి."],
+["'పుస్తకాలు' ఏకవచనం ఏది?",["పుస్తకం","పుస్తకము లు","పుస్తకాలు","పుస్తకములు"],0,"పుస్తకాలు బహువచనం; పుస్తకం ఏకవచనం."],
+["'పరుగెత్తాడు' ఏ పదభేదం?",["నామవాచకం","సర్వనామం","క్రియ","విశేషణం"],2,"పరుగెత్తాడు ఒక పని లేదా చర్యను తెలియజేస్తుంది."],
+["'నేను పాఠశాలకు వెళ్తాను' వాక్యంలో సర్వనామం ఏది?",["పాఠశాలకు","వెళ్తాను","నేను","వాక్యంలో"],2,"'నేను' అనేది వ్యక్తి పేరుకు బదులుగా వాడే సర్వనామం."],
+["'ఆకాశం' పదానికి దగ్గర అర్థం ఏది?",["గగనం","భూమి","సముద్రం","పర్వతం"],0,"గగనం అనేది ఆకాశానికి పర్యాయపదం."],
+["ప్రశ్నార్థక వాక్యం చివర ఏ గుర్తు పెడతారు?",["పూర్ణవిరామం","ప్రశ్నార్థకం","కామా","ఆశ్చర్యార్థకం"],1,"ప్రశ్న అడిగే వాక్యం చివర ప్రశ్నార్థకం (?) పెడతారు."],
+["'పిల్లలు ఆడుతున్నారు' వాక్యంలో క్రియ ఏది?",["పిల్లలు","ఆడుతున్నారు","వాక్యం","ఏది"],1,"ఆడుతున్నారు అనేది జరుగుతున్న చర్యను సూచిస్తుంది."],
+["'ధైర్యం' పదానికి వ్యతిరేక పదం ఏది?",["సాహసం","భయం","బలం","ఆనందం"],1,"ధైర్యానికి వ్యతిరేక భావం భయం."]
+],
+[
+["'పక్షి' బహువచనం ఏది?",["పక్షి","పక్షులు","పక్షిని","పక్షితో"],1,"పక్షి అనే పదానికి బహువచనం పక్షులు."],
+["'అందమైన పువ్వు'లో విశేషణం ఏది?",["పువ్వు","అందమైన","లో","ఏది"],1,"అందమైన అనే పదం పువ్వు లక్షణాన్ని తెలియజేస్తుంది."],
+["'సంతోషం' పదానికి పర్యాయపదం ఏది?",["దుఃఖం","ఆనందం","కోపం","భయం"],1,"సంతోషం, ఆనందం ఒకే అర్థాన్ని ఇస్తాయి."],
+["'వచ్చాడు' ఏ కాలాన్ని సూచిస్తుంది?",["భూతకాలం","వర్తమానకాలం","భవిష్యత్తు","ఏదీ కాదు"],0,"వచ్చాడు అనేది గతంలో జరిగిన పనిని సూచిస్తుంది."],
+["'వారు' ఏ పదభేదం?",["క్రియ","సర్వనామం","విశేషణం","అవ్యయం"],1,"వారు అనేది నామవాచకానికి బదులుగా వాడే సర్వనామం."],
+["'చిన్న' పదానికి వ్యతిరేక పదం ఏది?",["పెద్ద","కొత్త","మంచి","పొడవు"],0,"చిన్నకు వ్యతిరేక పదం పెద్ద."],
+["'రాముడు పుస్తకం చదివాడు' వాక్యంలో కర్త ఎవరు?",["పుస్తకం","చదివాడు","రాముడు","ఎవరు"],2,"పని చేసిన వ్యక్తి రాముడు; కాబట్టి అతడే కర్త."],
+["'నీరు' పదానికి పర్యాయపదం ఏది?",["జలం","అగ్ని","గాలి","నేల"],0,"జలం అనేది నీటికి పర్యాయపదం."],
+["'అయ్యో!' ఏ భావాన్ని సూచిస్తుంది?",["ఆశ్చర్యం లేదా బాధ","ఆజ్ఞ","ప్రశ్న","సాధారణ సమాచారం"],0,"అయ్యో అనే పదం సందర్భాన్ని బట్టి బాధ లేదా ఆశ్చర్యాన్ని తెలియజేస్తుంది."],
+["'నిజం' పదానికి వ్యతిరేక పదం ఏది?",["ధర్మం","అబద్ధం","మంచి","సత్యం"],1,"నిజానికి వ్యతిరేక పదం అబద్ధం."]
+]
+],
+"Hindi": [
+[
+["'लड़का' का बहुवचन क्या है?",["लड़की","लड़के","लड़कों","लड़का"],1,"'लड़का' का सामान्य बहुवचन 'लड़के' है।"],
+["'दिन' का विलोम शब्द क्या है?",["सुबह","रात","समय","दोपहर"],1,"दिन का विलोम रात है।"],
+["'सुंदर' का समानार्थी शब्द कौन सा है?",["खूबसूरत","बुरा","कठिन","धीमा"],0,"सुंदर और खूबसूरत समान अर्थ वाले शब्द हैं।"],
+["'मैं' कौन सा शब्द है?",["संज्ञा","सर्वनाम","क्रिया","विशेषण"],1,"'मैं' बोलने वाले व्यक्ति के लिए सर्वनाम है।"],
+["'खेलना' किसका उदाहरण है?",["क्रिया","संज्ञा","विशेषण","सर्वनाम"],0,"खेलना एक काम को बताता है, इसलिए यह क्रिया है।"],
+["'पुस्तक' का अर्थ क्या है?",["कलम","किताब","घर","पेड़"],1,"पुस्तक का अर्थ किताब है।"],
+["'बड़ा' का विलोम क्या है?",["लंबा","छोटा","ऊँचा","मोटा"],1,"बड़ा का विलोम छोटा है।"],
+["प्रश्न के अंत में कौन सा चिह्न लगता है?",["।","?","! ",","],1,"प्रश्न पूछने के लिए प्रश्नवाचक चिह्न (?) लगाया जाता है।"],
+["'बच्चे पढ़ते हैं' में क्रिया कौन सी है?",["बच्चे","पढ़ते हैं","में","हैं"],1,"पढ़ते हैं पढ़ने की क्रिया बताता है।"],
+["'जल' का समानार्थी शब्द क्या है?",["अग्नि","पानी","हवा","धरती"],1,"जल और पानी का अर्थ एक ही है।"]
+],
+[
+["'ईमानदार' का विलोम क्या है?",["सच्चा","बेईमान","अच्छा","दयालु"],1,"ईमानदार का विलोम बेईमान है।"],
+["'गाय' कौन सा शब्द है?",["संज्ञा","क्रिया","विशेषण","सर्वनाम"],0,"गाय एक जानवर का नाम है, इसलिए संज्ञा है।"],
+["'तेज़' का विलोम क्या है?",["धीमा","जल्दी","चालाक","ऊँचा"],0,"तेज़ का विलोम धीमा है।"],
+["'हम' कौन सा सर्वनाम है?",["पुरुषवाचक","प्रश्नवाचक","निजवाचक","कोई नहीं"],0,"हम बोलने वाले समूह को बताने वाला पुरुषवाचक सर्वनाम है।"],
+["'फूल' का बहुवचन क्या है?",["फूला","फूलों","फूलें","फूल"],1,"सामान्य प्रयोग में 'फूलों' बहुवचन रूप है।"],
+["'मीठा आम' में विशेषण कौन सा है?",["आम","मीठा","में","कोई नहीं"],1,"मीठा आम का गुण बताता है, इसलिए विशेषण है।"],
+["'लड़की गाती है' में क्रिया क्या है?",["लड़की","गाती है","है","में"],1,"गाती है काम को बताता है।"],
+["'सूरज' का समानार्थी शब्द क्या है?",["चंद्रमा","सूर्य","तारा","बादल"],1,"सूर्य, सूरज का समानार्थी शब्द है।"],
+["'अच्छा' का विलोम क्या है?",["सुंदर","बुरा","साफ","सच्चा"],1,"अच्छा का विलोम बुरा है।"],
+["वाक्य के अंत में सामान्यतः कौन सा चिह्न लगता है?",["अल्पविराम","पूर्ण विराम","प्रश्न चिह्न","कोष्ठक"],1,"सामान्य कथन के अंत में पूर्ण विराम लगाया जाता है।"]
+]
+],
+"English": [
+[
+["Choose the correct plural of 'child'.",["Childs","Children","Childes","Childrens"],1,"The plural form of child is children."],
+["Choose the opposite of 'ancient'.",["Old","Modern","Past","Historic"],1,"Modern means belonging to the present time; it is the opposite of ancient."],
+["Which word is a noun?",["Quickly","Beautiful","Teacher","Run"],2,"Teacher names a person, so it is a noun."],
+["Choose the correct verb: She ___ to school every day.",["go","goes","going","gone"],1,"With 'she' in the simple present tense, we use 'goes'."],
+["What is the past tense of 'write'?",["Writed","Written","Wrote","Writing"],2,"The simple past tense of write is wrote."],
+["Choose the correct article: ___ apple.",["A","An","Thee","No article"],1,"We use 'an' before a vowel sound, as in apple."],
+["Which is a pronoun?",["Ravi","They","School","Happy"],1,"They is a pronoun used in place of names."],
+["Choose the synonym of 'happy'.",["Sad","Glad","Angry","Tired"],1,"Glad has a similar meaning to happy."],
+["Choose the correct preposition: The book is ___ the table.",["on","at","by","from"],0,"On shows that the book is resting on the table."],
+["Which sentence is correct?",["He are playing.","He is playing.","He am playing.","He be playing."],1,"He is used with the helping verb 'is'."]
+],
+[
+["What is the opposite of 'brave'?",["Courageous","Fearful","Strong","Bold"],1,"Fearful is the opposite of brave."],
+["Choose the past tense of 'eat'.",["Eated","Ate","Eating","Eaten"],1,"Ate is the simple past tense of eat."],
+["Which word is an adjective?",["Slowly","Run","Bright","Teacher"],2,"Bright describes a quality, so it is an adjective."],
+["Choose the correct pronoun: Rani is kind. ___ helps others.",["He","It","She","They"],2,"She is the correct pronoun for Rani."],
+["Choose the plural of 'mouse'.",["Mouses","Mice","Mousees","Mices"],1,"The plural of mouse is mice."],
+["Which punctuation mark ends a question?",["Full stop","Comma","Question mark","Colon"],2,"A question mark is used at the end of a question."],
+["Choose the correct form: They ___ cricket.",["plays","playing","play","played"],2,"With 'they' in the simple present, use 'play'."],
+["What is the synonym of 'begin'?",["End","Start","Stop","Close"],1,"Start means the same as begin."],
+["Choose the correct article: ___ honest person.",["A","An","Thee","No article"],1,"Honest begins with a vowel sound, so use 'an'."],
+["Which is an adverb?",["Careful","Carefully","Care","Caring"],1,"Carefully describes how an action is done."]
+]
+],
+"Mathematics": [
+[
+["What is (-5) + 8?",["-13","13","3","-3"],2,"Adding 8 to -5 gives 3."],
+["What is 3/4 + 1/4?",["1/2","1","2","3/8"],1,"The denominators are equal: (3+1)/4 = 4/4 = 1."],
+["Find 25% of 200.",["25","40","50","75"],2,"25% means one-fourth. 200 ÷ 4 = 50."],
+["What is the value of 7 × 8?",["54","56","64","48"],1,"7 multiplied by 8 equals 56."],
+["Solve: x + 9 = 15.",["4","5","6","7"],2,"Subtract 9 from both sides: x = 15 - 9 = 6."],
+["How many sides does a hexagon have?",["5","6","7","8"],1,"A hexagon has six sides."],
+["Find the perimeter of a square with side 5 cm.",["10 cm","15 cm","20 cm","25 cm"],2,"Perimeter of a square = 4 × side = 4 × 5 = 20 cm."],
+["What is 2³?",["6","8","9","12"],1,"2³ = 2 × 2 × 2 = 8."],
+["Which is the smallest integer?",["-2","0","3","-1"],1,"Among these numbers, -2 is the smallest."],
+["Simplify the ratio 6:9.",["2:3","3:2","6:3","1:3"],0,"Divide both terms by 3 to get 2:3."]
+],
+[
+["What is (-4) × 3?",["12","-12","7","-7"],1,"A negative number multiplied by a positive number gives a negative result."],
+["Convert 0.5 into a fraction.",["1/5","1/2","5/10","Both 1/2 and 5/10"],3,"0.5 = 5/10 = 1/2."],
+["Find the area of a rectangle of length 8 cm and breadth 3 cm.",["11 cm²","22 cm²","24 cm²","48 cm²"],2,"Area = length × breadth = 8 × 3 = 24 cm²."],
+["Solve: 4x = 28.",["6","7","8","9"],1,"Divide both sides by 4: x = 28/4 = 7."],
+["What is the sum of angles in a triangle?",["90°","180°","270°","360°"],1,"The interior angles of every triangle add up to 180°."],
+["Find the mean of 2, 4, 6.",["3","4","5","6"],1,"Mean = (2+4+6)/3 = 12/3 = 4."],
+["What is 15% of 100?",["5","10","15","20"],2,"15% of 100 is 15."],
+["How many degrees are in a right angle?",["45°","90°","180°","360°"],1,"A right angle measures 90 degrees."],
+["What is the value of 5²?",["10","15","20","25"],3,"5² = 5 × 5 = 25."],
+["Which number is divisible by 3?",["14","22","27","31"],2,"The digits of 27 add to 9, which is divisible by 3."]
+]
+],
+"Social Studies": [
+[
+["Which is the largest continent?",["Africa","Asia","Europe","Australia"],1,"Asia is the largest continent by area."],
+["What is a globe?",["A flat map","A model of Earth","A type of cloud","A compass"],1,"A globe is a spherical model of the Earth."],
+["Which direction does the Sun appear to rise?",["West","North","East","South"],2,"The Sun appears to rise in the east."],
+["What is the main source of energy for Earth?",["Moon","Sun","Wind","Coal"],1,"The Sun provides most of the energy that supports life on Earth."],
+["Which is a renewable resource?",["Coal","Petroleum","Wind","Natural gas"],2,"Wind is naturally replenished and is a renewable resource."],
+["What is democracy?",["Rule by one king","Rule by the people","Rule by the army","Rule by one family"],1,"In a democracy, people choose their representatives."],
+["Which river is important to northern India?",["Ganga","Nile","Amazon","Thames"],0,"The Ganga is one of the major rivers of northern India."],
+["What does a map scale show?",["Direction only","Distance relationship","Weather","Population"],1,"A map scale compares map distance with actual ground distance."],
+["Which is a historical source?",["Inscription","Plastic toy","Newspaper advertisement only","Modern traffic light"],0,"Inscriptions provide evidence about the past."],
+["What is agriculture?",["Making clothes","Growing crops","Building roads","Mining metals"],1,"Agriculture is the practice of cultivating land and growing crops."]
+],
+[
+["Which imaginary line divides Earth into Northern and Southern Hemispheres?",["Tropic of Cancer","Equator","Prime Meridian","Arctic Circle"],1,"The Equator divides Earth into the Northern and Southern Hemispheres."],
+["Which layer of Earth do we live on?",["Core","Mantle","Crust","Outer core"],2,"People live on Earth's outer solid layer, the crust."],
+["What is the capital of Andhra Pradesh?",["Visakhapatnam","Amaravati","Kurnool","Tirupati"],1,"Amaravati is the capital of Andhra Pradesh."],
+["Which body makes laws for a country?",["Legislature","Hospital","School","Police station"],0,"The legislature is responsible for making laws."],
+["What is the study of the past called?",["Geography","History","Economics","Civics"],1,"History is the study of past events."],
+["Which of these is a natural disaster?",["Earthquake","Festival","Election","Market"],0,"An earthquake is a natural hazard that can cause a disaster."],
+["What is the main purpose of a constitution?",["To list shops","To set basic rules of government","To predict weather","To describe mountains"],1,"A constitution lays down the fundamental principles and rules of government."],
+["Which is a means of water conservation?",["Wasting water","Rainwater harvesting","Leaving taps open","Dumping waste"],1,"Rainwater harvesting collects and stores rainwater for later use."],
+["Which occupation belongs to the primary sector?",["Farming","Banking","Teaching","Software design"],0,"Farming uses natural resources directly and belongs to the primary sector."],
+["What does a compass help us find?",["Temperature","Direction","Rainfall","Population"],1,"A compass is used to find directions."]
+]
+],
+"Biology (General Science)": [
+[
+["Which part of a plant absorbs water from the soil?",["Flower","Root","Leaf","Fruit"],1,"Roots absorb water and minerals from the soil."],
+["Which green pigment helps plants make food?",["Haemoglobin","Chlorophyll","Melanin","Iodine"],1,"Chlorophyll absorbs light energy for photosynthesis."],
+["Which gas do plants take in during photosynthesis?",["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],2,"Plants use carbon dioxide and water to make food during photosynthesis."],
+["Which organ pumps blood in the human body?",["Lungs","Heart","Stomach","Kidney"],1,"The heart pumps blood throughout the body."],
+["Which organ helps us breathe?",["Lungs","Liver","Brain","Stomach"],0,"The lungs take in oxygen and remove carbon dioxide."],
+["What is the basic unit of life?",["Tissue","Organ","Cell","System"],2,"The cell is the basic structural and functional unit of living organisms."],
+["Which of these is a herbivore?",["Tiger","Cow","Eagle","Lion"],1,"A cow mainly eats plants, so it is a herbivore."],
+["Which part of a flower develops into a fruit?",["Root","Ovary","Leaf","Stem"],1,"After fertilisation, the ovary usually develops into the fruit."],
+["Which nutrient helps in body growth and repair?",["Protein","Sugar only","Water only","Salt"],0,"Proteins help the body grow and repair tissues."],
+["What is the process by which plants make food called?",["Respiration","Photosynthesis","Digestion","Transpiration"],1,"Photosynthesis is the process by which green plants prepare food using light."]
+],
+[
+["Which blood cells help fight infection?",["Red blood cells","White blood cells","Platelets","None"],1,"White blood cells help protect the body from germs."],
+["Which organ controls most body activities?",["Heart","Brain","Lungs","Stomach"],1,"The brain coordinates and controls body activities."],
+["Which of these is a producer in a food chain?",["Grass","Deer","Tiger","Eagle"],0,"Green plants make their own food and are producers."],
+["Which vitamin is commonly produced in skin with sunlight?",["Vitamin A","Vitamin B12","Vitamin C","Vitamin D"],3,"Sunlight helps the skin produce vitamin D."],
+["Which part of the digestive system absorbs most nutrients?",["Small intestine","Mouth","Food pipe","Large intestine"],0,"Most digested nutrients are absorbed in the small intestine."],
+["Which of these is a microorganism?",["Bacterium","Elephant","Mango tree","Frog"],0,"Bacteria are microscopic living organisms."],
+["What is the main function of roots?",["Making seeds","Absorbing water and anchoring the plant","Making flowers","Producing fruits"],1,"Roots absorb water and minerals and hold the plant firmly in soil."],
+["Which process releases energy from food in cells?",["Respiration","Photosynthesis","Pollination","Germination"],0,"Cellular respiration releases energy from food."],
+["Which of these is an example of a decomposer?",["Fungus","Deer","Grass","Eagle"],0,"Many fungi break down dead plants and animals."],
+["Which organ filters waste from the blood to form urine?",["Heart","Kidney","Lungs","Brain"],1,"The kidneys filter blood and help produce urine."]
+]
+]
+};
+
+let currentQuestions=[];
+let currentIndex=0;
+let answers=[];
+let selected=-1;
+let currentSubject="";
+let currentTest=0;
+
+const subjectSelect=document.getElementById("subject");
+Object.keys(subjects).forEach(s=>{
+ let op=document.createElement("option");
+ op.value=s;op.textContent=s;
+ subjectSelect.appendChild(op);
+});
+
+function startTest(){
+ currentSubject=subjectSelect.value;
+ currentTest=Number(document.getElementById("test").value);
+ currentQuestions=subjects[currentSubject][currentTest];
+ currentIndex=0;
+ answers=Array(currentQuestions.length).fill(-1);
+ document.getElementById("setup").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ showQuestion();
+}
+
+function showQuestion(){
+ selected=answers[currentIndex];
+ const q=currentQuestions[currentIndex];
+ document.getElementById("progress").textContent=
+ "Question "+(currentIndex+1)+" of "+currentQuestions.length;
+ document.getElementById("question").textContent=q[0];
+ const box=document.getElementById("options");
+ box.innerHTML="";
+ q[1].forEach((opt,i)=>{
+  const label=document.createElement("label");
+  label.className="option";
+  const radio=document.createElement("input");
+  radio.type="radio";radio.name="answer";radio.value=i;
+  radio.checked=(selected===i);
+  radio.onchange=()=>{
+   selected=i;answers[currentIndex]=i;
+   document.getElementById("next").disabled=false;
+   document.getElementById("submit").disabled=false;
+  };
+  label.appendChild(radio);
+  label.appendChild(document.createTextNode(opt));
+  box.appendChild(label);
+ });
+ document.getElementById("next").classList.toggle("hidden",currentIndex===currentQuestions.length-1);
+ document.getElementById("submit").classList.toggle("hidden",currentIndex!==currentQuestions.length-1);
+ document.getElementById("next").disabled=(selected===-1);
+ document.getElementById("submit").disabled=(selected===-1);
+}
+
+function nextQuestion(){
+ if(answers[currentIndex]===-1)return;
+ currentIndex++;
+ showQuestion();
+}
+
+function submitTest(){
+ if(answers.some(a=>a===-1)){
+  alert("Please answer all questions before submitting.");
+  return;
+ }
+ let marks=0;
+ currentQuestions.forEach((q,i)=>{if(answers[i]===q[2])marks++;});
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("score").textContent="Your Score: "+marks+" / "+currentQuestions.length;
+ document.getElementById("message").textContent=
+ marks>=8?"Excellent work! Keep learning.":marks>=5?"Good effort! Review the explanations.":"Keep practising. You can improve!";
+ const review=document.getElementById("review");
+ review.innerHTML="";
+ currentQuestions.forEach((q,i)=>{
+  const div=document.createElement("div");
+  div.className="review";
+  const chosen=answers[i];
+  const correct=q[2];
+  const status=chosen===correct
+   ?'<span class="correct">Correct</span>'
+   :'<span class="wrong">Wrong</span>';
+  div.innerHTML="<b>Q"+(i+1)+". "+escapeHTML(q[0])+"</b><br>"+status+
+   "<br><b>Your answer:</b> "+escapeHTML(q[1][chosen])+
+   "<br><b>Correct answer:</b> "+escapeHTML(q[1][correct])+
+   "<br><b>Explanation:</b> "+escapeHTML(q[3]);
+  review.appendChild(div);
+ });
+}
+
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+</script>
+</body>
+</html>
