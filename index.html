@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZPH SCHOOL MABAGAM</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#171717;
+ color:white;
+}
+
+header{
+ background:#101010;
+ padding:20px 15px;
+ border-bottom:2px solid #D5A83C;
+}
+
+.header-inner{
+ max-width:1100px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+
+.logo{
+ color:#F6CA62;
+ font-size:25px;
+ font-weight:bold;
+}
+
+.tag{color:#ddd;font-size:12px}
+
+.hero{
+ background:linear-gradient(135deg,#171717,#35302A);
+ text-align:center;
+ padding:65px 20px;
+ border-bottom:1px solid #80652c;
+}
+
+.hero h1{
+ color:#F6CA62;
+ font-size:36px;
+ margin-bottom:15px;
+}
+
+.hero p{
+ color:#eee;
+ font-size:17px;
+ line-height:1.6;
+}
+
+.hero button{
+ margin-top:25px;
+ background:#D5A83C;
+ color:#171717;
+ border:0;
+ padding:14px 25px;
+ border-radius:8px;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+}
+
+.container{
+ max-width:1050px;
+ margin:auto;
+ padding:35px 16px;
+}
+
+.section-title{
+ text-align:center;
+ color:#F6CA62;
+ font-size:27px;
+ margin-bottom:25px;
+}
+
+.classes{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+}
+
+.class-card{
+ background:#252525;
+ border:1px solid #80652c;
+ border-radius:13px;
+ padding:22px 12px;
+ text-align:center;
+ transition:.2s;
+}
+
+.class-card:hover{
+ background:#35302A;
+ transform:translateY(-3px);
+}
+
+.class-card h3{
+ color:#F6CA62;
+ font-size:21px;
+ margin-bottom:10px;
+}
+
+.class-card p{
+ color:#ccc;
+ font-size:13px;
+ margin-bottom:15px;
+}
+
+.class-card a{
+ display:inline-block;
+ text-decoration:none;
+ background:#D5A83C;
+ color:#171717;
+ padding:10px 17px;
+ border-radius:7px;
+ font-weight:bold;
+}
+
+.features{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:14px;
+}
+
+.feature{
+ background:#252525;
+ border-radius:12px;
+ padding:20px 12px;
+ text-align:center;
+ border:1px solid #554522;
+}
+
+.feature .emoji{font-size:30px}
+
+.feature h3{
+ color:#F6CA62;
+ margin:10px 0;
+}
+
+.feature p{
+ color:#ccc;
+ font-size:13px;
+ line-height:1.5;
+}
+
+.about{
+ background:#252525;
+ border-radius:12px;
+ padding:25px;
+ text-align:center;
+ border:1px solid #80652c;
+}
+
+.about h2{
+ color:#F6CA62;
+ margin-bottom:12px;
+}
+
+.about p{
+ color:#ddd;
+ line-height:1.7;
+}
+
+/* GAMES ZONE */
+.games-section{
+ background:linear-gradient(135deg,#171717,#292318);
+ border-top:2px solid #D5A83C;
+ border-bottom:2px solid #D5A83C;
+}
+
+.games-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:14px;
+}
+
+.game-card{
+ background:#252525;
+ border:1px solid #80652c;
+ border-radius:14px;
+ padding:20px 10px;
+ text-align:center;
+}
+
+.game-icon{font-size:36px}
+
+.game-card h3{
+ color:#F6CA62;
+ margin:10px 0;
+ font-size:17px;
+}
+
+.game-card p{
+ color:#ccc;
+ font-size:12px;
+ min-height:32px;
+ line-height:1.5;
+}
+
+.game-card button,
+.game-btn{
+ margin-top:13px;
+ background:#D5A83C;
+ color:#171717;
+ border:0;
+ padding:11px 15px;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.game-area{
+ display:none;
+ margin-top:25px;
+ padding:22px 15px;
+ background:#252525;
+ border:1px solid #D5A83C;
+ border-radius:14px;
+ text-align:center;
+}
+
+.game-area h2{
+ color:#F6CA62;
+ margin-bottom:15px;
+}
+
+.game-question{
+ font-size:25px;
+ font-weight:bold;
+ margin:22px 0;
+ color:white;
+}
+
+.game-options{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ margin:15px 0;
+}
+
+.game-option{
+ background:#353535;
+ border:1px solid #80652c;
+ color:white;
+ padding:14px 8px;
+ border-radius:8px;
+ font-size:18px;
+ cursor:pointer;
+}
+
+.game-option:disabled{cursor:default}
+
+.game-option.correct{
+ background:#176b36;
+ border-color:#38c66b;
+}
+
+.game-option.wrong{
+ background:#8b2525;
+ border-color:#ed5555;
+}
+
+.game-info{
+ color:#F6CA62;
+ margin:12px 0;
+ font-weight:bold;
+}
+
+.game-message{
+ min-height:25px;
+ margin:12px 0;
+ line-height:1.5;
+}
+
+.game-select{
+ background:#353535;
+ color:white;
+ border:1px solid #D5A83C;
+ padding:10px;
+ border-radius:7px;
+ font-size:16px;
+}
+
+.game-result{
+ color:#F6CA62;
+ font-size:23px;
+ font-weight:bold;
+ margin:15px 0;
+}
+
+footer{
+ background:#101010;
+ text-align:center;
+ padding:25px 12px;
+ border-top:2px solid #D5A83C;
+ color:#bbb;
+ font-size:13px;
+}
+
+footer strong{color:#F6CA62}
+
+@media(min-width:650px){
+ .classes{grid-template-columns:repeat(3,1fr)}
+ .features{grid-template-columns:repeat(4,1fr)}
+ .games-grid{grid-template-columns:repeat(3,1fr)}
+ .hero h1{font-size:48px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="header-inner">
+  <div class="logo">
+   🎓 ZPH SCHOOL
+   <div style="color:white;font-size:17px;margin-top:6px;letter-spacing:3px">
+    MABAGAM
+   </div>
+  </div>
+  <div class="tag">LEARN • GROW • SUCCEED</div>
+ </div>
+</header>
+
+<section class="hero">
+ <h1>Welcome to ZPH SCHOOL MABAGAM</h1>
+ <p>Excellence in Education</p>
+ <p>Dream • Learn • Succeed</p>
+ <button onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})">
+  Explore Classes →
+ </button>
+</section>
+
+<!-- 1. SELECT YOUR CLASS -->
+<div class="container" id="classes">
+ <h2 class="section-title">SELECT YOUR CLASS</h2>
+ <div class="classes">
+
+  <div class="class-card">
+   <h3>6th Class</h3>
+   <p>Practice Tests & Learning</p>
+   <a href="class6.html">Open Class →</a>
+  </div>
+
+  <div class="class-card">
+   <h3>7th Class</h3>
+   <p>Practice Tests & Learning</p>
+   <a href="class7.html">Open Class →</a>
+  </div>
+
+  <div class="class-card">
+   <h3>8th Class</h3>
+   <p>Practice Tests & Learning</p>
+   <a href="class8.html">Open Class →</a>
+  </div>
+
+  <div class="class-card">
+   <h3>9th Class</h3>
+   <p>Practice Tests & Learning</p>
+   <a href="class9.html">Open Class →</a>
+  </div>
+
+  <div class="class-card">
+   <h3>10th Class</h3>
+   <p>Practice Tests & Learning</p>
+   <a href="class10.html">Open Class →</a>
+  </div>
+
+ </div>
+</div>
+
+<!-- 2. GAMES ZONE -->
+<section class="games-section">
+ <div class="container">
+  <h2 class="section-title">🎮 GAMES ZONE</h2>
+  <p style="text-align:center;color:#ddd;margin-top:-12px;margin-bottom:25px">
+   Learn Maths • Play Games • Earn Points
+  </p>
+
+  <div class="games-grid">
+
+   <div class="game-card">
+    <div class="game-icon">🧮</div>
+    <h3>Maths Quiz</h3>
+    <p>Answer maths questions and earn points.</p>
+    <button onclick="startGame('quiz')">Play Now</button>
+   </div>
+
+   <div class="game-card">
+    <div class="game-icon">✖️</div>
+    <h3>Tables Challenge</h3>
+    <p>Practice multiplication tables from 2 to 20.</p>
+    <button onclick="startGame('tables')">Play Now</button>
+   </div>
+
+   <div class="game-card">
+    <div class="game-icon">🔢</div>
+    <h3>Missing Number</h3>
+    <p>Find the missing number in the pattern.</p>
+    <button onclick="startGame('missing')">Play Now</button>
+   </div>
+
+   <div class="game-card">
+    <div class="game-icon">🧩</div>
+    <h3>Match the Answer</h3>
+    <p>Choose the correct answer for each sum.</p>
+    <button onclick="startGame('match')">Play Now</button>
+   </div>
+
+   <div class="game-card">
+    <div class="game-icon">🏆</div>
+    <h3>Level Challenge</h3>
+    <p>Complete five levels of maths questions.</p>
+    <button onclick="startGame('level')">Play Now</button>
+   </div>
+
+  </div>
+
+  <div class="game-area" id="gameArea">
+   <h2 id="gameTitle">Maths Game</h2>
+   <div id="gameSetup"></div>
+   <div class="game-info" id="gameInfo"></div>
+   <div class="game-question" id="gameQuestion"></div>
+   <div class="game-options" id="gameOptions"></div>
+   <div class="game-message" id="gameMessage"></div>
+   <button class="game-btn" id="nextButton" onclick="nextQuestion()" style="display:none">
+    Next Question →
+   </button>
+   <div id="gameEnd"></div>
+   <button class="game-btn" onclick="closeGame()" style="background:#555;color:white">
+    Close Game
+   </button>
+  </div>
+
+ </div>
+</section>
+
+<!-- 3. OUR LEARNING FEATURES -->
+<div class="container">
+ <h2 class="section-title">OUR LEARNING FEATURES</h2>
+ <div class="features">
+
+  <div class="feature">
+   <div class="emoji">📚</div>
+   <h3>Subjects</h3>
+   <p>Learn different school subjects.</p>
+  </div>
+
+  <div class="feature">
+   <div class="emoji">📝</div>
+   <h3>Online Tests</h3>
+   <p>Practice with multiple choice tests.</p>
+  </div>
+
+  <div class="feature">
+   <div class="emoji">🏆</div>
+   <h3>Results</h3>
+   <p>Check your test marks instantly.</p>
+  </div>
+
+  <div class="feature">
+   <div class="emoji">💡</div>
+   <h3>Explanations</h3>
+   <p>Understand the correct answers.</p>
+  </div>
+
+ </div>
+</div>
+
+<!-- 4. ABOUT -->
+<div class="container">
+ <div class="about">
+  <h2>About ZPH SCHOOL MABAGAM</h2>
+  <p>
+   Welcome to ZPH SCHOOL MABAGAM Learning Portal.
+   This website helps students practice their subjects
+   through online tests, check their marks and learn
+   from answer explanations.
+  </p>
+ </div>
+</div>
+
+<!-- 5. FOOTER -->
+<footer>
+ <strong>🎓 ZPH SCHOOL MABAGAM</strong>
+ <p>Learn Today • Lead Tomorrow</p>
+ <p>© 2026 ZPH SCHOOL MABAGAM. All Rights Reserved.</p>
+</footer>
+
+<script>
+let gameType = "";
+let questionNumber = 0;
+let score = 0;
+let totalQuestions = 10;
+let correctAnswer = 0;
+let answered = false;
+let currentLevel = 1;
+let selectedTable = 5;
+
+function randomNumber(min,max){
+ return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function startGame(type){
+ gameType = type;
+ questionNumber = 0;
+ score = 0;
+ currentLevel = 1;
+ answered = false;
+
+ document.getElementById("gameArea").style.display = "block";
+ document.getElementById("gameEnd").innerHTML = "";
+ document.getElementById("gameMessage").innerHTML = "";
+ document.getElementById("gameSetup").innerHTML = "";
+ document.getElementById("nextButton").style.display = "none";
+
+ const titles = {
+  quiz:"🧮 Maths Quiz Challenge",
+  tables:"✖️ Tables Challenge",
+  missing:"🔢 Missing Number Game",
+  match:"🧩 Match the Answer",
+  level:"🏆 Maths Level Challenge"
+ };
+
+ document.getElementById("gameTitle").innerText = titles[type];
+
+ if(type === "tables"){
+  document.getElementById("gameSetup").innerHTML =
+   '<p style="margin:12px">Choose your table:</p>' +
+   '<select class="game-select" id="tableSelect">' +
+   Array.from({length:19},(_,i)=>
+    '<option value="'+(i+2)+'">'+(i+2)+' Times Table</option>'
+   ).join("") +
+   '</select><br><br><button class="game-btn" onclick="beginTableGame()">Start Table</button>';
+  document.getElementById("gameQuestion").innerText = "";
+  document.getElementById("gameOptions").innerHTML = "";
+  document.getElementById("gameInfo").innerText = "";
+  document.getElementById("gameArea").scrollIntoView({behavior:"smooth"});
+  return;
+ }
+
+ showQuestion();
+ document.getElementById("gameArea").scrollIntoView({behavior:"smooth"});
+}
+
+function beginTableGame(){
+ selectedTable = Number(document.getElementById("tableSelect").value);
+ questionNumber = 0;
+ score = 0;
+ showQuestion();
+}
+
+function makeQuestion(){
+ let a,b,answer,question,options;
+
+ if(gameType === "missing"){
+  let step = randomNumber(2,9);
+  let start = randomNumber(1,15);
+  let missingPosition = randomNumber(2,4);
+  let sequence = [];
+  for(let i=0;i<5;i++) sequence.push(start+i*step);
+  answer = sequence[missingPosition];
+  let shown = sequence.map((n,i)=>i===missingPosition?"?":n);
+  question = shown.join("  ,  ") + "  = ?";
+ }else if(gameType === "tables"){
+  a = selectedTable;
+  b = randomNumber(2,12);
+  answer = a*b;
+  question = a+" × "+b+" = ?";
+ }else{
+  let level = gameType === "level" ? currentLevel : 1;
+  let max = gameType === "level" ? 5+level*10 : 20;
+  let operation = randomNumber(1,4);
+
+  if(operation===1){
+   a=randomNumber(1,max);
+   b=randomNumber(1,max);
+   answer=a+b;
+   question=a+" + "+b+" = ?";
+  }else if(operation===2){
+   a=randomNumber(1,max);
+   b=randomNumber(1,a);
+   answer=a-b;
+   question=a+" − "+b+" = ?";
+  }else if(operation===3){
+   a=randomNumber(2,gameType==="level"?level+5:12);
+   b=randomNumber(2,12);
+   answer=a*b;
+   question=a+" × "+b+" = ?";
+  }else{
+   b=randomNumber(2,12);
+   answer=randomNumber(2,12);
+   a=b*answer;
+   question=a+" ÷ "+b+" = ?";
+  }
+ }
+
+ let set = new Set([answer]);
+ while(set.size<4){
+  let wrong = answer + randomNumber(-10,10);
+  if(wrong>=0 && wrong!==answer) set.add(wrong);
+ }
+ options = Array.from(set).sort(()=>Math.random()-0.5);
+
+ return {question,answer,options};
+}
+
+function showQuestion(){
+ answered = false;
+ document.getElementById("gameMessage").innerHTML = "";
+ document.getElementById("gameEnd").innerHTML = "";
+ document.getElementById("nextButton").style.display = "none";
+
+ if(questionNumber>=totalQuestions){
+  finishGame();
+  return;
+ }
+
+ let q = makeQuestion();
+ correctAnswer = q.answer;
+
+ document.getElementById("gameInfo").innerText =
+  "Question "+(questionNumber+1)+" / "+totalQuestions+
+  "     |     Score: "+score;
+
+ if(gameType==="level"){
+  document.getElementById("gameInfo").innerText += "     |     Level "+currentLevel;
+ }
+
+ document.getElementById("gameQuestion").innerText = q.question;
+
+ document.getElementById("gameOptions").innerHTML =
+  q.options.map(value =>
+   '<button class="game-option" onclick="checkAnswer(this,'+value+')">'+value+'</button>'
+  ).join("");
+}
+
+function checkAnswer(button,value){
+ if(answered) return;
+ answered = true;
+
+ let buttons = document.querySelectorAll(".game-option");
+ buttons.forEach(btn=>{
+  btn.disabled = true;
+  if(Number(btn.innerText)===correctAnswer){
+   btn.classList.add("correct");
+  }
+ });
+
+ if(value===correctAnswer){
+  score++;
+  document.getElementById("gameMessage").innerHTML =
+   '<span style="color:#55dc82">✓ Correct! Well done. +1 point</span>';
+ }else{
+  button.classList.add("wrong");
+  document.getElementById("gameMessage").innerHTML =
+   '<span style="color:#ff8585">✗ Not quite. Correct answer: '+correctAnswer+'</span>';
+ }
+
+ document.getElementById("gameInfo").innerText =
+  "Question "+(questionNumber+1)+" / "+totalQuestions+
+  "     |     Score: "+score;
+
+ document.getElementById("nextButton").style.display = "inline-block";
+ document.getElementById("nextButton").innerText =
+  questionNumber===totalQuestions-1 ? "See Result" : "Next Question →";
+}
+
+function nextQuestion(){
+ if(!answered) return;
+
+ questionNumber++;
+
+ if(gameType==="level" && questionNumber>0 && questionNumber%2===0 && currentLevel<5){
+  currentLevel++;
+ }
+
+ showQuestion();
+}
+
+function finishGame(){
+ document.getElementById("gameQuestion").innerText = "Game Completed!";
+ document.getElementById("gameOptions").innerHTML = "";
+ document.getElementById("gameInfo").innerText = "";
+ document.getElementById("gameMessage").innerHTML =
+  '<div class="game-result">🏆 Your Score: '+score+' / '+totalQuestions+'</div>' +
+  '<p> '+(score>=8?"Excellent work! 🌟":score>=5?"Good effort! Keep practising!":"Keep learning and try again!")+'</p>';
+
+ document.getElementById("nextButton").style.display = "none";
+ document.getElementById("gameEnd").innerHTML =
+  '<button class="game-btn" onclick="startGame(\''+gameType+'\')">Play Again ↻</button>';
+}
+
+function closeGame(){
+ document.getElementById("gameArea").style.display = "none";
+ document.getElementById("gameSetup").innerHTML = "";
+ document.getElementById("gameQuestion").innerHTML = "";
+ document.getElementById("gameOptions").innerHTML = "";
+ document.getElementById("gameMessage").innerHTML = "";
+ document.getElementById("gameEnd").innerHTML = "";
+}
+</script>
+
+</body>
+   </html>
