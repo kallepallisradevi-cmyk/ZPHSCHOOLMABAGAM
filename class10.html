@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 10 - ZPH SCHOOL</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:15px;color:#172033}
+.container{max-width:750px;margin:15px auto;background:white;padding:20px;border-radius:16px;box-shadow:0 4px 18px #0001}
+h1,h2{text-align:center;color:#173b70}
+.sub{background:#edf4ff;padding:14px;margin:10px 0;border-radius:10px}
+button{background:#1557b0;color:white;border:0;border-radius:9px;padding:12px 16px;margin:5px;cursor:pointer;font-size:15px}
+button:hover{background:#0c3d82}
+input{width:100%;padding:12px;border:1px solid #aaa;border-radius:8px;margin:8px 0}
+.option{display:block;background:#f2f5fa;padding:12px;margin:9px 0;border-radius:8px;cursor:pointer}
+.option input{width:auto;margin-right:8px}
+#quiz,#result{display:none}
+.small{color:#586579;font-size:14px}
+.correct{background:#e2f8e8;padding:10px;border-radius:8px;margin:8px 0}
+.wrong{background:#ffe8e8;padding:10px;border-radius:8px;margin:8px 0}
+.explain{color:#334155;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>ZPH SCHOOL</h1>
+<h2>10th Class - AP Syllabus Practice</h2>
+
+<div id="home">
+<label><b>Student Full Name</b></label>
+<input id="studentName" placeholder="Enter your full name">
+
+<div id="subjects"></div>
+</div>
+
+<div id="quiz">
+<h2 id="testTitle"></h2>
+<p id="progress" class="small"></p>
+<h3 id="question"></h3>
+<div id="options"></div>
+<button id="nextBtn" onclick="nextQuestion()">Continue</button>
+<button id="submitBtn" onclick="submitTest()" style="display:none">Submit Test</button>
+</div>
+
+<div id="result">
+<h2>Test Result</h2>
+<h3 id="score"></h3>
+<div id="review"></div>
+<button onclick="goHome()">Back to Subjects</button>
+</div>
+</div>
+
+<script>
+const banks = {
+"Telugu":[
+["'అమ్మ' అనే పదం ఏ పదభేదం?","నామవాచకం","క్రియ","విశేషణం","అవ్యయం",0,"'అమ్మ' ఒక వ్యక్తిని సూచించే పేరు కాబట్టి నామవాచకం."],
+["'మంచి బాలుడు'లో విశేషణం ఏది?","బాలుడు","మంచి","లో","ఏదీ కాదు",1,"'మంచి' అనే పదం బాలుడి గుణాన్ని తెలియజేస్తుంది."],
+["'వేగంగా పరుగెత్తాడు'లో క్రియ ఏది?","వేగంగా","పరుగెత్తాడు","అతడు","ఏదీ కాదు",1,"పరుగెత్తాడు అనేది పని లేదా చర్యను తెలియజేస్తుంది."],
+["'వెలుగు'కు వ్యతిరేక పదం ఏది?","కాంతి","చీకటి","ప్రకాశం","దీపం",1,"వెలుగుకు వ్యతిరేక పదం చీకటి."],
+["'ఆకాశం'కు పర్యాయపదం ఏది?","గగనం","భూమి","నీరు","అగ్ని",0,"గగనం అనేది ఆకాశానికి పర్యాయపదం."],
+["'పుస్తకాలు' ఏ వచనం?","ఏకవచనం","బహువచనం","ద్వివచనం","ఏదీ కాదు",1,"పుస్తకాలు అనేది ఒకటి కంటే ఎక్కువను సూచిస్తుంది."],
+["'నేను చదువుతున్నాను' ఏ కాలం?","భూతకాలం","వర్తమాన కాలం","భవిష్యత్ కాలం","ఏదీ కాదు",1,"చదువుతున్నాను అనేది ప్రస్తుతం జరుగుతున్న పనిని సూచిస్తుంది."],
+["'రాముడు పాఠశాలకు వెళ్లాడు'లో కర్త ఎవరు?","పాఠశాల","వెళ్లాడు","రాముడు","కు",2,"పని చేసిన వ్యక్తి రాముడు కాబట్టి కర్త."],
+["'చిన్న'కు వ్యతిరేక పదం ఏది?","పెద్ద","సన్న","తక్కువ","కొత్త",0,"చిన్నకు వ్యతిరేక పదం పెద్ద."],
+["ప్రశ్నార్థక వాక్యం చివర ఏ చిహ్నం వాడాలి?","పూర్ణవిరామం","ప్రశ్నార్థకం","ఆశ్చర్యార్థకం","అల్పవిరామం",1,"ప్రశ్నను సూచించడానికి ప్రశ్నార్థక చిహ్నం వాడతారు."]
+],
+"Hindi":[
+["'लड़का' का बहुवचन क्या है?","लड़की","लड़के","लड़कियाँ","लड़कों",1,"'लड़का' का सामान्य बहुवचन 'लड़के' है।"],
+["'दिन' का विलोम शब्द क्या है?","सुबह","रात","प्रकाश","समय",1,"दिन का विलोम रात है।"],
+["'जल' का पर्यायवाची शब्द क्या है?","आग","पानी","हवा","धरती",1,"जल का पर्यायवाची पानी है।"],
+["'सुंदर' कौन-सा शब्द है?","संज्ञा","क्रिया","विशेषण","सर्वनाम",2,"सुंदर किसी की विशेषता बताता है।"],
+["'मैं पढ़ता हूँ' कौन-सा काल है?","भूतकाल","वर्तमान काल","भविष्यत् काल","इनमें से कोई नहीं",1,"यह वर्तमान में होने वाली क्रिया बताता है।"],
+["'राम स्कूल जाता है' में क्रिया कौन-सी है?","राम","स्कूल","जाता है","है",2,"'जाता है' कार्य को बताता है।"],
+["'अच्छा' का विलोम क्या है?","सुंदर","बुरा","मीठा","साफ",1,"अच्छा का विलोम बुरा है।"],
+["'पुस्तक' का बहुवचन क्या है?","पुस्तकें","पुस्तकों","पुस्तकी","पुस्तकता",0,"पुस्तक का बहुवचन पुस्तकें है।"],
+["'वह खेल रहा है' में सर्वनाम कौन-सा है?","खेल","रहा","वह","है",2,"'वह' संज्ञा के स्थान पर आया है।"],
+["वाक्य के अंत में सामान्यतः कौन-सा चिह्न लगता है?","अल्पविराम","पूर्ण विराम","प्रश्न चिह्न","योजक",1,"सामान्य कथन के अंत में पूर्ण विराम लगता है।"]
+],
+"English":[
+["Choose the correct plural of 'child'.","Childs","Children","Childes","Childrens",1,"The plural form of child is children."],
+["Choose the opposite of 'ancient'.","Old","Modern","Past","Historic",1,"Modern means belonging to the present time."],
+["Identify the verb: 'She writes a letter.'","She","Writes","A","Letter",1,"Writes expresses the action."],
+["Choose the correct article: ___ apple.","A","An","The","No article",1,"An is used before a vowel sound."],
+["Choose the past tense of 'go'.","Goed","Gone","Went","Going",2,"The simple past tense of go is went."],
+["Choose the synonym of 'happy'.","Sad","Joyful","Angry","Weak",1,"Joyful has a similar meaning to happy."],
+["Identify the adjective: 'A beautiful flower'.","A","Beautiful","Flower","None",1,"Beautiful describes the flower."],
+["Choose the correct pronoun: 'Ravi is a boy. ___ is kind.'","She","It","He","They",2,"He is used for a male person."],
+["Choose the correct form: 'They ___ playing.'","is","am","are","was",2,"Are agrees with the plural subject they."],
+["Which is a question mark?","!","?",";",":",1,"A question mark is used at the end of a direct question."]
+],
+"Mathematics":[
+["The HCF of 12 and 18 is:","3","6","9","12",1,"6 is the greatest number that divides both 12 and 18."],
+["The degree of the polynomial 5x³ + 2x + 1 is:","1","2","3","5",2,"The highest power of x is 3."],
+["The roots of x² - 5x + 6 = 0 are:","1, 6","2, 3","-2, -3","0, 6",1,"x² - 5x + 6 = (x-2)(x-3)."],
+["The value of sin 30° is:","0","1/2","√3/2","1",1,"The standard trigonometric value of sin 30° is 1/2."],
+["The distance formula between two points is:","√((x₂-x₁)²+(y₂-y₁)²)","x+y","xy","x-y",0,"The distance formula comes from the Pythagorean theorem."],
+["The sum of the first n natural numbers is:","n²","n(n+1)/2","2n","n+1",1,"The formula is n(n+1)/2."],
+["The probability of a sure event is:","0","1/2","1","2",2,"A sure event always occurs, so its probability is 1."],
+["The slope of a horizontal line is:","1","0","-1","Undefined",1,"A horizontal line has no vertical change, so slope is zero."],
+["If a = 2 and b = 3, then a² + b² =","5","10","13","25",2,"2² + 3² = 4 + 9 = 13."],
+["The circumference of a circle is:","πr²","2πr","πd²","r²",1,"The circumference is 2πr or πd."]
+],
+"Biology":[
+["The basic structural unit of life is:","Tissue","Cell","Organ","Organ system",1,"The cell is the basic structural and functional unit of life."],
+["Photosynthesis mainly takes place in:","Mitochondria","Chloroplasts","Nucleus","Ribosome",1,"Chloroplasts contain chlorophyll and capture light energy."],
+["Which gas is released during photosynthesis?","Carbon dioxide","Nitrogen","Oxygen","Hydrogen",2,"Oxygen is released when water is split during photosynthesis."],
+["The functional unit of the kidney is:","Neuron","Nephron","Alveolus","Villus",1,"The nephron filters blood and forms urine."],
+["Which blood cells help in clotting?","Red blood cells","White blood cells","Platelets","Plasma",2,"Platelets help blood clot."],
+["The human heart has how many chambers?","Two","Three","Four","Five",2,"The human heart has two atria and two ventricles."],
+["Which part of a plant absorbs water?","Flower","Root","Fruit","Leaf",1,"Roots absorb water and minerals from the soil."],
+["The genetic material in most living organisms is:","Protein","DNA","Starch","Fat",1,"DNA stores hereditary information."],
+["Which organ helps in breathing?","Lungs","Kidney","Stomach","Liver",0,"The lungs exchange oxygen and carbon dioxide."],
+["The process of breakdown of food to release energy is:","Nutrition","Respiration","Excretion","Transportation",1,"Cellular respiration releases energy from food."]
+],
+"Physical Science":[
+["The SI unit of electric current is:","Volt","Ampere","Ohm","Watt",1,"Electric current is measured in amperes."],
+["The SI unit of resistance is:","Volt","Ampere","Ohm","Joule",2,"Electrical resistance is measured in ohms."],
+["Which mirror is used as a rear-view mirror in vehicles?","Plane","Concave","Convex","Cylindrical",2,"A convex mirror gives a wider field of view."],
+["The chemical formula of water is:","CO₂","H₂O","O₂","NaCl",1,"A water molecule contains two hydrogen atoms and one oxygen atom."],
+["An acid turns blue litmus:","Blue","Red","Green","Yellow",1,"Acids turn blue litmus paper red."],
+["The pH of a neutral solution at room temperature is:","0","5","7","14",2,"A neutral solution has pH 7 at room temperature."],
+["Which gas is commonly produced when an acid reacts with a metal?","Oxygen","Hydrogen","Nitrogen","Carbon dioxide",1,"Many acid-metal reactions release hydrogen gas."],
+["The image formed by a plane mirror is:","Real and inverted","Virtual and erect","Real and enlarged","Always diminished",1,"A plane mirror forms a virtual, erect image."],
+["Which device converts electrical energy into mechanical energy?","Electric motor","Generator","Cell","Fuse",0,"An electric motor converts electrical energy into mechanical energy."],
+["The chemical symbol for sodium is:","S","So","Na","N",2,"Na is the symbol for sodium."]
+],
+"History":[
+["The First World War began in:","1914","1918","1939","1945",0,"The First World War began in 1914."],
+["The Non-Cooperation Movement was led by:","Subhas Chandra Bose","Mahatma Gandhi","Bhagat Singh","Jawaharlal Nehru",1,"Gandhi led the Non-Cooperation Movement."],
+["The Dandi March was associated with:","Salt law","Forest law","Education","Railways",0,"The march protested the British salt tax and monopoly."],
+["The French Revolution began in:","1776","1789","1815","1917",1,"The French Revolution began in 1789."],
+["Who founded the Indian National Congress in 1885 with other leaders?","A.O. Hume","Lord Curzon","Robert Clive","Warren Hastings",0,"A.O. Hume played a key role in founding the INC."],
+["The Jallianwala Bagh incident took place in:","1905","1919","1922","1930",1,"The incident occurred in 1919 at Amritsar."],
+["The Quit India Movement began in:","1920","1930","1942","1947",2,"The Quit India Movement was launched in 1942."],
+["The Russian Revolution took place in:","1905","1914","1917","1929",2,"The Russian Revolution took place in 1917."],
+["The slogan 'Do or Die' is associated with:","Quit India Movement","Swadeshi Movement","Khilafat Movement","Home Rule Movement",0,"Gandhi gave the 'Do or Die' call in 1942."],
+["India became independent in:","1935","1942","1947","1950",2,"India became independent on 15 August 1947."]
+],
+"Politics":[
+["India is a:","Monarchy","Democracy","Military rule","Colony",1,"India is a democratic republic."],
+["The Constitution of India came into effect on:","15 August 1947","26 January 1950","2 October 1950","26 November 1949",1,"The Constitution came into effect on 26 January 1950."],
+["The head of the Indian state is the:","Prime Minister","President","Chief Minister","Governor",1,"The President is the constitutional head of the Indian Union."],
+["The minimum voting age in India is:","16","18","21","25",1,"Citizens aged 18 and above can vote, subject to electoral rules."],
+["The lower house of Parliament is called:","Rajya Sabha","Lok Sabha","Vidhan Parishad","Supreme Court",1,"Lok Sabha is the House of the People."],
+["Which body interprets the Constitution?","Election Commission","Supreme Court","Finance Commission","Planning body",1,"The Supreme Court is the highest judicial authority."],
+["A system with power shared between central and state governments is:","Federalism","Monarchy","Dictatorship","Colonialism",0,"Federalism divides powers between different levels of government."],
+["Who conducts elections in India?","Supreme Court","Election Commission","Parliament Secretariat","Cabinet",1,"The Election Commission of India supervises elections."],
+["Fundamental Rights are included in the:","Constitution","Budget","Election manifesto","Census",0,"Fundamental Rights are guaranteed in Part III of the Constitution."],
+["A government chosen by the people is called:","Dictatorship","Democracy","Monarchy","Empire",1,"In a democracy, people choose their representatives."]
+],
+"Economics":[
+["GDP stands for:","Gross Domestic Product","General Domestic Price","Global Development Plan","Gross Development Population",0,"GDP measures the value of final goods and services produced within a country."],
+["Which sector includes agriculture?","Primary","Secondary","Tertiary","Information",0,"Agriculture is part of the primary sector."],
+["Bank deposits are generally used by banks to:","Lend money","Destroy money","Print currency","Make laws",0,"Banks use deposits as a source of funds for lending."],
+["Human development includes:","Only income","Health, education and income","Only population","Only exports",1,"Human development considers health, education and standard of living."],
+["Which is a formal source of credit?","Moneylender","Bank","Friend","Trader",1,"Banks are formal credit institutions."],
+["The value of all final goods and services produced in a year is measured by:","GDP","Census","Literacy rate","Birth rate",0,"GDP measures final production within an economy."],
+["An example of a public sector activity is:","Government hospital","Private shop","Family farm","Private cinema",0,"A government hospital is owned or managed by the public sector."],
+["Globalisation means:","Isolation of countries","Increasing connection among economies","Stopping trade","Ending communication",1,"Globalisation connects countries through trade, investment and technology."],
+["Which is a renewable resource?","Coal","Petroleum","Solar energy","Natural gas",2,"Solar energy is naturally replenished."],
+["The main aim of sustainable development is to:","Use all resources quickly","Meet present needs without harming future generations","Stop all development","Increase pollution",1,"Sustainable development protects resources for future generations."]
+],
+"Geography":[
+["The largest state in India by area is:","Uttar Pradesh","Rajasthan","Maharashtra","Madhya Pradesh",1,"Rajasthan is the largest Indian state by area."],
+["The river known as the Ganga originates from:","Gangotri Glacier","Aravalli Hills","Western Ghats","Deccan Plateau",0,"The Bhagirathi rises from the Gangotri Glacier region."],
+["Black soil is especially suitable for:","Cotton","Tea","Jute","Rubber",0,"Black soil retains moisture and is suitable for cotton."],
+["The seasonal reversal of winds is called:","Cyclone","Monsoon","Tornado","Trade wind",1,"Monsoon winds reverse direction seasonally."],
+["Which is a non-renewable resource?","Wind","Sunlight","Coal","Tidal energy",2,"Coal takes millions of years to form."],
+["The standard meridian of India is:","68°7'E","82°30'E","90°E","75°E",1,"82°30'E is India's standard meridian."],
+["Which crop is mainly associated with the kharif season?","Wheat","Gram","Rice","Mustard",2,"Rice is commonly grown during the kharif season."],
+["The Himalayas are an example of:","Block mountains","Young fold mountains","Volcanic mountains","Residual mountains",1,"The Himalayas are young fold mountains."],
+["Which is the largest ocean?","Atlantic","Indian","Arctic","Pacific",3,"The Pacific Ocean is the largest."],
+["A map scale shows the relationship between:","Rainfall and temperature","Map distance and ground distance","Population and area","Height and pressure",1,"Scale compares distance on a map with actual ground distance."]
+]
+};
+
+const subjectNames = Object.keys(banks);
+let currentSubject="", currentTest=1, questions=[], index=0, answers=[];
+
+function showSubjects(){
+ const box=document.getElementById("subjects");
+ box.innerHTML="";
+ subjectNames.forEach(name=>{
+  const div=document.createElement("div");
+  div.className="sub";
+  div.innerHTML="<b>"+name+"</b><br>";
+  [1,2].forEach(n=>{
+   const btn=document.createElement("button");
+   btn.textContent="Test "+n;
+   btn.onclick=()=>startTest(name,n);
+   div.appendChild(btn);
+  });
+  box.appendChild(div);
+ });
+}
+function startTest(subject,test){
+ const student=document.getElementById("studentName").value.trim();
+ if(!student){alert("Please enter your full name.");return;}
+ currentSubject=subject;
+ currentTest=test;
+ questions=[...banks[subject]];
+ if(test===2) questions.reverse();
+ index=0;answers=Array(questions.length).fill(null);
+ document.getElementById("home").style.display="none";
+ document.getElementById("result").style.display="none";
+ document.getElementById("quiz").style.display="block";
+ document.getElementById("testTitle").textContent=subject+" - Test "+test;
+ showQuestion();
+}
+function showQuestion(){
+ const q=questions[index];
+ document.getElementById("progress").textContent="Question "+(index+1)+" of "+questions.length+" | 1 Mark";
+ document.getElementById("question").textContent=(index+1)+". "+q[0];
+ const box=document.getElementById("options");box.innerHTML="";
+ q.slice(1,5).forEach((opt,i)=>{
+  const label=document.createElement("label");
+  label.className="option";
+  label.innerHTML='<input type="radio" name="answer" value="'+i+'"> '+String.fromCharCode(65+i)+". "+opt;
+  if(answers[index]===i)label.querySelector("input").checked=true;
+  label.querySelector("input").onchange=()=>answers[index]=i;
+  box.appendChild(label);
+ });
+ document.getElementById("nextBtn").style.display=index===questions.length-1?"none":"inline-block";
+ document.getElementById("submitBtn").style.display=index===questions.length-1?"inline-block":"none";
+}
+function nextQuestion(){
+ if(answers[index]===null){alert("Please select an answer.");return;}
+ index++;showQuestion();
+}
+function submitTest(){
+ if(answers[index]===null){alert("Please select an answer.");return;}
+ let score=0;
+ questions.forEach((q,i)=>{if(answers[i]===q[5])score++;});
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").textContent=
+ document.getElementById("studentName").value+" - "+score+" / "+questions.length+" Marks";
+ const review=document.getElementById("review");review.innerHTML="<h3>Answer Review</h3>";
+ questions.forEach((q,i)=>{
+  const correct=q[5],chosen=answers[i];
+  const div=document.createElement("div");
+  div.className=chosen===correct?"correct":"wrong";
+  div.innerHTML="<b>Q"+(i+1)+". "+q[0]+"</b><br>"+
+   "Your answer: "+(chosen===null?"Not answered":q[chosen+1])+"<br>"+
+   "Correct answer: "+q[correct+1]+"<div class='explain'><b>Explanation:</b> "+q[6]+"</div>";
+  review.appendChild(div);
+ });
+}
+function goHome(){
+ document.getElementById("result").style.display="none";
+ document.getElementById("home").style.display="block";
+}
+showSubjects();
+</script>
+</body>
+</html>
