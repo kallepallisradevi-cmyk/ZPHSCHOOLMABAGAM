@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZPH SCHOOL MABGAM</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+body{
+  font-family:Arial,sans-serif;
+  background:#f3f6fc;
+  color:#18233b;
+}
+header{
+  background:linear-gradient(135deg,#102a56,#1769aa);
+  color:white;
+  padding:30px 15px;
+  text-align:center;
+}
+header h1{
+  font-size:27px;
+  margin-bottom:10px;
+}
+header p{
+  font-size:14px;
+  letter-spacing:2px;
+}
+nav{
+  background:#fff;
+  padding:14px;
+  text-align:center;
+  box-shadow:0 3px 10px #0001;
+}
+nav a{
+  color:#174b83;
+  text-decoration:none;
+  font-weight:bold;
+  margin:0 10px;
+  font-size:14px;
+}
+.hero{
+  margin:20px;
+  padding:35px 20px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#dceeff,#edf4ff);
+  text-align:center;
+}
+.hero h2{
+  color:#123c72;
+  font-size:25px;
+  margin-bottom:12px;
+}
+.hero p{
+  color:#45566e;
+  line-height:1.6;
+}
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:10px 18px 35px;
+}
+.section-title{
+  font-size:22px;
+  color:#173e70;
+  margin:25px 0 15px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+.card{
+  background:white;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 4px 15px #173e7012;
+  border:1px solid #e5ebf4;
+}
+.card h3{
+  color:#174b83;
+  margin-bottom:12px;
+}
+.card p{
+  color:#66758a;
+  font-size:14px;
+  margin-bottom:15px;
+}
+.btn{
+  display:block;
+  background:#1769aa;
+  color:white;
+  text-decoration:none;
+  text-align:center;
+  padding:12px;
+  border-radius:9px;
+  margin-top:10px;
+  font-weight:bold;
+}
+.btn:hover{
+  background:#104b7d;
+}
+.written{
+  background:#fff8e9;
+  border:1px solid #f4dfad;
+}
+.written .btn{
+  background:#d58b16;
+}
+footer{
+  background:#102a56;
+  color:white;
+  text-align:center;
+  padding:22px 10px;
+  line-height:1.8;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🏫 ZPH SCHOOL MABGAM</h1>
+  <p>LEARNING WEBSITE</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#subjects">Subjects</a>
+  <a href="#tests">Tests</a>
+</nav>
+
+<section class="hero" id="home">
+  <h2>Welcome to Our Learning Website</h2>
+  <p>Learn • Practice • Succeed</p>
+  <p>Practice your lessons and improve your knowledge with online tests.</p>
+</section>
+
+<main class="container" id="subjects">
+
+  <h2 class="section-title">📚 Our Subjects</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>🔬 Science</h3>
+      <p>Biology – Life Processes</p>
+      <a class="btn" href="Test%201.html">Biology Test 1</a>
+      <a class="btn" href="test2.html">Biology Test 2</a>
+    </div>
+
+    <div class="card">
+      <h3>📐 Mathematics</h3>
+      <p>Class 10 – Real Numbers</p>
+      <a class="btn" href="maths1.html">Maths Test 1</a>
+      <a class="btn" href="maths2.html">Maths Test 2</a>
+      <a class="btn" href="maths3.html">Maths Test 3</a>
+    </div>
+
+    <div class="card">
+      <h3>🌍 Social Studies</h3>
+      <p>Learn Social Studies subjects.</p>
+      <a class="btn" href="geography1.html">Geography Test 1</a>
+      <a class="btn" href="#history">History – Coming Soon</a>
+      <a class="btn" href="#politics">Political Science – Coming Soon</a>
+      <a class="btn" href="#economics">Economics – Coming Soon</a>
+    </div>
+
+  </div>
+
+  <h2 class="section-title" id="tests">📝 Written Examination</h2>
+
+  <div class="grid">
+    <div class="card written">
+      <h3>✍️ Maths 8 Marks Test</h3>
+      <p>Write your answer on paper, take a photo and upload it.</p>
+      <a class="btn"
+         href="https://docs.google.com/forms/d/e/1FAIpQLSdoks41TsKVxZDZqy7qzK1hxgcXGw24qNwfOgD8bbPn28ulnA/viewform?usp=dialog"
+         target="_blank" rel="noopener">
+         Upload Your Answer 📸
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <h3>ZPH SCHOOL MABGAM</h3>
+  <p>LEARNING WEBSITE</p>
+  <p>Learn • Practice • Succeed</p>
+  <p>Education is the key to success.</p>
+</footer>
+
+</body>
+</html>
