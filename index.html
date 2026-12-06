@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZPH SCHOOL MABGAM</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4faf6;color:#193b30}
+
+.entry-screen{
+ position:fixed;inset:0;
+ background:linear-gradient(135deg,#145c3c,#39aa76);
+ display:flex;justify-content:center;align-items:center;
+ z-index:9999;padding:20px
+}
+.entry-box{
+ background:white;width:100%;max-width:400px;
+ padding:30px 22px;border-radius:20px;text-align:center
+}
+.entry-box h1{color:#145c3c;font-size:25px;margin-bottom:10px}
+.entry-box p{color:#648271;margin-bottom:22px}
+.entry-btn{
+ width:100%;padding:15px;border:0;border-radius:10px;
+ margin:8px 0;background:#198653;color:white;
+ font-size:17px;font-weight:bold
+}
+#studentForm{display:none}
+#studentName{
+ width:100%;padding:14px;border:1px solid #bce5cb;
+ border-radius:10px;font-size:16px;margin-bottom:12px
+}
+.error{color:red;font-size:14px;margin-bottom:10px}
+
+header{
+ background:#fff;padding:17px 6%;
+ display:flex;justify-content:space-between;
+ align-items:center;box-shadow:0 3px 15px #174d3010
+}
+.logo{font-size:19px;font-weight:bold;color:#14784b}
+.logo span{color:#45b982}
+nav a{
+ text-decoration:none;color:#315e49;
+ margin-left:15px;font-size:14px;font-weight:bold
+}
+
+.hero{
+ margin:25px auto;max-width:1100px;padding:45px 30px;
+ border-radius:25px;background:linear-gradient(120deg,#145c3c,#39aa76);
+ color:white;display:flex;align-items:center;
+ justify-content:space-between;gap:20px
+}
+.hero h1{font-size:32px;margin:15px 0}
+.hero p{line-height:1.8;color:#e5fff0}
+.welcome{background:#ffffff22;padding:25px;border-radius:20px;font-size:55px}
+.hero-btn{
+ display:inline-block;margin-top:20px;background:white;
+ color:#146b43;padding:13px 22px;border-radius:10px;
+ text-decoration:none;font-weight:bold
+}
+
+.container{max-width:1100px;margin:auto;padding:10px 20px 40px}
+.heading{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:30px 0 18px
+}
+.heading h2{color:#145c3c;font-size:24px}
+.heading span{color:#7b9688;font-size:13px}
+
+.subjects{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px
+}
+.subject{
+ background:white;border-radius:20px;padding:23px;
+ border:1px solid #e0eee5;box-shadow:0 5px 18px #145c3c0c
+}
+.subject-icon{
+ width:55px;height:55px;display:grid;place-items:center;
+ border-radius:16px;font-size:27px;background:#e3f8eb;
+ margin-bottom:18px
+}
+.subject h3{color:#145c3c;font-size:20px;margin-bottom:8px}
+.subject p{color:#779084;font-size:13px;margin-bottom:17px}
+.link{
+ display:block;text-decoration:none;color:#176c46;
+ background:#eff9f2;border-radius:9px;padding:12px;
+ margin-top:9px;font-weight:bold;font-size:14px
+}
+.link:hover{background:#d8f3e2}
+
+.leaderboard{
+ background:white;border:1px solid #d9eee0;
+ border-radius:18px;padding:20px;
+ box-shadow:0 5px 18px #145c3c0c
+}
+.rank-row{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:13px 8px;
+ border-bottom:1px solid #e8f1eb;gap:10px
+}
+.rank-left{display:flex;gap:12px;align-items:center}
+.rank-number{
+ background:#e3f8eb;color:#145c3c;width:32px;height:32px;
+ border-radius:50%;display:grid;place-items:center;font-weight:bold
+}
+.rank-marks{font-weight:bold;color:#14784b}
+#rankMessage{color:#648271;font-size:14px;padding:12px 0}
+.refresh-btn{
+ background:#198653;color:white;border:0;
+ border-radius:8px;padding:10px 15px;margin-top:12px;
+ font-weight:bold
+}
+
+.exam{
+ background:linear-gradient(120deg,#e1f7e9,#f8fffa);
+ border:1px solid #bce5cb;border-radius:22px;
+ padding:28px;margin-top:15px
+}
+.exam h3{color:#145c3c;font-size:22px;margin-bottom:10px}
+.exam p{color:#648271;line-height:1.6;font-size:14px}
+.exam-btn{
+ display:inline-block;margin-top:18px;background:#198653;
+ color:white;padding:13px 20px;border-radius:10px;
+ text-decoration:none;font-weight:bold
+}
+
+footer{
+ background:#104d34;color:white;text-align:center;
+ padding:30px 15px;line-height:2;margin-top:20px
+}
+footer p{font-size:13px;color:#d4eee0}
+
+@media(max-width:600px){
+ header{padding:16px;flex-wrap:wrap;gap:15px}
+ nav a{margin-left:8px;font-size:12px}
+ .hero{margin:15px;padding:30px 22px}
+ .hero h1{font-size:26px}
+ .welcome{font-size:40px;padding:17px}
+ .heading h2{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TEACHER / STUDENT ENTRY PAGE -->
+<div class="entry-screen" id="entryScreen">
+ <div class="entry-box">
+
+  <h1>🏫 ZPH SCHOOL MABGAM</h1>
+  <p>Welcome to our Learning Website</p>
+
+  <div id="roleChoice">
+   <button class="entry-btn" onclick="enterTeacher()">
+    👨‍🏫 Teacher
+   </button>
+
+   <button class="entry-btn" onclick="showStudentForm()">
+    🎓 Student
+   </button>
+  </div>
+
+  <div id="studentForm">
+   <h2 style="color:#145c3c;margin-bottom:15px">
+    Student Details
+   </h2>
+
+   <input id="studentName" type="text"
+    placeholder="Enter Your Full Name">
+
+   <div class="error" id="nameError"></div>
+
+   <button class="entry-btn" onclick="enterStudent()">
+    Next →
+   </button>
+
+   <button class="entry-btn" style="background:#777"
+    onclick="backToRoles()">
+    Back
+   </button>
+  </div>
+
+ </div>
+</div>
+
+<!-- HEADER -->
+<header>
+ <div class="logo">🏫 ZPH <span>SCHOOL MABGAM</span></div>
+
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#subjects">Subjects</a>
+  <a href="#leaderboard">Rank List</a>
+  <a href="#exams">Exams</a>
+ </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+ <div>
+  <p>WELCOME TO OUR SCHOOL</p>
+  <h1>Learn Today,<br>Lead Tomorrow.</h1>
+  <p>ZPH SCHOOL MABGAM – LEARNING WEBSITE</p>
+  <p>Learn • Practice • Succeed</p>
+
+  <a class="hero-btn" href="#subjects">
+   Explore Subjects →
+  </a>
+ </div>
+
+ <div class="welcome">🎓</div>
+</section>
+
+<main class="container">
+
+<!-- SUBJECTS -->
+<section id="subjects">
+ <div class="heading">
+  <h2>Explore Subjects</h2>
+  <span>Learn something new</span>
+ </div>
+
+ <div class="subjects">
+
+  <!-- SCIENCE -->
+  <div class="subject">
+   <div class="subject-icon">🔬</div>
+   <h3>Science</h3>
+   <p>Biology – Life Processes</p>
+
+   <a class="link" href="Test%201.html">
+    Biology Test 1 →
+   </a>
+
+   <a class="link" href="test2.html">
+    Biology Test 2 →
+   </a>
+  </div>
+
+  <!-- MATHS -->
+  <div class="subject">
+   <div class="subject-icon">📐</div>
+   <h3>Mathematics</h3>
+   <p>Class 10 – Real Numbers</p>
+
+   <a class="link" href="maths1.html">
+    Maths Test 1 →
+   </a>
+
+   <a class="link" href="maths2.html">
+    Maths Test 2 →
+   </a>
+
+   <a class="link" href="maths3.html">
+    Maths Test 3 →
+   </a>
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="subject">
+   <div class="subject-icon">🌍</div>
+   <h3>Social Studies</h3>
+   <p>Explore Social Studies</p>
+
+   <a class="link" href="geography1.html">
+    Geography Test 1 →
+   </a>
+
+   <a class="link" href="#exams">
+    History – Coming Soon
+   </a>
+
+   <a class="link" href="#exams">
+    Political Science – Coming Soon
+   </a>
+
+   <a class="link" href="#exams">
+    Economics – Coming Soon
+   </a>
+  </div>
+
+ </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="leaderboard">
+
+ <div class="heading">
+  <h2>🏆 Daily Top 10 Rank List</h2>
+  <span id="rankDate">Today's Rankings</span>
+ </div>
+
+ <div class="leaderboard">
+
+  <div id="rankMessage">
+   Loading today's rankings...
+  </div>
+
+  <div id="rankList"></div>
+
+  <button class="refresh-btn" onclick="loadLeaderboard()">
+   Refresh Rank List ↻
+  </button>
+
+ </div>
+</section>
+
+<!-- WRITTEN EXAM -->
+<section id="exams">
+
+ <div class="heading">
+  <h2>Written Examination</h2>
+  <span>Upload your answer</span>
+ </div>
+
+ <div class="exam">
+  <h3>✍️ Maths 8 Marks Test</h3>
+
+  <p>
+   Write your answer on paper, take a photo
+   and upload it for teacher review.
+  </p>
+
+  <a class="exam-btn"
+   href="https://docs.google.com/forms/d/e/1FAIpQLSdoks41TsKVxZDZqy7qzK1hxgcXGw24qNwfOgD8bbPn28ulnA/viewform?usp=dialog"
+   target="_blank" rel="noopener">
+
+   Upload Your Answer 📸 →
+  </a>
+ </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+ <h3>🏫 ZPH SCHOOL MABGAM</h3>
+ <p>LEARNING WEBSITE</p>
+ <p>Learn • Practice • Succeed</p>
+ <p>Education is the key to success.</p>
+</footer>
+
+<script>
+
+const LEADERBOARD_URL =
+"https://script.google.com/macros/s/AKfycbwXueFGTKVQlN6Wptc_uk-GluLVtQp-KeucdmDJEYhtSoIAPCHRnn3nJ93WumKFCA-l/exec";
+
+// TEACHER ENTRY
+function enterTeacher(){
+
+ sessionStorage.removeItem("studentName");
+
+ document.getElementById("entryScreen").style.display="none";
+}
+
+// STUDENT FORM
+function showStudentForm(){
+
+ document.getElementById("roleChoice").style.display="none";
+
+ document.getElementById("studentForm").style.display="block";
+}
+
+// BACK BUTTON
+function backToRoles(){
+
+ document.getElementById("studentForm").style.display="none";
+
+ document.getElementById("roleChoice").style.display="block";
+}
+
+// STUDENT ENTRY
+function enterStudent(){
+
+ const name=document.getElementById("studentName").value.trim();
+
+ if(!name){
+
+  document.getElementById("nameError").textContent=
+  "Please enter your full name.";
+
+  return;
+ }
+
+ sessionStorage.setItem("studentName",name);
+ localStorage.setItem("studentName",name);
+
+ document.getElementById("entryScreen").style.display="none";
+}
+
+// LEADERBOARD
+async function loadLeaderboard(){
+
+ const message=document.getElementById("rankMessage");
+ const list=document.getElementById("rankList");
+
+ message.textContent="Loading today's rankings...";
+ list.innerHTML="";
+
+ try{
+
+  const response=await fetch(LEADERBOARD_URL);
+
+  if(!response.ok){
+   throw new Error("Network error");
+  }
+
+  const data=await response.json();
+
+  if(!data.success){
+   throw new Error(data.message || "Could not load rankings");
+  }
+
+  document.getElementById("rankDate").textContent=
+  data.date || "Today";
+
+  if(!data.leaderboard || data.leaderboard.length===0){
+
+   message.textContent=
+   "No marks submitted today. Be the first!";
+
+   return;
+  }
+
+  message.textContent="Today's Top 10 Students";
+
+  data.leaderboard.slice(0,10).forEach((student,index)=>{
+
+   const row=document.createElement("div");
+   row.className="rank-row";
+
+   const left=document.createElement("div");
+   left.className="rank-left";
+
+   const number=document.createElement("div");
+   number.className="rank-number";
+   number.textContent=index+1;
+
+   const name=document.createElement("strong");
+   name.textContent=student.displayName || "Student";
+
+   const marks=document.createElement("div");
+   marks.className="rank-marks";
+
+   marks.textContent=
+   Number(student.totalMarks || 0)+" Marks";
+
+   left.appendChild(number);
+   left.appendChild(name);
+
+   row.appendChild(left);
+   row.appendChild(marks);
+
+   list.appendChild(row);
+
+  });
+
+ }catch(error){
+
+  message.textContent=
+  "Rank List loading failed. Please try again.";
+
+ }
+
+}
+
+// LOAD RANK LIST
+loadLeaderboard();
+
+</script>
+
+</body>
+</html>
