@@ -1,1 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8th Class - ZPH SCHOOL MABGAM</title>
+<style>
+*{box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:#e8f5e9;
+  margin:0;padding:15px;color:#183b2b
+}
+.container{
+  max-width:650px;margin:20px auto;background:white;
+  padding:22px;border-radius:20px;
+  box-shadow:0 4px 15px #0001
+}
+h1,h2{text-align:center;color:#16834b}
+.subtitle{text-align:center;color:#607d68}
+.subject{
+  display:block;width:100%;padding:16px;margin:12px 0;
+  border:0;border-radius:14px;background:#d9f5e3;
+  color:#176b3c;font-size:18px;font-weight:bold;
+  text-align:left;cursor:pointer
+}
+button{
+  padding:13px 20px;border:0;border-radius:12px;
+  background:#159653;color:white;font-size:16px;
+  font-weight:bold;cursor:pointer;margin-top:12px
+}
+.option{
+  display:block;width:100%;text-align:left;
+  padding:14px;margin:10px 0;background:#f1f8f3;
+  color:#234;border:2px solid #dce9df;border-radius:12px
+}
+.option.selected{background:#d4f5df;border-color:#159653}
+#quiz,#result{display:none}
+#progress{background:#e5e5e5;height:9px;border-radius:10px;margin:15px 0}
+#bar{background:#159653;height:9px;width:0;border-radius:10px}
+.small{color:#607d68;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>ZPH SCHOOL MABGAM</h1>
+  <h2>8th Class</h2>
+  <p class="subtitle">Select Your Subject</p>
 
+  <div id="subjects">
+    <button class="subject" onclick="startTest('telugu')">తెలుగు</button>
+    <button class="subject" onclick="startTest('english')">English</button>
+    <button class="subject" onclick="startTest('biology')">Biology</button>
+    <button class="subject" onclick="startTest('hindi')">Hindi</button>
+    <button class="subject" onclick="startTest('ps')">Physical Science (P.S)</button>
+    <button class="subject" onclick="startTest('maths')">Mathematics</button>
+    <button class="subject" onclick="startTest('social')">Social Studies</button>
+  </div>
+
+  <div id="quiz">
+    <h2 id="testTitle"></h2>
+    <p class="small" id="questionCount"></p>
+    <div id="progress"><div id="bar"></div></div>
+    <h3 id="question"></h3>
+    <div id="options"></div>
+    <button id="nextBtn" onclick="nextQuestion()">Continue →</button>
+    <br>
+    <button onclick="goHome()" style="background:#777">Back to Subjects</button>
+  </div>
+
+  <div id="result">
+    <h2>Test Completed!</h2>
+    <h3 id="score"></h3>
+    <p id="message" class="small"></p>
+    <button onclick="goHome()">Back to Subjects</button>
+  </div>
+</div>
+
+<script>
+const tests = {
+telugu:{
+title:"8th Class Telugu",
+questions:[
+["తెలుగు భాషలో అచ్చులు ఎన్ని?",["10","12","16","18"],2],
+["తెలుగు భాష ఏ లిపిలో రాయబడుతుంది?",["దేవనాగరి","తెలుగు","రోమన్","ఉర్దూ"],1],
+["'అమ్మ' అనే పదం ఏది?",["నామవాచకం","క్రియ","విశేషణం","అవ్యయం"],0],
+["భారత జాతీయ గీతాన్ని రచించినవారు ఎవరు?",["గురజాడ","రవీంద్రనాథ్ ఠాగూర్","వేమన","శ్రీశ్రీ"],1],
+["'మంచి' అనే పదం ఏది?",["నామవాచకం","క్రియ","విశేషణం","సర్వనామం"],2],
+["వేమన పద్యాలు ఏ ప్రక్రియకు చెందినవి?",["శతకం","కథ","నాటకం","నవల"],0],
+["'పుస్తకం' బహువచనం ఏది?",["పుస్తకము","పుస్తకాలు","పుస్తకాని","పుస్తకంలో"],1],
+["'వెలుగు' వ్యతిరేక పదం ఏది?",["ప్రకాశం","కాంతి","చీకటి","దీపం"],2],
+["'నీరు'కి పర్యాయపదం ఏది?",["జలం","గాలి","నిప్పు","నేల"],0],
+["వాక్యంలో పని తెలిపే పదం ఏది?",["నామవాచకం","క్రియ","విశేషణం","సర్వనామం"],1]
+]},
+english:{
+title:"8th Class English",
+questions:[
+["What is the plural of 'Child'?",["Childs","Children","Childes","Childrens"],1],
+["Choose the opposite of 'Brave'.",["Courageous","Strong","Cowardly","Bold"],2],
+["What is the past tense of 'Go'?",["Goed","Gone","Went","Going"],2],
+["Which is a noun?",["Beautiful","Run","School","Quickly"],2],
+["Choose the correct article: ___ apple.",["A","An","The","No article"],1],
+["What is the synonym of 'Happy'?",["Sad","Joyful","Angry","Weak"],1],
+["Which is a pronoun?",["Ravi","He","Book","School"],1],
+["Choose the correct spelling.",["Beautifull","Beutiful","Beautiful","Beautifal"],2],
+["What is the opposite of 'Early'?",["Soon","Late","Fast","Quick"],1],
+["Which punctuation mark ends a question?",["Full stop","Comma","Question mark","Colon"],2]
+]},
+biology:{
+title:"8th Class Biology",
+questions:[
+["Which is the basic unit of life?",["Tissue","Cell","Organ","System"],1],
+["Which organ pumps blood?",["Lungs","Brain","Heart","Kidney"],2],
+["Which part of a plant makes food?",["Root","Leaf","Stem","Flower"],1],
+["Which gas do plants absorb during photosynthesis?",["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],2],
+["Which organ helps us breathe?",["Heart","Lungs","Stomach","Liver"],1],
+["What is the green pigment in leaves?",["Haemoglobin","Chlorophyll","Melanin","Iodine"],1],
+["Which nutrient helps body growth?",["Protein","Water","Salt","Sugar"],0],
+["Which is a microorganism?",["Elephant","Bacteria","Tree","Fish"],1],
+["Which organ controls the human body?",["Heart","Brain","Kidney","Liver"],1],
+["Which animals eat only plants?",["Carnivores","Omnivores","Herbivores","Decomposers"],2]
+]},
+hindi:{
+title:"8th Class Hindi",
+questions:[
+["'जल' का अर्थ क्या है?",["आग","पानी","हवा","मिट्टी"],1],
+["'दिन' का विलोम शब्द क्या है?",["सुबह","शाम","रात","दोपहर"],2],
+["'सुंदर' का समानार्थी शब्द क्या है?",["खूबसूरत","बुरा","कठिन","छोटा"],0],
+["'लड़का' का बहुवचन क्या है?",["लड़की","लड़के","लड़कों","लड़का"],1],
+["'मैं' कौन सा शब्द है?",["संज्ञा","सर्वनाम","क्रिया","विशेषण"],1],
+["हिंदी दिवस कब मनाया जाता है?",["14 सितंबर","15 अगस्त","26 जनवरी","2 अक्टूबर"],0],
+["'पुस्तक' का अर्थ क्या है?",["कलम","किताब","घर","पेड़"],1],
+["'अच्छा' का विलोम क्या है?",["सुंदर","बुरा","बड़ा","नया"],1],
+["'खेलना' कौन सा शब्द है?",["क्रिया","संज्ञा","सर्वनाम","विशेषण"],0],
+["हिंदी की लिपि कौन सी है?",["रोमन","गुरुमुखी","देवनागरी","तेलुगु"],2]
+]},
+ps:{
+title:"8th Class Physical Science",
+questions:[
+["What is the SI unit of force?",["Joule","Newton","Watt","Pascal"],1],
+["Which instrument measures temperature?",["Barometer","Thermometer","Ammeter","Voltmeter"],1],
+["Which is a good conductor of electricity?",["Rubber","Plastic","Copper","Wood"],2],
+["What is the chemical formula of water?",["CO2","H2O","O2","NaCl"],1],
+["Which energy is produced by the Sun?",["Solar energy","Sound energy","Chemical energy","Nuclear energy"],0],
+["Which mirror is used as a rear-view mirror?",["Plane","Concave","Convex","None"],2],
+["Sound travels fastest in which medium?",["Vacuum","Gases","Liquids","Solids"],3],
+["What is the SI unit of electric current?",["Volt","Ampere","Ohm","Watt"],1],
+["Which force pulls objects towards Earth?",["Friction","Magnetic force","Gravity","Muscular force"],2],
+["Which of these is a transparent material?",["Wood","Clear glass","Stone","Metal"],1]
+]},
+maths:{
+title:"8th Class Mathematics",
+questions:[
+["What is 15 × 4?",["50","55","60","65"],2],
+["What is the square of 12?",["124","144","134","154"],1],
+["What is 3/4 + 1/4?",["1/2","1","2","3/4"],1],
+["What is the value of 5²?",["10","15","20","25"],3],
+["Solve: x + 7 = 12.",["3","4","5","6"],2],
+["What is the cube of 3?",["9","18","27","36"],2],
+["How many degrees are in a right angle?",["45°","60°","90°","180°"],2],
+["What is 25% of 200?",["25","40","50","75"],2],
+["What is the perimeter of a square with side 5 cm?",["10 cm","15 cm","20 cm","25 cm"],2],
+["What is the value of 2³ + 2?",["6","8","10","12"],2]
+]},
+social:{
+title:"8th Class Social Studies",
+questions:[
+["Who is known as the Father of the Indian Constitution?",["Mahatma Gandhi","Dr. B. R. Ambedkar","Jawaharlal Nehru","Sardar Patel"],1],
+["What is the capital of India?",["Mumbai","Chennai","New Delhi","Kolkata"],2],
+["Which is the largest continent?",["Africa","Asia","Europe","Australia"],1],
+["Who was the first Prime Minister of India?",["Mahatma Gandhi","Jawaharlal Nehru","Rajendra Prasad","Lal Bahadur Shastri"],1],
+["Which planet is known as the Red Planet?",["Venus","Mars","Jupiter","Saturn"],1],
+["How many houses are there in the Indian Parliament?",["One","Two","Three","Four"],1],
+["Which is the longest river in India?",["Godavari","Ganga","Krishna","Narmada"],1],
+["When did India become independent?",["1942","1947","1950","1952"],1],
+["Which is the smallest continent?",["Asia","Africa","Australia","Europe"],2],
+["What is the currency of India?",["Dollar","Euro","Rupee","Pound"],2]
+]}
+};
+
+let currentTest=null;
+let currentIndex=0;
+let answers=[];
+
+function startTest(subject){
+ currentTest=tests[subject];
+ currentIndex=0;
+ answers=[];
+ document.getElementById("subjects").style.display="none";
+ document.getElementById("result").style.display="none";
+ document.getElementById("quiz").style.display="block";
+ document.getElementById("testTitle").textContent=currentTest.title;
+ showQuestion();
+}
+
+function showQuestion(){
+ let q=currentTest.questions[currentIndex];
+ document.getElementById("questionCount").textContent=
+ "Question "+(currentIndex+1)+" of "+currentTest.questions.length;
+ document.getElementById("bar").style.width=
+ ((currentIndex+1)/currentTest.questions.length*100)+"%";
+ document.getElementById("question").textContent=
+ (currentIndex+1)+". "+q[0];
+
+ let html="";
+ q[1].forEach((option,i)=>{
+ html+=`<button class="option ${answers[currentIndex]===i?'selected':''}"
+ onclick="selectAnswer(${i})">${String.fromCharCode(65+i)}. ${option}</button>`;
+ });
+ document.getElementById("options").innerHTML=html;
+ document.getElementById("nextBtn").textContent=
+ currentIndex===currentTest.questions.length-1?"Submit Test":"Continue →";
+}
+
+function selectAnswer(i){
+ answers[currentIndex]=i;
+ showQuestion();
+}
+
+function nextQuestion(){
+ if(answers[currentIndex]===undefined){
+ alert("Please select an answer.");
+ return;
+ }
+ if(currentIndex<currentTest.questions.length-1){
+ currentIndex++;
+ showQuestion();
+ }else{
+ submitTest();
+ }
+}
+
+function submitTest(){
+ let score=0;
+ currentTest.questions.forEach((q,i)=>{
+ if(answers[i]===q[2]) score++;
+ });
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").textContent=
+ "Your Marks: "+score+" / "+currentTest.questions.length;
+ document.getElementById("message").textContent=
+ score>=8?"Excellent! Keep it up!":
+ score>=5?"Good effort! Practice more.":
+ "Keep practising. You can improve!";
+}
+
+function goHome(){
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="none";
+ document.getElementById("subjects").style.display="block";
+}
+</script>
+</body>
+  </html>
