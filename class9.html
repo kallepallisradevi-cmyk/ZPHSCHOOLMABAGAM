@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9th Class - ZPH SCHOOL</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:14px;color:#172033}
+.container{max-width:720px;margin:15px auto;background:white;padding:20px;border-radius:15px;box-shadow:0 3px 15px #ccd2dc}
+h1,h2,h3{text-align:center}
+h1{color:#174ea6}
+button{border:0;border-radius:9px;padding:12px 18px;background:#1769d2;color:white;font-size:16px;margin:5px;cursor:pointer}
+.subject{background:#eaf2ff;color:#174ea6;width:100%;text-align:left;font-weight:bold}
+.test{background:#16834b;width:100%}
+.option{display:block;width:100%;text-align:left;background:#f0f3f8;color:#172033;margin:9px 0;border:2px solid transparent}
+.option.selected{border-color:#1769d2;background:#dceaff}
+.hidden{display:none}
+.small{color:#667085;text-align:center}
+.result{padding:15px;background:#eaf7ee;border-radius:10px;text-align:center}
+.review{padding:13px;margin:12px 0;border:1px solid #ddd;border-radius:10px}
+.good{color:#16834b;font-weight:bold}
+.bad{color:#c62828;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>ZPH SCHOOL</h1>
+<h2>9th Class Online Tests</h2>
+<p class="small">AP SCERT Practice Tests - Semester 1 & Semester 2</p>
+<div id="home"></div>
+<div id="quiz" class="hidden">
+<h3 id="testTitle"></h3>
+<p id="progress" class="small"></p>
+<h3 id="question"></h3>
+<div id="options"></div>
+<button id="next" onclick="nextQuestion()">Continue</button>
+</div>
+<div id="result" class="hidden"></div>
+</div>
+
+<script>
+const banks = {
+"Telugu":[
+[
+["'ప్రకృతి'కి పర్యాయపదం?","స్వభావం","వికృతి","కృత్రిమం","అసత్యం",0,"స్వభావం ప్రకృతికి దగ్గర అర్థం కలిగిన పదం."],
+["'విజయం' వ్యతిరేక పదం?","జయం","పరాజయం","సంతోషం","ధైర్యం",1,"పరాజయం అనేది విజయానికి వ్యతిరేక పదం."],
+["'ఆమె పాట పాడింది'లో క్రియ ఏది?","ఆమె","పాట","పాడింది","ఏదీ కాదు",2,"పాడింది అనే పదం పనిని తెలియజేస్తుంది."],
+["'విద్యార్థులు' ఏ వచనం?","ఏకవచనం","బహువచనం","ద్వివచనం","ఏదీ కాదు",1,"విద్యార్థులు అనేది బహువచన రూపం."],
+["'సత్యం' వ్యతిరేక పదం?","నిజం","అసత్యం","ధర్మం","న్యాయం",1,"అసత్యం అనేది సత్యానికి వ్యతిరేక పదం."],
+["'గగనం' అర్థం?","భూమి","ఆకాశం","సముద్రం","అడవి",1,"గగనం అంటే ఆకాశం."],
+["'మంచి బాలుడు'లో విశేషణం?","మంచి","బాలుడు","లో","ఏదీ కాదు",0,"మంచి అనే పదం బాలుడి గుణాన్ని తెలియజేస్తుంది."],
+["వాక్యం చివర సాధారణంగా వాడే గుర్తు?","కామా","పూర్తివిరామం","ప్రశ్నార్థకం","ఉద్ధరణ",1,"సాధారణ వాక్యం చివర పూర్తివిరామం వాడతారు."],
+["'నేను రేపు వస్తాను' ఏ కాలం?","భూత","వర్తమాన","భవిష్యత్","ఏదీ కాదు",2,"రేపు వస్తాను అనేది భవిష్యత్తులో జరిగే పనిని సూచిస్తుంది."],
+["కథలో పాత్రల సంభాషణలను ఏమంటారు?","సంభాషణలు","శీర్షిక","ఉపోద్ఘాతం","ముగింపు",0,"పాత్రలు మాట్లాడుకునే మాటలను సంభాషణలు అంటారు."]
+],
+[
+["'అమృతం' వ్యతిరేక పదం?","విషం","తేనె","పాలు","నీరు",0,"విషం అమృతానికి వ్యతిరేక భావాన్ని ఇస్తుంది."],
+["'సముద్రం' పర్యాయపదం?","సాగరం","పర్వతం","నది","చెరువు",0,"సాగరం సముద్రానికి పర్యాయపదం."],
+["'పిల్లలు ఆడుతున్నారు'లో కర్త ఎవరు?","ఆడుతున్నారు","పిల్లలు","లో","ఏదీ కాదు",1,"పని చేస్తున్నవారు పిల్లలు కాబట్టి కర్త."],
+["'చదివాడు' ఏ పదభేదం?","నామవాచకం","క్రియ","విశేషణం","సర్వనామం",1,"చదివాడు అనే పదం చర్యను తెలియజేస్తుంది."],
+["'వేగం'కి వ్యతిరేక పదం?","త్వర","నెమ్మది","చురుకు","పరుగులు",1,"నెమ్మది వేగానికి వ్యతిరేక భావం."],
+["'వారు' ఏ పదభేదం?","సర్వనామం","క్రియ","విశేషణం","అవ్యయం",0,"వారు అనేది నామవాచకానికి బదులుగా వాడే సర్వనామం."],
+["ఒక కవితలో పంక్తుల సమూహాన్ని ఏమంటారు?","పద్యభాగం","అధ్యాయం","పేరా","శీర్షిక",0,"కవితలోని పంక్తుల సమూహాన్ని పద్యభాగంగా పేర్కొంటారు."],
+["'ధైర్యవంతుడు'లో ప్రధాన భావం?","భయం","సాహసం","బాధ","అలసట",1,"ధైర్యవంతుడు అంటే సాహసం కలిగిన వ్యక్తి."],
+["'చెట్లు పచ్చగా ఉన్నాయి'లో విశేషణం?","చెట్లు","పచ్చగా","ఉన్నాయి","లో",1,"పచ్చగా అనేది చెట్ల రంగును వివరిస్తుంది."],
+["భాషలో భావాలను తెలిపే పూర్తి పద సమూహం?","వాక్యం","అక్షరం","గుణింతం","వర్ణం",0,"పూర్తి భావాన్ని తెలిపే పదాల సమూహం వాక్యం."]
+]
+],
+"English":[
+[
+["Choose the synonym of 'ancient'.","Modern","Old","New","Future",1,"Old has a similar meaning to ancient."],
+["Choose the antonym of 'expand'.","Increase","Enlarge","Contract","Extend",2,"Contract means to become smaller."],
+["Identify the adjective: 'A beautiful flower'.","A","Beautiful","Flower","None",1,"Beautiful describes the noun flower."],
+["Choose the correct tense: She ___ to school every day.","go","goes","going","gone",1,"She is third-person singular, so the verb is goes."],
+["Plural of 'criterion'?","Criterions","Criteria","Criterias","Criterion",1,"Criteria is the plural form of criterion."],
+["Choose the correct passive voice: 'He wrote a letter.'","A letter wrote him.","A letter was written by him.","He was written a letter.","A letter is writing.",1,"The object becomes the subject in passive voice."],
+["Choose the correct article: He is ___ honest man.","a","an","thee","no article",1,"An is used before the vowel sound in honest."],
+["Identify the conjunction: 'I stayed home because it rained.'","I","home","because","rained",2,"Because joins the reason to the main clause."],
+["Choose the correct preposition: She is good ___ Mathematics.","in","on","at","by",2,"The expression is good at Mathematics."],
+["What is the noun form of 'decide'?","Decisive","Decision","Deciding","Decided",1,"Decision is the noun form of decide."]
+],
+[
+["Opposite of 'generous'?","Kind","Selfish","Helpful","Giving",1,"Selfish is the opposite of generous."],
+["Past participle of 'write'?","Wrote","Writing","Written","Writes",2,"Written is the past participle of write."],
+["Identify the adverb: 'He ran quickly.'","He","ran","quickly","None",2,"Quickly describes how he ran."],
+["Choose the correct sentence.","They has arrived.","They have arrived.","They is arrived.","They was arrive.",1,"They takes have in the present perfect tense."],
+["Synonym of 'rapid'?","Slow","Fast","Weak","Late",1,"Fast means rapid."],
+["Change into indirect speech: He said, 'I am tired.'","He said that I am tired.","He said that he was tired.","He says tired.","He told I tired.",1,"The pronoun and tense change in reported speech."],
+["Choose the correct comparative form of 'good'.","Gooder","Best","Better","More good",2,"Better is the comparative form of good."],
+["Which is a complex sentence?","I came and I saw.","I came because you called.","Come here.","The sun shines.",1,"It has a main clause and a dependent clause."],
+["Choose the correct spelling.","Environment","Enviroment","Envirenment","Environmant",0,"Environment is the correct spelling."],
+["Identify the subject: 'The children played outside.'","Played","Outside","The children","None",2,"The children perform the action, so they are the subject."]
+]
+],
+"Hindi":[
+[
+["'स्वतंत्रता' का अर्थ क्या है?","आजादी","गुलामी","डर","दुःख",0,"स्वतंत्रता का अर्थ आजादी है।"],
+["'सत्य' का विलोम क्या है?","सच","असत्य","धर्म","न्याय",1,"असत्य सत्य का विलोम है।"],
+["'जल' का समानार्थी शब्द?","पानी","आग","हवा","मिट्टी",0,"जल का समानार्थी पानी है।"],
+["'लड़का' का स्त्रीलिंग क्या है?","लड़के","लड़की","लड़कों","बच्चे",1,"लड़का का स्त्रीलिंग लड़की है।"],
+["'सुंदर फूल' में विशेषण कौन-सा है?","फूल","सुंदर","में","कोई नहीं",1,"सुंदर फूल का गुण बताता है।"],
+["'मैं विद्यालय जाता हूँ' में सर्वनाम?","विद्यालय","जाता","मैं","हूँ",2,"मैं एक सर्वनाम है।"],
+["'खेलना' कौन-सा शब्द है?","क्रिया","संज्ञा","विशेषण","सर्वनाम",0,"खेलना एक कार्य को दर्शाता है।"],
+["'दिन' का विलोम?","सुबह","रात","प्रकाश","समय",1,"दिन का विलोम रात है।"],
+["'पुस्तक' का अर्थ?","किताब","कलम","मेज","घर",0,"पुस्तक का अर्थ किताब है।"],
+["प्रश्न के अंत में कौन-सा चिह्न लगता है?","।","?","! ",1,"प्रश्न के अंत में प्रश्नवाचक चिह्न लगता है।"]
+],
+[
+["'सुख' का विलोम क्या है?","आनंद","दुःख","खुशी","हर्ष",1,"दुःख सुख का विलोम है।"],
+["'आकाश' का समानार्थी?","गगन","धरती","समुद्र","वन",0,"गगन आकाश का समानार्थी है।"],
+["'बच्चे खेल रहे हैं' में क्रिया?","बच्चे","खेल रहे हैं","हैं","कोई नहीं",1,"खेल रहे हैं कार्य को दर्शाता है।"],
+["'नदी' का बहुवचन?","नदियाँ","नदीयों","नदिया","नदी",0,"नदी का बहुवचन नदियाँ है।"],
+["'कठिन' का विलोम?","मुश्किल","सरल","कठोर","भारी",1,"सरल कठिन का विलोम है।"],
+["'मित्र' का समानार्थी?","दोस्त","शत्रु","दुश्मन","विरोधी",0,"दोस्त मित्र का समानार्थी है।"],
+["'वह' कौन-सा शब्द है?","सर्वनाम","क्रिया","विशेषण","अव्यय",0,"वह किसी नाम के स्थान पर प्रयुक्त होता है।"],
+["'ईमानदार' कौन-सा शब्द है?","विशेषण","क्रिया","सर्वनाम","संज्ञा",0,"ईमानदार व्यक्ति का गुण बताता है।"],
+["वाक्य के अंत में सामान्यतः कौन-सा चिह्न लगता है?","पूर्ण विराम","अल्प विराम","प्रश्न चिह्न","उद्धरण",0,"साधारण कथन के अंत में पूर्ण विराम लगता है।"],
+["'परिश्रम' का अर्थ?","मेहनत","आलस","डर","क्रोध",0,"परिश्रम का अर्थ मेहनत है।"]
+]
+],
+"Mathematics":[
+[
+["What is the value of √144?","10","11","12","14",2,"12 × 12 = 144, so √144 = 12."],
+["Solve: 2x + 5 = 15.","4","5","6","10",1,"2x = 10, therefore x = 5."],
+["What is the degree of 3x² + 2x + 1?","1","2","3","0",1,"The highest power of x is 2."],
+["What is the value of (a+b)²?","a²+b²","a²+2ab+b²","a²-2ab+b²","2a+2b",1,"The identity is (a+b)² = a² + 2ab + b²."],
+["The sum of angles in a triangle is?","90°","180°","270°","360°",1,"The interior angles of a triangle total 180 degrees."],
+["What is the slope of a horizontal line?","0","1","-1","Undefined",0,"A horizontal line has zero rise, so its slope is zero."],
+["Factorise x² - 9.","(x-9)(x+1)","(x-3)(x+3)","(x-1)(x+9)","(x+9)²",1,"This is a difference of squares."],
+["What is the probability of getting a head on a fair coin?","0","1/4","1/2","1",2,"There is one favourable outcome out of two equally likely outcomes."],
+["Find the mean of 4, 6, 8.","4","6","8","18",1,"(4+6+8)/3 = 6."],
+["What is the circumference of a circle?","πr²","2πr","πd²","r²",1,"Circumference equals 2πr."]
+],
+[
+["Solve: 3x - 7 = 11.","4","5","6","7",2,"3x = 18, so x = 6."],
+["What is the value of 5² - 3²?","8","16","25","34",1,"25 - 9 = 16."],
+["What is the distance between (0,0) and (3,4)?","3","4","5","7",2,"Distance = √(3²+4²) = 5."],
+["Area of a triangle?","Base × height","1/2 × base × height","2 × base × height","Base + height",1,"Triangle area is half the product of base and height."],
+["What is the value of π approximately?","2.14","3.14","4.13","1.34",1,"Pi is approximately 3.14."],
+["If x=2, find x³ + 1.","7","8","9","10",2,"2³ + 1 = 8 + 1 = 9."],
+["What is the median of 2, 5, 7, 9, 10?","5","7","9","10",1,"The middle value in the ordered list is 7."],
+["A right angle measures?","45°","60°","90°","180°",2,"A right angle is exactly 90 degrees."],
+["What is the product of (x+2)(x+3)?","x²+5x+6","x²+6","x²+6x+5","x²+5",0,"Multiplying gives x² + 3x + 2x + 6."],
+["What is the volume of a cube of side 3 cm?","9 cm³","18 cm³","27 cm³","36 cm³",2,"Volume = side³ = 3³ = 27 cm³."]
+]
+],
+"Physical Science":[
+[
+["What is the SI unit of force?","Joule","Newton","Watt","Pascal",1,"Force is measured in newtons."],
+["What is speed?","Distance/time","Time/distance","Mass/volume","Force/area",0,"Speed is distance travelled per unit time."],
+["Which law states that every action has an equal and opposite reaction?","First law","Second law","Third law","Law of gravitation",2,"Newton's third law describes action and reaction."],
+["What is the SI unit of work?","Newton","Joule","Watt","Metre",1,"Work is measured in joules."],
+["Which mirror is used as a rear-view mirror in vehicles?","Plane","Concave","Convex","None",2,"A convex mirror gives a wider field of view."],
+["What is the speed of light in vacuum approximately?","3×10⁶ m/s","3×10⁸ m/s","3×10⁴ m/s","300 m/s",1,"Light travels at approximately 3×10⁸ metres per second."],
+["Which particle has a negative charge?","Proton","Neutron","Electron","Nucleus",2,"Electrons carry negative electric charge."],
+["What is the unit of electric current?","Volt","Ampere","Ohm","Watt",1,"Electric current is measured in amperes."],
+["Which is a good conductor of electricity?","Rubber","Copper","Wood","Plastic",1,"Copper allows electric current to pass easily."],
+["What is frequency measured in?","Hertz","Joule","Newton","Metre",0,"Frequency is measured in hertz."]
+],
+[
+["What is acceleration?","Change in velocity/time","Distance/time","Mass × volume","Force × distance",0,"Acceleration is the rate of change of velocity."],
+["What is the SI unit of power?","Joule","Watt","Newton","Ampere",1,"Power is measured in watts."],
+["Which energy does a moving object possess?","Potential","Kinetic","Chemical","Nuclear",1,"Moving objects possess kinetic energy."],
+["Which lens is thicker at the centre?","Concave","Convex","Plane glass","None",1,"A convex lens is thicker at the centre."],
+["What is the unit of resistance?","Ohm","Volt","Ampere","Watt",0,"Electrical resistance is measured in ohms."],
+["Which device measures electric current?","Voltmeter","Ammeter","Thermometer","Barometer",1,"An ammeter measures electric current."],
+["Sound cannot travel through?","Water","Air","Steel","Vacuum",3,"Sound needs a material medium and cannot travel through vacuum."],
+["What is the approximate value of acceleration due to gravity on Earth?","9.8 m/s²","5 m/s²","15 m/s²","20 m/s²",0,"Near Earth's surface it is approximately 9.8 m/s²."],
+["Which type of wave is sound in air?","Transverse","Longitudinal","Electromagnetic","Light",1,"Sound travels through compressions and rarefactions."],
+["What is the commercial unit of electrical energy?","Watt","Kilowatt-hour","Ampere","Ohm",1,"Electrical energy consumption is commonly measured in kilowatt-hours."]
+]
+],
+"Biology":[
+[
+["What is the basic unit of life?","Cell","Tissue","Organ","Organ system",0,"The cell is the basic structural and functional unit of life."],
+["Which organelle is called the powerhouse of the cell?","Nucleus","Mitochondrion","Ribosome","Vacuole",1,"Mitochondria release energy through cellular respiration."],
+["Which tissue transports water in plants?","Phloem","Xylem","Epidermis","Cork",1,"Xylem transports water and minerals from roots."],
+["Which pigment absorbs light for photosynthesis?","Chlorophyll","Haemoglobin","Melanin","Keratin",0,"Chlorophyll absorbs light energy."],
+["Which blood cells help fight infection?","RBC","WBC","Platelets","Plasma",1,"White blood cells help defend the body against pathogens."],
+["What is the functional unit of the kidney?","Neuron","Nephron","Alveolus","Villus",1,"The nephron filters blood and forms urine."],
+["Which part of the brain controls balance?","Cerebellum","Cerebrum","Medulla","Spinal cord",0,"The cerebellum helps coordinate movement and balance."],
+["Which process releases energy from food?","Respiration","Photosynthesis","Transpiration","Pollination",0,"Respiration releases energy from food molecules."],
+["What is the male reproductive cell called?","Ovum","Sperm","Zygote","Embryo",1,"The sperm is the male gamete."],
+["Which organisms decompose dead matter?","Decomposers","Producers","Herbivores","Carnivores",0,"Decomposers break down dead organisms and recycle nutrients."]
+],
+[
+["What is the basic unit of heredity?","Gene","Cell wall","Tissue","Organ",0,"Genes carry hereditary information."],
+["Which molecule carries genetic information?","DNA","Starch","Fat","Water",0,"DNA stores hereditary information in cells."],
+["What is the process of cell division for growth called?","Mitosis","Pollination","Digestion","Transpiration",0,"Mitosis produces two genetically similar daughter cells."],
+["Which organ exchanges gases in humans?","Lungs","Stomach","Kidney","Liver",0,"Gas exchange takes place in the alveoli of the lungs."],
+["Which hormone helps regulate blood sugar?","Insulin","Adrenaline","Thyroxine","Oestrogen",0,"Insulin helps lower blood glucose levels."],
+["What is the loss of water vapour from leaves called?","Transpiration","Respiration","Germination","Fertilisation",0,"Transpiration is water loss through aerial parts of plants."],
+["Which part of a flower produces pollen?","Anther","Stigma","Ovary","Sepal",0,"The anther produces pollen grains."],
+["Which vitamin is produced in skin in sunlight?","Vitamin A","Vitamin B12","Vitamin C","Vitamin D",3,"Sunlight helps the skin produce vitamin D."],
+["What is a group of similar cells performing a function?","Tissue","Organ","Organism","System",0,"A tissue is a group of similar cells working together."],
+["Which organisms make their own food?","Autotrophs","Parasites","Carnivores","Decomposers",0,"Autotrophs produce their own food, often through photosynthesis."]
+]
+],
+"History":[
+[
+["What was the French Revolution's famous slogan?","Liberty, Equality, Fraternity","Peace and Trade","Work and Wealth","Land and Water",0,"The slogan expressed the revolution's ideals."],
+["In which year did the French Revolution begin?","1776","1789","1815","1857",1,"The French Revolution began in 1789."],
+["Who was the first President of the Indian National Congress?","W.C. Bonnerjee","Mahatma Gandhi","Jawaharlal Nehru","Sardar Patel",0,"W.C. Bonnerjee presided over the first session in 1885."],
+["What was the main aim of the Non-Cooperation Movement?","Boycott British institutions","Support colonial rule","Expand foreign rule","Stop education",0,"The movement encouraged non-cooperation with British rule."],
+["Who led the Dandi March?","Mahatma Gandhi","Subhas Chandra Bose","B.R. Ambedkar","Bhagat Singh",0,"Gandhi led the Salt March in 1930."],
+["When did India become independent?","1942","1945","1947","1950",2,"India became independent on 15 August 1947."],
+["Who founded the Mauryan Empire?","Ashoka","Chandragupta Maurya","Harsha","Samudragupta",1,"Chandragupta Maurya founded the Mauryan Empire."],
+["Which emperor promoted Dhamma after the Kalinga War?","Ashoka","Akbar","Babur","Shivaji",0,"Ashoka promoted Dhamma after the Kalinga War."],
+["What was the main purpose of the Quit India Movement?","End British rule","Support British rule","Promote trade only","Expand princely states",0,"The movement demanded an end to British rule in India."],
+["Who is associated with the slogan 'Jai Hind'?","Subhas Chandra Bose","Lord Curzon","Robert Clive","Warren Hastings",0,"Subhas Chandra Bose popularised the slogan Jai Hind."]
+],
+[
+["Who was known as the Iron Man of India?","Sardar Vallabhbhai Patel","Mahatma Gandhi","Rabindranath Tagore","Bal Gangadhar Tilak",0,"Sardar Patel was popularly called the Iron Man of India."],
+["Which event took place in 1857?","Revolt of 1857","Dandi March","Quit India Movement","Jallianwala Bagh",0,"The Revolt of 1857 was a major uprising against British rule."],
+["Who wrote the national song Vande Mataram?","Bankim Chandra Chatterjee","Tagore","Sarojini Naidu","Premchand",0,"Bankim Chandra Chatterjee wrote Vande Mataram."],
+["Who founded the Mughal Empire in India?","Akbar","Babur","Humayun","Shah Jahan",1,"Babur established Mughal rule after the First Battle of Panipat."],
+["Which ruler built the Taj Mahal?","Akbar","Shah Jahan","Aurangzeb","Babur",1,"Shah Jahan commissioned the Taj Mahal."],
+["Who was the leader of the Indian National Army?","Subhas Chandra Bose","Gandhi","Nehru","Patel",0,"Subhas Chandra Bose led the Indian National Army."],
+["Which movement began in 1920?","Non-Cooperation Movement","Quit India Movement","Swadeshi Movement","Civil Disobedience Movement",0,"The Non-Cooperation Movement began in 1920."],
+["Who gave the call 'Do or Die'?","Mahatma Gandhi","Nehru","Tilak","Bose",0,"Gandhi gave the slogan during the Quit India Movement."],
+["When was the Constitution of India adopted?","1947","1949","1950","1952",1,"The Constitution was adopted on 26 November 1949."],
+["Who was the first Prime Minister of independent India?","Jawaharlal Nehru","Rajendra Prasad","Sardar Patel","Lal Bahadur Shastri",0,"Jawaharlal Nehru became India's first Prime Minister."]
+]
+],
+"Politics":[
+[
+["What is democracy?","Government chosen by people","Rule by a king only","Rule by army","Rule by one family",0,"Democracy gives people the power to choose representatives."],
+["What is the supreme law of India?","Constitution","A school rule","A government notice","A newspaper",0,"The Constitution is the supreme law of India."],
+["Who is the head of the Indian state?","President","Prime Minister","Chief Minister","Governor",0,"The President is the constitutional head of the Indian state."],
+["Who heads the Union Council of Ministers?","Prime Minister","President","Chief Justice","Speaker",0,"The Prime Minister heads the Union Council of Ministers."],
+["Which body makes laws at the Union level?","Parliament","Supreme Court","Election Commission","Municipality",0,"Parliament is the Union legislature."],
+["What is universal adult franchise?","Voting right for eligible adults","Voting only for rich people","Voting only for officials","Voting only for men",0,"Eligible adult citizens have the right to vote."],
+["Which institution conducts elections in India?","Election Commission","Supreme Court","Planning body","Police department",0,"The Election Commission supervises elections."],
+["What is secularism?","Equal treatment of religions by the state","Rule by one religion","No rights for citizens","Only one language",0,"A secular state does not favour one religion."],
+["What is federalism?","Division of powers between levels of government","One person controls everything","No government","Only local rule",0,"Federalism shares powers between different levels of government."],
+["What is the main role of the judiciary?","Interpret laws and deliver justice","Make school books","Collect all taxes","Conduct farming",0,"The judiciary interprets laws and resolves disputes."]
+],
+[
+["Which house is called the Lower House of Parliament?","Lok Sabha","Rajya Sabha","Legislative Council","Supreme Court",0,"Lok Sabha is the Lower House of Parliament."],
+["Which house represents the states in Parliament?","Rajya Sabha","Lok Sabha","Gram Sabha","Municipality",0,"Rajya Sabha represents the states and Union Territories."],
+["What is a fundamental right?","Basic constitutional right","A private favour","A school prize","A tax",0,"Fundamental rights protect essential freedoms."],
+["Who appoints the Prime Minister of India?","President","Chief Justice","Governor","Speaker",0,"The President appoints the Prime Minister."],
+["What is a coalition government?","Government formed by multiple parties","Government by one judge","Military government","Village committee",0,"A coalition is formed when parties join to govern."],
+["What does the rule of law mean?","Everyone is subject to law","Only citizens follow laws","Rulers are above law","No laws exist",0,"The rule of law means laws apply equally."],
+["Which body settles disputes between states and the Union under the Constitution?","Supreme Court","Municipality","Gram Panchayat","Election Commission",0,"The Supreme Court has constitutional jurisdiction over such disputes."],
+["What is local self-government?","Local people manage local affairs","Foreign rule","Central government only","Private company rule",0,"Local self-government gives local bodies responsibility for local issues."],
+["What is the minimum voting age in India?","16","18","21","25",1,"Eligible Indian citizens can vote from the age of 18."],
+["What is a constituency?","Area represented by an elected member","A court room","A school subject","A tax office",0,"A constituency is an area from which representatives are elected."]
+]
+],
+"Economics":[
+[
+["What is an economy?","System of production and distribution","A type of government only","A river system","A language",0,"An economy includes production, distribution and consumption."],
+["What is agriculture?","Growing crops and related activities","Making machines only","Mining only","Banking only",0,"Agriculture involves cultivation and allied activities."],
+["What is human capital?","Skills, education and health of people","Only money","Only buildings","Only machines",0,"Education, skills and health improve people's productive abilities."],
+["What is unemployment?","People willing to work but unable to find work","People on holiday","People studying","People who have retired",0,"Unemployment occurs when people seeking work cannot find jobs."],
+["What is a budget?","Statement of income and expenditure","A history book","A weather report","A map",0,"A budget plans income and spending."],
+["What is a bank deposit?","Money kept in a bank","Money destroyed","A type of tax","A crop",0,"A deposit is money placed in a bank for safekeeping."],
+["What is demand?","Quantity consumers are willing to buy","Quantity produced only","Government tax","Money printed",0,"Demand is the willingness and ability to buy a good or service."],
+["What is a market?","Place or system where buyers and sellers interact","Only a school","A mountain","A river",0,"Markets connect buyers and sellers."],
+["What is poverty?","Lack of resources for basic needs","High income","Large savings","High production",0,"Poverty means insufficient resources to meet basic needs."],
+["What is a public good?","A service available for public use","A private toy","A personal diary","A private gift",0,"Public goods and services benefit the community."]
+],
+[
+["What is inflation?","General rise in prices","Fall in population","Increase in rainfall","Decrease in roads",0,"Inflation is a sustained rise in the general price level."],
+["What is a consumer?","Person who uses goods or services","Only a factory owner","Only a seller","A government office",0,"Consumers use goods and services."],
+["What is production?","Creating goods and services","Only buying products","Only saving money","Only paying taxes",0,"Production creates goods and services to satisfy needs."],
+["What is saving?","Income not spent","All income spent","Borrowed money only","A type of tax",0,"Saving is the part of income that is not consumed."],
+["What is a loan?","Money borrowed with an obligation to repay","A gift always","A tax refund","A salary",0,"A loan is borrowed money that must be repaid."],
+["What is a cooperative?","Organisation owned and managed by members","A private kingdom","A court","A school subject",0,"Cooperatives are formed by members for shared benefit."],
+["What is GDP?","Value of final goods and services produced in a country","Total rainfall","Number of schools","Population only",0,"GDP measures the value of final production within a country."],
+["What is an occupation?","Work a person does to earn a living","A holiday","A festival","A type of bank",0,"An occupation is a person's regular work or profession."],
+["What is a tax?","Compulsory payment to government","A private gift","A bank loan","A market price",0,"Taxes help governments fund public services."],
+["What is sustainable development?","Development that considers future generations","Using all resources immediately","Stopping all development","Only building factories",0,"It meets present needs without harming future generations' ability to meet theirs."]
+]
+],
+"Geography":[
+[
+["Which is the largest continent?","Asia","Africa","Europe","Australia",0,"Asia is the largest continent by area."],
+["Which is the longest river in India?","Ganga","Godavari","Krishna","Narmada",0,"The Ganga is generally recognised as India's longest river."],
+["What is the imaginary line at 0° latitude?","Equator","Tropic of Cancer","Prime Meridian","Arctic Circle",0,"The Equator divides Earth into Northern and Southern Hemispheres."],
+["Which soil is suitable for cotton?","Black soil","Laterite soil","Mountain soil","Desert soil",0,"Black soil retains moisture and is suitable for cotton."],
+["What causes seasons?","Earth's revolution and tilted axis","Only Earth's rotation","Moon's phases","Ocean waves",0,"Earth's tilt and revolution cause seasonal changes."],
+["Which is a renewable resource?","Solar energy","Coal","Petroleum","Natural gas",0,"Solar energy is naturally replenished."],
+["What is a delta?","Deposits at a river mouth","Mountain peak","Desert dune","Ocean trench",0,"A delta forms from sediment deposited near a river mouth."],
+["Which instrument records earthquakes?","Seismograph","Barometer","Thermometer","Hygrometer",0,"A seismograph records ground movements."],
+["What is monsoon?","Seasonal reversal of winds","Permanent snowfall","Ocean depth","Earthquake",0,"Monsoon winds change direction seasonally and bring rainfall."],
+["Which gas is most abundant in Earth's atmosphere?","Nitrogen","Oxygen","Carbon dioxide","Hydrogen",0,"Nitrogen makes up about 78% of the atmosphere."]
+],
+[
+["What is the Tropic of Cancer latitude?","23½° North","23½° South","0°","66½° South",0,"The Tropic of Cancer lies at approximately 23½ degrees north."],
+["Which river flows west into the Arabian Sea?","Narmada","Godavari","Mahanadi","Ganga",0,"The Narmada flows westwards into the Arabian Sea."],
+["What is a peninsula?","Land surrounded by water on three sides","Land surrounded on all sides","A high mountain","A desert",0,"A peninsula is surrounded by water on three sides."],
+["Which layer protects Earth from much harmful ultraviolet radiation?","Ozone layer","Troposphere only","Core","Mantle",0,"The ozone layer absorbs much of the Sun's harmful UV radiation."],
+["What is the main cause of tides?","Gravitational pull of Moon and Sun","Wind only","Rainfall","Earthquakes",0,"The Moon's and Sun's gravity influence ocean tides."],
+["Which is a major food crop in India?","Rice","Tea only","Rubber only","Coffee only",0,"Rice is one of India's major food crops."],
+["What is urbanisation?","Growth of towns and cities","Growth of forests","Decrease in roads","Movement to villages only",0,"Urbanisation is the increasing share of people living in urban areas."],
+["What is a natural disaster?","Severe natural event causing damage","A school test","A market","A festival",0,"Natural disasters are hazardous natural events that cause serious harm."],
+["Which resource is obtained from forests?","Timber","Petroleum","Iron ore","Natural gas",0,"Timber is an important forest product."],
+["What is population density?","People per unit area","Births per year only","Total rainfall","Number of rivers",0,"Population density measures people living per unit area."]
+]
+]
+};
+
+let subject="",testNo=1,questions=[],index=0,answers=[];
+
+function showHome(){
+document.getElementById("home").classList.remove("hidden");
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("result").classList.add("hidden");
+let h="<h2>Social Studies</h2>";
+["History","Politics","Economics","Geography"].forEach(s=>h+=subjectButton(s));
+h+="<h2>Other Subjects</h2>";
+["Telugu","English","Hindi","Mathematics","Physical Science","Biology"].forEach(s=>h+=subjectButton(s));
+document.getElementById("home").innerHTML=h;
+}
+function subjectButton(s){
+return `<button class="subject" onclick="chooseSubject('${s}')">${s}</button>`;
+}
+function chooseSubject(s){
+subject=s;
+document.getElementById("home").innerHTML=
+`<h2>${s}</h2>
+<button class="test" onclick="startTest(1)">Test 1 - Semester 1</button>
+<button class="test" onclick="startTest(2)">Test 2 - Semester 2</button>
+<button onclick="showHome()">Back to Subjects</button>`;
+}
+function startTest(n){
+testNo=n;
+questions=banks[subject][n-1];
+index=0;
+answers=Array(questions.length).fill(null);
+document.getElementById("home").classList.add("hidden");
+document.getElementById("result").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+document.getElementById("testTitle").innerText=subject+" - Test "+n;
+showQuestion();
+}
+function showQuestion(){
+let q=questions[index];
+document.getElementById("progress").innerText="Question "+(index+1)+" of "+questions.length;
+document.getElementById("question").innerText=q[0];
+let html="";
+for(let i=1;i<=4;i++){
+let selected=answers[index]===i-1?"selected":"";
+html+=`<button class="option ${selected}" onclick="selectAnswer(${i-1})">${String.fromCharCode(64+i)}. ${q[i]}</button>`;
+}
+document.getElementById("options").innerHTML=html;
+document.getElementById("next").innerText=index===questions.length-1?"Submit Test":"Continue";
+}
+function selectAnswer(n){
+answers[index]=n;
+showQuestion();
+}
+function nextQuestion(){
+if(answers[index]===null){
+alert("Please select an answer.");
+return;
+}
+if(index<questions.length-1){
+index++;
+showQuestion();
+}else{
+showResult();
+}
+}
+function showResult(){
+document.getElementById("quiz").classList.add("hidden");
+let score=0;
+questions.forEach((q,i)=>{if(answers[i]===q[5])score++;});
+let html=`<div class="result">
+<h2>Test Completed!</h2>
+<h3>${subject} - Test ${testNo}</h3>
+<h2>Your Score: ${score} / ${questions.length}</h2>
+</div><h2>Answer Review</h2>`;
+questions.forEach((q,i)=>{
+let correct=answers[i]===q[5];
+html+=`<div class="review">
+<h3>Q${i+1}. ${q[0]}</h3>
+<p>Your Answer: <span class="${correct?'good':'bad'}">${q[answers[i]+1]}</span></p>
+<p>Correct Answer: <span class="good">${q[q[5]+1]}</span></p>
+<p class="${correct?'good':'bad'}">${correct?"Correct":"Incorrect"}</p>
+<p><b>Explanation:</b> ${q[6]}</p>
+</div>`;
+});
+html+=`<button onclick="showHome()">Back to Subjects</button>
+<button onclick="startTest(${testNo})">Retake Test</button>`;
+document.getElementById("result").innerHTML=html;
+document.getElementById("result").classList.remove("hidden");
+}
+showHome();
+</script>
+</body>
+  </html>
