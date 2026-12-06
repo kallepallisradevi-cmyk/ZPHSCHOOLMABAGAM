@@ -1,1 +1,41 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6th Class - ZPH SCHOOL MABGAM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#f4faf6;color:#193b30}
+header{background:#145c3c;color:white;padding:22px;text-align:center}
+.container{max-width:850px;margin:30px auto;padding:15px}
+h2{text-align:center;color:#145c3c;margin:25px 0}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.subject{background:white;padding:25px;border-radius:18px;border:1px solid #dceee2}
+.subject h3{color:#145c3c;margin-bottom:12px}
+.subject p{color:#648271;margin-bottom:15px}
+.link{display:block;background:#e3f8eb;color:#145c3c;padding:13px;margin-top:9px;border-radius:9px;text-decoration:none;font-weight:bold}
+.back{display:block;text-align:center;background:#198653;color:white;padding:14px;border-radius:10px;text-decoration:none;margin-top:30px}
+footer{text-align:center;background:#104d34;color:white;padding:25px;margin-top:40px}
+</style>
+</head>
+<body>
+<header>
+<h1>🏫 ZPH SCHOOL MABGAM</h1>
+<p>6th Class Learning Page</p>
+</header>
+<main class="container">
+<h2>📚 6th CLASS SUBJECTS</h2>
+<div class="subjects">
+<div class="subject"><h3>🔬 Biology</h3><p>Biology Tests</p><a class="link" href="#">Biology Test 1 →</a></div>
+<div class="subject"><h3>📐 Maths</h3><p>Mathematics Tests</p><a class="link" href="#">Maths Test 1 →</a></div>
+<div class="subject"><h3>⚡ Physics</h3><p>Physics Tests</p><a class="link" href="#">Physics Test 1 →</a></div>
+<div class="subject"><h3>🌍 Social Studies</h3><p>Social Studies Tests</p><a class="link" href="#">Social Test 1 →</a></div>
+</div>
+<a class="back" href="index.html">← Back to Classes</a>
+</main>
+<footer>ZPH SCHOOL MABGAM</footer>
+</body>
+</html>
