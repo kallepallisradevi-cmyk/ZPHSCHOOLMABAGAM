@@ -1,0 +1,386 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6th Class - ZPH SCHOOL</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;background:#e9f7ef;margin:0;padding:14px;color:#193b2b}
+.container{max-width:720px;margin:15px auto;background:white;padding:20px;border-radius:16px;box-shadow:0 3px 12px #0001}
+h1,h2{text-align:center;color:#16834b}
+.subject{background:#e7f5eb;padding:14px;margin:12px 0;border-radius:12px}
+button{border:0;padding:12px 16px;border-radius:9px;background:#16834b;color:white;margin:5px;cursor:pointer;font-size:15px}
+.testbtn{background:#2875b9}
+.option{display:block;background:#f3f7f4;border:1px solid #ddd;border-radius:9px;padding:13px;margin:9px 0;cursor:pointer}
+.option.selected{background:#d7f4df;border-color:#16834b}
+.question{font-size:18px;font-weight:bold;background:#eef8f1;padding:16px;border-radius:10px}
+#testArea,#resultArea{display:none}
+#progress{text-align:center;color:#557563;font-weight:bold}
+.review{padding:14px;border-radius:10px;margin:12px 0;background:#f3f7f4}
+.correct{color:#16834b;font-weight:bold}
+.wrong{color:#c0392b;font-weight:bold}
+.explain{background:#e8f3ff;padding:10px;border-radius:8px;margin-top:8px}
+#score{text-align:center;font-size:25px;color:#16834b;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="container" id="home">
+<h1>ZPH SCHOOL</h1>
+<h2>6th Class Online Tests</h2>
+<p style="text-align:center">Andhra Pradesh SCERT | English Medium</p>
+<div id="subjects"></div>
+</div>
+
+<div class="container" id="testArea">
+<h2 id="testTitle"></h2>
+<p id="progress"></p>
+<div id="questionBox"></div>
+<button id="nextBtn" onclick="nextQuestion()">Continue</button>
+<button onclick="goHome()" style="background:#68776e">Back</button>
+</div>
+
+<div class="container" id="resultArea">
+<h2>Test Result</h2>
+<p id="score"></p>
+<p id="message" style="text-align:center"></p>
+<h2>Answer Explanations</h2>
+<div id="reviewBox"></div>
+<button onclick="goHome()">Back to Subjects</button>
+<button onclick="retryTest()">Try Again</button>
+</div>
+
+<script>
+const tests = {
+
+/* TELUGU */
+
+telugu1:{
+title:"Telugu - Test 1",
+questions:[
+["భాష ద్వారా మనం ఏమి చేస్తాము?",["ఆలోచనలను వ్యక్తపరుస్తాము","నిద్రపోతాము","ఆడుకుంటాము","తింటాము"],0,"భాష ద్వారా మన భావాలు, ఆలోచనలు ఇతరులకు తెలియజేస్తాము."],
+["'అమ్మ' అనే పదం ఏ పదభేదానికి చెందుతుంది?",["క్రియ","నామవాచకం","విశేషణం","అవ్యయం"],1,"అమ్మ అనేది ఒక వ్యక్తిని సూచించే పేరు. అందుకే ఇది నామవాచకం."],
+["'మంచి' అనే పదం ఏది?",["నామవాచకం","క్రియ","విశేషణం","సర్వనామం"],2,"మంచి అనే పదం ఒక వస్తువు లేదా వ్యక్తి గుణాన్ని తెలుపుతుంది."],
+["'వెలుగు' పదానికి వ్యతిరేక పదం ఏది?",["కాంతి","చీకటి","ప్రకాశం","దీపం"],1,"వెలుగు, చీకటి పరస్పర వ్యతిరేక అర్థాలు కలిగిన పదాలు."],
+["'నీరు'కి పర్యాయపదం ఏది?",["జలం","గాలి","నిప్పు","నేల"],0,"జలం అనేది నీటికి పర్యాయపదం."],
+["ప్రశ్న అడిగేటప్పుడు చివర ఏ గుర్తు వాడాలి?",["పూర్ణవిరామం","ప్రశ్నార్థకం","ఆశ్చర్యార్థకం","అల్పవిరామం"],1,"ప్రశ్నను సూచించడానికి ప్రశ్నార్థక గుర్తు (?) వాడతాము."],
+["'పిల్లలు ఆడుతున్నారు' వాక్యంలో క్రియ ఏది?",["పిల్లలు","ఆడుతున్నారు","వాక్యం","ఏదీ కాదు"],1,"ఆడుతున్నారు అనే పదం వారు చేస్తున్న పనిని తెలియజేస్తుంది."],
+["'పుస్తకాలు' ఏకవచనం ఏది?",["పుస్తకం","పుస్తకాలు","పుస్తకములు","పుస్తకాన్ని"],0,"పుస్తకం ఏకవచనం; పుస్తకాలు బహువచనం."],
+["'ధైర్యం'కు దగ్గర అర్థం ఏది?",["భయం","సాహసం","బలహీనత","బాధ"],1,"సాహసం అంటే ధైర్యంగా వ్యవహరించడం."],
+["వాక్యం చివర సాధారణంగా ఏ గుర్తు పెడతాము?",["ప్రశ్నార్థకం","పూర్ణవిరామం","కుండలీకరణం","కొటేషన్"],1,"పూర్తయిన సాధారణ వాక్యం చివర పూర్ణవిరామం పెడతాము."]
+]
+},
+
+telugu2:{
+title:"Telugu - Test 2",
+questions:[
+["'సూర్యుడు' ఏ పదం?",["నామవాచకం","క్రియ","అవ్యయం","విశేషణం"],0,"సూర్యుడు ఒక వ్యక్తి/వస్తువు పేరు. కాబట్టి నామవాచకం."],
+["'వేగంగా' అనే పదం ఏమి తెలియజేస్తుంది?",["పేరు","చర్య జరిగే విధానం","రంగు","సంఖ్య"],1,"వేగంగా అనే పదం పని ఏ విధంగా జరుగుతుందో తెలియజేస్తుంది."],
+["'పెద్ద'కు వ్యతిరేక పదం ఏది?",["విశాలం","చిన్న","ఎత్తు","గొప్ప"],1,"పెద్దకు వ్యతిరేక పదం చిన్న."],
+["'ఆకాశం'కు పర్యాయపదం ఏది?",["గగనం","భూమి","సముద్రం","అడవి"],0,"గగనం అనేది ఆకాశానికి పర్యాయపదం."],
+["'నేను బడికి వెళ్తాను' వాక్యంలో సర్వనామం ఏది?",["బడికి","వెళ్తాను","నేను","ఏదీ కాదు"],2,"నేను అనేది పేరు బదులుగా వాడే సర్వనామం."],
+["'పాడాడు' అనే పదం ఏది?",["నామవాచకం","క్రియ","విశేషణం","సర్వనామం"],1,"పాడాడు అనేది చేసిన పనిని తెలిపే క్రియ."],
+["'పూలు' ఏకవచనం ఏది?",["పూలు","పువ్వు","పూలతో","పువ్వులు"],1,"పువ్వు ఏకవచనం; పూలు బహువచనం."],
+["'సత్యం'కు వ్యతిరేక పదం ఏది?",["నిజం","ధర్మం","అసత్యం","న్యాయం"],2,"అసత్యం అంటే నిజం కానిది. ఇది సత్యానికి వ్యతిరేకం."],
+["'చల్లని నీరు'లో విశేషణం ఏది?",["నీరు","చల్లని","లో","ఏదీ కాదు"],1,"చల్లని అనే పదం నీటి గుణాన్ని వివరిస్తుంది."],
+["కథలో సంఘటనలను వివరించే వ్యక్తిని ఏమంటారు?",["కథకుడు","పాఠకుడు","శ్రోత","చిత్రకారుడు"],0,"కథను వివరించే వ్యక్తిని కథకుడు అంటారు."]
+]
+},
+
+/* HINDI */
+
+hindi1:{
+title:"Hindi - Test 1",
+questions:[
+["'विद्यालय' का अर्थ क्या है?",["घर","स्कूल","बाजार","अस्पताल"],1,"विद्यालय का अर्थ स्कूल या शिक्षा प्राप्त करने का स्थान है।"],
+["'दिन' का विलोम शब्द है:",["सुबह","रात","दोपहर","शाम"],1,"दिन का विपरीत अर्थ रात होता है।"],
+["'जल' का पर्यायवाची शब्द है:",["आग","पानी","हवा","धरती"],1,"जल और पानी दोनों का अर्थ एक ही है।"],
+["'लड़का' का बहुवचन है:",["लड़की","लड़के","लड़कों","लड़का"],1,"एक लड़का के लिए बहुवचन लड़के होता है।"],
+["'सुंदर' का विलोम शब्द है:",["अच्छा","कुरूप","मधुर","मीठा"],1,"कुरूप का अर्थ सुंदर नहीं होना है।"],
+["'मैं स्कूल जाता हूँ।' इस वाक्य में सर्वनाम है:",["स्कूल","जाता","मैं","हूँ"],2,"मैं एक सर्वनाम है, जो बोलने वाले व्यक्ति को बताता है।"],
+["'राम फल खाता है।' इस वाक्य में क्रिया है:",["राम","फल","खाता है","वाक्य"],2,"खाता है काम को बताता है, इसलिए यह क्रिया है।"],
+["'पुस्तक' का बहुवचन है:",["पुस्तकें","पुस्तका","पुस्तकी","पुस्तक"],0,"एक से अधिक पुस्तकों के लिए पुस्तकें कहते हैं।"],
+["'सत्य' का विलोम शब्द है:",["धर्म","असत्य","न्याय","प्रेम"],1,"असत्य का अर्थ झूठ है, जो सत्य का विपरीत है।"],
+["'मित्र' का अर्थ है:",["शत्रु","दोस्त","अजनबी","विरोधी"],1,"मित्र का अर्थ दोस्त होता है।"]
+]
+},
+
+hindi2:{
+title:"Hindi - Test 2",
+questions:[
+["'आकाश' का पर्यायवाची शब्द है:",["गगन","पवन","जल","अग्नि"],0,"गगन का अर्थ आकाश होता है।"],
+["'काला' का विलोम शब्द है:",["लाल","पीला","सफेद","हरा"],2,"सफेद, काले का विपरीत रंग है।"],
+["'परिश्रम' का अर्थ है:",["मेहनत","आराम","नींद","खेल"],0,"परिश्रम का अर्थ मेहनत करना है।"],
+["'वह पुस्तक पढ़ता है।' इस वाक्य का काल है:",["भूतकाल","वर्तमान काल","भविष्यत् काल","इनमें से कोई नहीं"],1,"पढ़ता है वर्तमान समय में होने वाली क्रिया बताता है।"],
+["'नदी' शब्द का लिंग है:",["पुल्लिंग","स्त्रीलिंग","उभयलिंग","कोई नहीं"],1,"नदी हिंदी में स्त्रीलिंग शब्द है।"],
+["'जो पढ़ाता है' उसे कहते हैं:",["विद्यार्थी","शिक्षक","किसान","लेखक"],1,"शिक्षक विद्यार्थियों को पढ़ाता है।"],
+["'ईमानदार' का विलोम शब्द है:",["सच्चा","बेईमान","दयालु","अच्छा"],1,"बेईमान का अर्थ ईमानदारी न रखने वाला है।"],
+["'मित्र' का बहुवचन है:",["मित्रों","मित्रता","मित्रताें","मित्र"],0,"मित्र का बहुवचन मित्रों होता है।"],
+["प्रश्न के अंत में कौन-सा चिह्न लगता है?",["।","?","! ",","],1,"प्रश्न पूछने के लिए प्रश्नवाचक चिह्न (?) लगाया जाता है।"],
+["'जल्दी' का समानार्थी शब्द है:",["शीघ्र","धीरे","देर","रुकना"],0,"शीघ्र का अर्थ जल्दी होता है।"]
+]
+},
+
+/* ENGLISH */
+
+english1:{
+title:"English - Test 1",
+questions:[
+["Choose the correct article: She is ___ honest girl.",["a","an","the","no article"],1,"Use 'an' before a vowel sound. Honest begins with a vowel sound."],
+["Choose the plural of 'child'.",["childs","children","childes","childrens"],1,"Children is the irregular plural form of child."],
+["Choose the past tense of 'go'.",["goed","gone","went","going"],2,"Went is the simple past tense of go."],
+["Choose the synonym of 'happy'.",["sad","angry","joyful","tired"],2,"Joyful means feeling happiness."],
+["Choose the antonym of 'hot'.",["warm","cold","heat","boiling"],1,"Cold has the opposite meaning of hot."],
+["Identify the adjective: She has a beautiful dress.",["She","has","beautiful","dress"],2,"Beautiful describes the noun dress, so it is an adjective."],
+["Choose the correct sentence.",["He go to school.","He goes to school.","He going school.","He gone school."],1,"With he, she or it in the simple present, the verb usually takes -s or -es."],
+["Choose the correct preposition: The book is ___ the table.",["in","on","at","by"],1,"On is used when something rests on a surface."],
+["What is the opposite of 'early'?",["soon","late","quick","fast"],1,"Late is the opposite of early."],
+["Choose the correct pronoun: Rani is a girl. ___ is kind.",["He","It","She","They"],2,"She is the pronoun used for a girl or woman."]
+]
+},
+
+english2:{
+title:"English - Test 2",
+questions:[
+["Choose the past participle of 'write'.",["wrote","written","writing","writes"],1,"Written is the past participle form of write."],
+["She ___ reading now.",["is","are","am","be"],0,"She is used with is in the present continuous tense."],
+["Identify the adverb: He runs quickly.",["He","runs","quickly","none"],2,"Quickly tells how he runs. It is an adverb."],
+["Choose the antonym of 'victory'.",["success","defeat","win","achievement"],1,"Defeat means losing and is opposite to victory."],
+["Choose the synonym of 'brave'.",["cowardly","courageous","weak","lazy"],1,"Courageous means brave."],
+["Choose the conjunction: I was tired ___ I continued working.",["but","or","because","so"],0,"But joins two ideas that contrast with each other."],
+["Choose the comparative form of 'good'.",["gooder","best","better","more good"],2,"Better is the comparative form of good."],
+["Identify the noun: Honesty is the best policy.",["honesty","is","best","the"],0,"Honesty is the name of a quality, so it is a noun."],
+["Choose the correct spelling.",["enviroment","environment","envirnment","environmant"],1,"Environment is the correct spelling."],
+["Choose the correct question tag: You are ready, ___?",["are you","isn't it","aren't you","don't you"],2,"A positive statement with are takes the negative tag aren't you."]
+]
+},
+
+/* MATHEMATICS */
+
+maths1:{
+title:"Mathematics - Test 1",
+questions:[
+["The smallest whole number is:",["1","0","-1","10"],1,"Whole numbers start from 0, followed by 1, 2, 3 and so on."],
+["The place value of 5 in 3,542 is:",["5","50","500","5000"],2,"The digit 5 is in the hundreds place, so its place value is 500."],
+["Which is an even number?",["13","17","24","31"],2,"An even number is divisible by 2 without a remainder. 24 is divisible by 2."],
+["The fraction equivalent to 1/2 is:",["2/3","2/4","3/5","1/3"],1,"Multiplying numerator and denominator of 1/2 by 2 gives 2/4."],
+["The perimeter of a square of side 4 cm is:",["8 cm","12 cm","16 cm","20 cm"],2,"Perimeter of a square = 4 × side = 4 × 4 = 16 cm."],
+["The Roman numeral for 10 is:",["V","X","L","C"],1,"The Roman numeral X represents 10."],
+["The value of 7 × 8 is:",["54","56","64","48"],1,"Seven groups of eight equal 56."],
+["A triangle has how many sides?",["2","3","4","5"],1,"A triangle is a polygon with exactly three sides."],
+["The next number in 2, 4, 6, 8, __ is:",["9","10","11","12"],1,"The sequence increases by 2 each time. 8 + 2 = 10."],
+["1 kilometre equals:",["100 metres","500 metres","1000 metres","10 metres"],2,"One kilometre is equal to 1000 metres."]
+]
+},
+
+maths2:{
+title:"Mathematics - Test 2",
+questions:[
+["The HCF of 8 and 12 is:",["2","4","6","8"],1,"Factors common to 8 and 12 are 1, 2 and 4. The greatest is 4."],
+["The LCM of 3 and 4 is:",["7","9","12","16"],2,"12 is the smallest positive number divisible by both 3 and 4."],
+["The value of 25% of 100 is:",["10","20","25","50"],2,"25% means 25 out of 100. So 25% of 100 is 25."],
+["Which is a prime number?",["9","15","17","21"],2,"17 has exactly two factors: 1 and 17."],
+["The sum of angles in a triangle is:",["90°","180°","270°","360°"],1,"The interior angles of every triangle add up to 180 degrees."],
+["The decimal form of 1/4 is:",["0.2","0.25","0.4","0.5"],1,"1 divided by 4 equals 0.25."],
+["The area of a rectangle is:",["length + breadth","2(length + breadth)","length × breadth","4 × side"],2,"Area of a rectangle is found by multiplying length by breadth."],
+["The opposite of +7 is:",["+7","-7","0","1"],1,"The additive inverse of +7 is -7 because their sum is zero."],
+["How many minutes are there in 2 hours?",["60","90","100","120"],3,"One hour has 60 minutes. Two hours have 2 × 60 = 120 minutes."],
+["A right angle measures:",["45°","60°","90°","180°"],2,"A right angle is exactly 90 degrees."]
+]
+},
+
+/* SOCIAL STUDIES */
+
+social1:{
+title:"Social Studies - Test 1",
+questions:[
+["A map is a representation of:",["Earth or part of Earth","Only a building","Only a person","Only a road"],0,"A map shows the whole Earth or a selected part of it on a flat surface."],
+["The four main directions include North, South, East and:",["Up","West","Down","Centre"],1,"The four cardinal directions are North, South, East and West."],
+["The Sun rises in the:",["West","North","East","South"],2,"Because of Earth's rotation, the Sun appears to rise in the east."],
+["A globe is a model of:",["Moon","Earth","Sun","Star"],1,"A globe is a spherical model representing Earth."],
+["The imaginary line dividing Earth into Northern and Southern Hemispheres is:",["Equator","Prime Meridian","Tropic of Cancer","Arctic Circle"],0,"The Equator divides Earth into the Northern and Southern Hemispheres."],
+["A person who studies the past is called a:",["Doctor","Historian","Engineer","Pilot"],1,"A historian studies past events using historical sources."],
+["Which is a source of history?",["Coins","Plastic toy only","Modern traffic light","Mobile battery"],0,"Coins are archaeological sources that can provide information about the past."],
+["A family is an example of a:",["Social group","Mountain","River","Planet"],0,"A family is a basic social group whose members are related or live together."],
+["Which is a natural resource?",["Water","Plastic bottle","Computer","Car"],0,"Water occurs in nature and is essential for living organisms."],
+["A village local government is commonly called:",["Panchayat","Parliament","Supreme Court","Bank"],0,"A Gram Panchayat is a local self-government institution in a village."]
+]
+},
+
+social2:{
+title:"Social Studies - Test 2",
+questions:[
+["The main occupation in many rural areas is:",["Agriculture","Air travel","Software only","Ship building"],0,"Agriculture is an important livelihood in many rural areas."],
+["Which is a renewable resource?",["Coal","Petroleum","Sunlight","Natural gas"],2,"Sunlight is naturally replenished and is a renewable resource."],
+["The Earth takes approximately how long to rotate once?",["12 hours","24 hours","30 days","365 days"],1,"One complete rotation of Earth takes about 24 hours, causing day and night."],
+["The Earth revolves around the:",["Moon","Sun","Mars","Jupiter"],1,"Earth moves around the Sun in an orbit. This is called revolution."],
+["Which is a historical monument in India?",["Taj Mahal","A new bus","A school bag","A mobile phone"],0,"The Taj Mahal is a historic monument built in the Mughal period."],
+["A person who buys goods is called a:",["Consumer","Producer","Farmer only","Driver"],0,"A consumer is a person who purchases or uses goods and services."],
+["Which activity belongs to the primary sector?",["Farming","Banking","Teaching","Transport"],0,"Farming uses natural resources directly and belongs to the primary sector."],
+["Which is a means of communication?",["Telephone","Plough","Hammer","Chair"],0,"A telephone helps people communicate over distances."],
+["A constitution contains:",["Basic rules of a country","A list of shops","A weather report","A train timetable"],0,"A constitution lays down the basic principles and rules for governing a country."],
+["Which of these helps conserve water?",["Leaving taps open","Rainwater harvesting","Wasting water","Throwing waste in rivers"],1,"Rainwater harvesting collects and stores rainwater for later use."]
+]
+},
+
+/* BIOLOGY - FROM GENERAL SCIENCE */
+
+biology1:{
+title:"Biology - Test 1",
+questions:[
+["The basic structural unit of living organisms is:",["Cell","Rock","Water","Air"],0,"All living organisms are made of cells. The cell is the basic structural and functional unit of life."],
+["Which part of a plant absorbs water from soil?",["Flower","Root","Fruit","Leaf"],1,"Roots absorb water and minerals from the soil."],
+["Which part of a plant mainly prepares food?",["Root","Leaf","Flower","Fruit"],1,"Leaves contain chlorophyll and carry out photosynthesis."],
+["Which gas do humans need for respiration?",["Oxygen","Carbon dioxide","Hydrogen","Helium"],0,"Humans use oxygen during cellular respiration to release energy from food."],
+["Which organ helps us breathe?",["Heart","Lungs","Kidney","Stomach"],1,"The lungs take in oxygen and remove carbon dioxide."],
+["Which organ pumps blood in the human body?",["Brain","Heart","Liver","Kidney"],1,"The heart is a muscular organ that pumps blood throughout the body."],
+["Which of these is a herbivore?",["Lion","Tiger","Cow","Eagle"],2,"A cow eats plants, so it is a herbivore."],
+["Animals that eat both plants and animals are called:",["Herbivores","Carnivores","Omnivores","Producers"],2,"Omnivores eat both plant material and animal material."],
+["Which part of a plant develops into a fruit?",["Root","Ovary","Leaf","Stem"],1,"After fertilisation, the flower's ovary usually develops into a fruit."],
+["Which of these is a microorganism?",["Bacteria","Elephant","Mango tree","Eagle"],0,"Bacteria are microscopic living organisms that are too small to see clearly without magnification."]
+]
+},
+
+biology2:{
+title:"Biology - Test 2",
+questions:[
+["The green pigment in leaves is called:",["Chlorophyll","Haemoglobin","Melanin","Iodine"],0,"Chlorophyll absorbs light energy needed for photosynthesis."],
+["Plants prepare food by the process of:",["Respiration","Photosynthesis","Digestion","Transpiration"],1,"Photosynthesis uses sunlight, water and carbon dioxide to make food."],
+["Which part protects the brain?",["Rib cage","Skull","Backbone","Pelvis"],1,"The skull surrounds and protects the brain."],
+["Which organ helps in digestion of food?",["Stomach","Lungs","Heart","Brain"],0,"The stomach mixes food with digestive juices and helps break it down."],
+["Which of these is a sense organ?",["Eye","Heart","Kidney","Liver"],0,"The eye detects light and helps us see."],
+["The framework of bones in our body is called:",["Skeleton","Muscle","Skin","Nerve"],0,"The skeleton supports the body, protects organs and helps movement."],
+["Which nutrient is mainly needed for body growth and repair?",["Protein","Water only","Salt","Fibre only"],0,"Proteins help the body grow and repair damaged tissues."],
+["Which of these is a seed-bearing part of a plant?",["Fruit","Root hair","Stem bark","Thorn"],0,"Fruits usually contain and protect seeds."],
+["Animals that eat only plants are called:",["Carnivores","Herbivores","Omnivores","Decomposers"],1,"Herbivores feed on plants and plant products."],
+["Which practice helps prevent the spread of diseases?",["Not washing hands","Drinking dirty water","Washing hands with soap","Leaving food uncovered"],2,"Washing hands with soap removes many germs and reduces the spread of infections."]
+]
+}
+
+};
+
+let currentId="";
+let currentTest=null;
+let currentIndex=0;
+let answers=[];
+
+const groups=[
+["Telugu","telugu1","telugu2"],
+["Hindi","hindi1","hindi2"],
+["English","english1","english2"],
+["Mathematics","maths1","maths2"],
+["Social Studies","social1","social2"],
+["Biology","biology1","biology2"]
+];
+
+function showSubjects(){
+ document.getElementById("subjects").innerHTML=groups.map(g=>`
+ <div class="subject">
+ <h3>${g[0]}</h3>
+ <button class="testbtn" onclick="startTest('${g[1]}')">Test 1</button>
+ <button class="testbtn" onclick="startTest('${g[2]}')">Test 2</button>
+ </div>`).join("");
+}
+
+function startTest(id){
+ currentId=id;
+ currentTest=tests[id];
+ currentIndex=0;
+ answers=Array(currentTest.questions.length).fill(null);
+ document.getElementById("home").style.display="none";
+ document.getElementById("resultArea").style.display="none";
+ document.getElementById("testArea").style.display="block";
+ document.getElementById("testTitle").textContent=currentTest.title;
+ showQuestion();
+}
+
+function showQuestion(){
+ let q=currentTest.questions[currentIndex];
+ document.getElementById("progress").textContent=
+ "Question "+(currentIndex+1)+" of "+currentTest.questions.length+" | 1 Mark";
+
+ document.getElementById("questionBox").innerHTML=`
+ <div class="question">${currentIndex+1}. ${q[0]}</div>
+ ${q[1].map((op,i)=>`
+ <label class="option ${answers[currentIndex]===i?'selected':''}">
+ <input type="radio" name="answer" ${answers[currentIndex]===i?'checked':''}
+ onchange="selectAnswer(${i})">
+ ${String.fromCharCode(65+i)}. ${op}
+ </label>`).join("")}`;
+
+ document.getElementById("nextBtn").textContent=
+ currentIndex===currentTest.questions.length-1?"Submit Test":"Continue";
+}
+
+function selectAnswer(i){
+ answers[currentIndex]=i;
+ showQuestion();
+}
+
+function nextQuestion(){
+ if(answers[currentIndex]===null){
+ alert("Please select an answer before continuing.");
+ return;
+ }
+ if(currentIndex<currentTest.questions.length-1){
+ currentIndex++;
+ showQuestion();
+ }else{
+ submitTest();
+ }
+}
+
+function submitTest(){
+ let score=0;
+ currentTest.questions.forEach((q,i)=>{
+ if(answers[i]===q[2])score++;
+ });
+
+ document.getElementById("testArea").style.display="none";
+ document.getElementById("resultArea").style.display="block";
+ document.getElementById("score").textContent=
+ "Your Score: "+score+" / "+currentTest.questions.length;
+
+ document.getElementById("message").textContent=
+ score===10?"Excellent! All answers are correct!":
+ score>=7?"Very good! Keep practising!":
+ score>=5?"Good effort. Read the explanations and try again.":
+ "Keep learning. Read each explanation and practise again.";
+
+ document.getElementById("reviewBox").innerHTML=
+ currentTest.questions.map((q,i)=>{
+ let right=answers[i]===q[2];
+ return `
+ <div class="review">
+ <b>Question ${i+1}: ${q[0]}</b>
+ <p class="${right?'correct':'wrong'}">
+ ${right?'Correct Answer':'Wrong Answer'}
+ </p>
+ <p>Your Answer: ${
+ answers[i]===null?"Not answered":q[1][answers[i]]
+ }</p>
+ <p class="correct">Correct Answer: ${q[1][q[2]]}</p>
+ <div class="explain">
+ <b>Explanation:</b> ${q[3]}
+ </div>
+ </div>`;
+ }).join("");
+}
+
+function retryTest(){
+ startTest(currentId);
+}
+
+function goHome(){
+ document.getElementById("testArea").style.display="none";
+ document.getElementById("resultArea").style.display="none";
+ document.getElementById("home").style.display="block";
+}
+
+showSubjects();
+</script>
+</body>
+</html>
