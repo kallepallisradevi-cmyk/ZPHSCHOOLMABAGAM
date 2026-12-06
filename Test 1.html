@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biology Test 1 - Life Processes</title>
+<style>
+body{
+ font-family:Arial,sans-serif;
+ background:#eef7f0;
+ margin:0;
+ padding:15px;
+ color:#193b30;
+}
+.container{
+ max-width:700px;
+ margin:20px auto;
+ background:white;
+ padding:22px;
+ border-radius:15px;
+ box-shadow:0 4px 15px #0001;
+}
+h1{text-align:center;color:#14784b}
+.subtitle{text-align:center;color:#648271}
+.question{
+ padding:15px;
+ margin:15px 0;
+ background:#f4faf6;
+ border-radius:10px;
+}
+.question p{font-weight:bold}
+label{
+ display:block;
+ padding:7px;
+ cursor:pointer;
+}
+button{
+ background:#198653;
+ color:white;
+ border:0;
+ padding:13px 22px;
+ border-radius:9px;
+ font-size:16px;
+ cursor:pointer;
+ margin-top:15px;
+}
+#result{
+ margin-top:20px;
+ padding:15px;
+ border-radius:10px;
+ background:#e3f8eb;
+ display:none;
+}
+.correct{color:green;font-weight:bold}
+.wrong{color:#d32f2f;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Biology Test 1</h1>
+<p class="subtitle">Class 10 – Life Processes</p>
+<p><b>Total Questions:</b> 10</p>
+<p><b>Total Marks:</b> 10</p>
+<p><b>Time:</b> 15 Minutes</p>
+
+<form id="quizForm">
+
+<div class="question">
+<p>1. Which process is used by plants to prepare food?</p>
+<label><input type="radio" name="q1" value="0"> Respiration</label>
+<label><input type="radio" name="q1" value="1"> Photosynthesis</label>
+<label><input type="radio" name="q1" value="2"> Digestion</label>
+<label><input type="radio" name="q1" value="3"> Transpiration</label>
+</div>
+
+<div class="question">
+<p>2. Which gas is released during photosynthesis?</p>
+<label><input type="radio" name="q2" value="0"> Carbon dioxide</label>
+<label><input type="radio" name="q2" value="1"> Nitrogen</label>
+<label><input type="radio" name="q2" value="2"> Oxygen</label>
+<label><input type="radio" name="q2" value="3"> Hydrogen</label>
+</div>
+
+<div class="question">
+<p>3. Which organ pumps blood throughout the body?</p>
+<label><input type="radio" name="q3" value="0"> Lungs</label>
+<label><input type="radio" name="q3" value="1"> Heart</label>
+<label><input type="radio" name="q3" value="2"> Kidney</label>
+<label><input type="radio" name="q3" value="3"> Stomach</label>
+</div>
+
+<div class="question">
+<p>4. Which part of the cell is responsible for respiration?</p>
+<label><input type="radio" name="q4" value="0"> Nucleus</label>
+<label><input type="radio" name="q4" value="1"> Ribosome</label>
+<label><input type="radio" name="q4" value="2"> Mitochondria</label>
+<label><input type="radio" name="q4" value="3"> Cell wall</label>
+</div>
+
+<div class="question">
+<p>5. What is the functional unit of the kidney?</p>
+<label><input type="radio" name="q5" value="0"> Neuron</label>
+<label><input type="radio" name="q5" value="1"> Nephron</label>
+<label><input type="radio" name="q5" value="2"> Alveolus</label>
+<label><input type="radio" name="q5" value="3"> Villus</label>
+</div>
+
+<div class="question">
+<p>6. Which enzyme is present in saliva?</p>
+<label><input type="radio" name="q6" value="0"> Pepsin</label>
+<label><input type="radio" name="q6" value="1"> Trypsin</label>
+<label><input type="radio" name="q6" value="2"> Salivary amylase</label>
+<label><input type="radio" name="q6" value="3"> Lipase</label>
+</div>
+
+<div class="question">
+<p>7. Which blood cells help in fighting infections?</p>
+<label><input type="radio" name="q7" value="0"> Red blood cells</label>
+<label><input type="radio" name="q7" value="1"> White blood cells</label>
+<label><input type="radio" name="q7" value="2"> Platelets</label>
+<label><input type="radio" name="q7" value="3"> Plasma</label>
+</div>
+
+<div class="question">
+<p>8. Which tissue transports water in plants?</p>
+<label><input type="radio" name="q8" value="0"> Phloem</label>
+<label><input type="radio" name="q8" value="1"> Xylem</label>
+<label><input type="radio" name="q8" value="2"> Epidermis</label>
+<label><input type="radio" name="q8" value="3"> Cortex</label>
+</div>
+
+<div class="question">
+<p>9. Where does the exchange of gases take place in human lungs?</p>
+<label><input type="radio" name="q9" value="0"> Trachea</label>
+<label><input type="radio" name="q9" value="1"> Bronchi</label>
+<label><input type="radio" name="q9" value="2"> Alveoli</label>
+<label><input type="radio" name="q9" value="3"> Diaphragm</label>
+</div>
+
+<div class="question">
+<p>10. Which substance is the main source of energy in food?</p>
+<label><input type="radio" name="q10" value="0"> Carbohydrates</label>
+<label><input type="radio" name="q10" value="1"> Vitamins</label>
+<label><input type="radio" name="q10" value="2"> Minerals</label>
+<label><input type="radio" name="q10" value="3"> Water</label>
+</div>
+
+<button type="button" onclick="submitQuiz()">Submit Test</button>
+</form>
+
+<div id="result"></div>
+</div>
+
+<script>
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbwXueFGTKVQlN6Wptc_uk-GluLVtQp-KeucdmDJEYhtSoIAPCHRnn3nJ93WumKFCA-l/exec";
+
+const answers = [1,2,1,2,1,2,1,1,2,0];
+
+const questions = [
+"Photosynthesis",
+"Oxygen",
+"Heart",
+"Mitochondria",
+"Nephron",
+"Salivary amylase",
+"White blood cells",
+"Xylem",
+"Alveoli",
+"Carbohydrates"
+];
+
+function submitQuiz(){
+ const form=document.getElementById("quizForm");
+ let marks=0;
+ let review="";
+
+ for(let i=0;i<10;i++){
+  const selected=form.querySelector(
+   'input[name="q'+(i+1)+'"]:checked'
+  );
+
+  if(selected && Number(selected.value)===answers[i]){
+   marks++;
+   review+="<p class='correct'>Question "+(i+1)+": Correct ✓</p>";
+  }else{
+   review+="<p class='wrong'>Question "+(i+1)+
+   ": Correct answer: "+questions[i]+"</p>";
+  }
+ }
+
+ const result=document.getElementById("result");
+ result.style.display="block";
+ result.innerHTML=
+ "<h2>Your Result: "+marks+"/10</h2>"+
+ "<p>Biology Test 1 completed.</p>"+
+ "<h3>Answer Review</h3>"+review;
+
+ document.querySelectorAll("#quizForm input").forEach(input=>{
+  input.disabled=true;
+ });
+ document.querySelector("#quizForm button").disabled=true;
+
+ saveMarks(marks);
+}
+
+function saveMarks(marks){
+ const fullName=
+ sessionStorage.getItem("studentName") ||
+ localStorage.getItem("studentName") || "";
+
+ let publicId=localStorage.getItem("quizPublicId");
+
+ if(!publicId){
+  publicId="Student-"+Math.floor(100000+Math.random()*900000);
+  localStorage.setItem("quizPublicId",publicId);
+ }
+
+ if(!fullName){
+  alert("Student name not found. Please open the website and enter your Full Name first.");
+  return;
+ }
+
+ fetch(SCRIPT_URL,{
+  method:"POST",
+  mode:"no-cors",
+  headers:{"Content-Type":"text/plain;charset=utf-8"},
+  body:JSON.stringify({
+  
