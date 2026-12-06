@@ -4,228 +4,370 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Biology Test 1 - Life Processes</title>
+<title>Biology Test 1</title>
+
 <style>
+*{box-sizing:border-box}
 body{
  font-family:Arial,sans-serif;
  background:#eef7f0;
  margin:0;
- padding:15px;
- color:#193b30;
+ padding:18px;
+ color:#193b30
 }
 .container{
- max-width:700px;
- margin:20px auto;
+ max-width:650px;
+ margin:25px auto;
  background:white;
- padding:22px;
- border-radius:15px;
- box-shadow:0 4px 15px #0001;
+ padding:25px;
+ border-radius:18px;
+ box-shadow:0 5px 20px #0001
 }
 h1{text-align:center;color:#14784b}
-.subtitle{text-align:center;color:#648271}
-.question{
- padding:15px;
- margin:15px 0;
- background:#f4faf6;
+.subtitle{text-align:center;color:#779084}
+.progress{
+ background:#e3f3e8;
+ height:9px;
  border-radius:10px;
+ margin:22px 0;
+ overflow:hidden
 }
-.question p{font-weight:bold}
-label{
+#progressBar{
+ height:100%;
+ width:10%;
+ background:#198653;
+ transition:width .3s
+}
+#questionNumber{
+ color:#198653;
+ font-weight:bold;
+ margin-bottom:15px
+}
+#questionText{
+ font-size:20px;
+ line-height:1.5;
+ margin-bottom:20px
+}
+.option{
  display:block;
- padding:7px;
+ background:#f2faf4;
+ border:2px solid #dcefe2;
+ border-radius:10px;
+ padding:14px;
+ margin:12px 0;
  cursor:pointer;
+ font-size:16px
 }
+.option.selected{
+ border-color:#198653;
+ background:#dff5e7
+}
+.option input{margin-right:10px}
 button{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:10px;
  background:#198653;
  color:white;
- border:0;
- padding:13px 22px;
- border-radius:9px;
- font-size:16px;
- cursor:pointer;
- margin-top:15px;
+ font-size:17px;
+ font-weight:bold;
+ margin-top:18px;
+ cursor:pointer
+}
+button:disabled{
+ background:#9bb8a6;
+ cursor:not-allowed
 }
 #result{
- margin-top:20px;
- padding:15px;
- border-radius:10px;
- background:#e3f8eb;
  display:none;
+ text-align:center;
+ background:#e4f8eb;
+ padding:20px;
+ border-radius:12px;
+ margin-top:20px
 }
-.correct{color:green;font-weight:bold}
-.wrong{color:#d32f2f;font-weight:bold}
+#saveStatus{font-size:14px;color:#315e49}
 </style>
 </head>
+
 <body>
 
 <div class="container">
-<h1>Biology Test 1</h1>
+
+<h1>🔬 Biology Test 1</h1>
 <p class="subtitle">Class 10 – Life Processes</p>
-<p><b>Total Questions:</b> 10</p>
-<p><b>Total Marks:</b> 10</p>
-<p><b>Time:</b> 15 Minutes</p>
 
-<form id="quizForm">
-
-<div class="question">
-<p>1. Which process is used by plants to prepare food?</p>
-<label><input type="radio" name="q1" value="0"> Respiration</label>
-<label><input type="radio" name="q1" value="1"> Photosynthesis</label>
-<label><input type="radio" name="q1" value="2"> Digestion</label>
-<label><input type="radio" name="q1" value="3"> Transpiration</label>
+<div class="progress">
+ <div id="progressBar"></div>
 </div>
 
-<div class="question">
-<p>2. Which gas is released during photosynthesis?</p>
-<label><input type="radio" name="q2" value="0"> Carbon dioxide</label>
-<label><input type="radio" name="q2" value="1"> Nitrogen</label>
-<label><input type="radio" name="q2" value="2"> Oxygen</label>
-<label><input type="radio" name="q2" value="3"> Hydrogen</label>
+<div id="quizArea">
+
+ <div id="questionNumber"></div>
+ <h2 id="questionText"></h2>
+
+ <div id="options"></div>
+
+ <button id="continueBtn" onclick="nextQuestion()" disabled>
+  Continue →
+ </button>
+
 </div>
 
-<div class="question">
-<p>3. Which organ pumps blood throughout the body?</p>
-<label><input type="radio" name="q3" value="0"> Lungs</label>
-<label><input type="radio" name="q3" value="1"> Heart</label>
-<label><input type="radio" name="q3" value="2"> Kidney</label>
-<label><input type="radio" name="q3" value="3"> Stomach</label>
+<div id="result">
+ <h2>🎉 Test Completed!</h2>
+ <h1 id="finalMarks"></h1>
+ <p id="saveStatus">Sending marks to Google Sheets...</p>
+ <p id="rankMessage"></p>
 </div>
 
-<div class="question">
-<p>4. Which part of the cell is responsible for respiration?</p>
-<label><input type="radio" name="q4" value="0"> Nucleus</label>
-<label><input type="radio" name="q4" value="1"> Ribosome</label>
-<label><input type="radio" name="q4" value="2"> Mitochondria</label>
-<label><input type="radio" name="q4" value="3"> Cell wall</label>
-</div>
-
-<div class="question">
-<p>5. What is the functional unit of the kidney?</p>
-<label><input type="radio" name="q5" value="0"> Neuron</label>
-<label><input type="radio" name="q5" value="1"> Nephron</label>
-<label><input type="radio" name="q5" value="2"> Alveolus</label>
-<label><input type="radio" name="q5" value="3"> Villus</label>
-</div>
-
-<div class="question">
-<p>6. Which enzyme is present in saliva?</p>
-<label><input type="radio" name="q6" value="0"> Pepsin</label>
-<label><input type="radio" name="q6" value="1"> Trypsin</label>
-<label><input type="radio" name="q6" value="2"> Salivary amylase</label>
-<label><input type="radio" name="q6" value="3"> Lipase</label>
-</div>
-
-<div class="question">
-<p>7. Which blood cells help in fighting infections?</p>
-<label><input type="radio" name="q7" value="0"> Red blood cells</label>
-<label><input type="radio" name="q7" value="1"> White blood cells</label>
-<label><input type="radio" name="q7" value="2"> Platelets</label>
-<label><input type="radio" name="q7" value="3"> Plasma</label>
-</div>
-
-<div class="question">
-<p>8. Which tissue transports water in plants?</p>
-<label><input type="radio" name="q8" value="0"> Phloem</label>
-<label><input type="radio" name="q8" value="1"> Xylem</label>
-<label><input type="radio" name="q8" value="2"> Epidermis</label>
-<label><input type="radio" name="q8" value="3"> Cortex</label>
-</div>
-
-<div class="question">
-<p>9. Where does the exchange of gases take place in human lungs?</p>
-<label><input type="radio" name="q9" value="0"> Trachea</label>
-<label><input type="radio" name="q9" value="1"> Bronchi</label>
-<label><input type="radio" name="q9" value="2"> Alveoli</label>
-<label><input type="radio" name="q9" value="3"> Diaphragm</label>
-</div>
-
-<div class="question">
-<p>10. Which substance is the main source of energy in food?</p>
-<label><input type="radio" name="q10" value="0"> Carbohydrates</label>
-<label><input type="radio" name="q10" value="1"> Vitamins</label>
-<label><input type="radio" name="q10" value="2"> Minerals</label>
-<label><input type="radio" name="q10" value="3"> Water</label>
-</div>
-
-<button type="button" onclick="submitQuiz()">Submit Test</button>
-</form>
-
-<div id="result"></div>
 </div>
 
 <script>
+
 const SCRIPT_URL =
 "https://script.google.com/macros/s/AKfycbwXueFGTKVQlN6Wptc_uk-GluLVtQp-KeucdmDJEYhtSoIAPCHRnn3nJ93WumKFCA-l/exec";
 
-const answers = [1,2,1,2,1,2,1,1,2,0];
-
 const questions = [
-"Photosynthesis",
-"Oxygen",
-"Heart",
-"Mitochondria",
-"Nephron",
-"Salivary amylase",
-"White blood cells",
-"Xylem",
-"Alveoli",
-"Carbohydrates"
-];
 
-function submitQuiz(){
- const form=document.getElementById("quizForm");
- let marks=0;
- let review="";
+{
+ question:"Which process is used by plants to prepare food?",
+ options:["Respiration","Photosynthesis","Digestion","Transpiration"],
+ answer:1
+},
 
- for(let i=0;i<10;i++){
-  const selected=form.querySelector(
-   'input[name="q'+(i+1)+'"]:checked'
-  );
+{
+ question:"Which gas is released during photosynthesis?",
+ options:["Carbon dioxide","Nitrogen","Oxygen","Hydrogen"],
+ answer:2
+},
 
-  if(selected && Number(selected.value)===answers[i]){
-   marks++;
-   review+="<p class='correct'>Question "+(i+1)+": Correct ✓</p>";
-  }else{
-   review+="<p class='wrong'>Question "+(i+1)+
-   ": Correct answer: "+questions[i]+"</p>";
-  }
- }
+{
+ question:"Which organ pumps blood throughout the body?",
+ options:["Lungs","Heart","Kidney","Stomach"],
+ answer:1
+},
 
- const result=document.getElementById("result");
- result.style.display="block";
- result.innerHTML=
- "<h2>Your Result: "+marks+"/10</h2>"+
- "<p>Biology Test 1 completed.</p>"+
- "<h3>Answer Review</h3>"+review;
+{
+ question:"Which cell organelle is responsible for cellular respiration?",
+ options:["Nucleus","Ribosome","Mitochondria","Cell wall"],
+ answer:2
+},
 
- document.querySelectorAll("#quizForm input").forEach(input=>{
-  input.disabled=true;
- });
- document.querySelector("#quizForm button").disabled=true;
+{
+ question:"What is the functional unit of the kidney?",
+ options:["Neuron","Nephron","Alveolus","Villus"],
+ answer:1
+},
 
- saveMarks(marks);
+{
+ question:"Which enzyme is present in saliva?",
+ options:["Pepsin","Trypsin","Salivary amylase","Lipase"],
+ answer:2
+},
+
+{
+ question:"Which blood cells help fight infections?",
+ options:["Red blood cells","White blood cells","Platelets","Plasma"],
+ answer:1
+},
+
+{
+ question:"Which tissue transports water in plants?",
+ options:["Phloem","Xylem","Epidermis","Cortex"],
+ answer:1
+},
+
+{
+ question:"Where does exchange of gases take place in human lungs?",
+ options:["Trachea","Bronchi","Alveoli","Diaphragm"],
+ answer:2
+},
+
+{
+ question:"Which is the main source of energy in our diet?",
+ options:["Carbohydrates","Vitamins","Minerals","Water"],
+ answer:0
 }
 
-function saveMarks(marks){
+];
+
+let currentQuestion=0;
+let selectedAnswers=new Array(questions.length).fill(null);
+let submitted=false;
+
+function showQuestion(){
+
+ const q=questions[currentQuestion];
+
+ document.getElementById("questionNumber").textContent=
+ "Question "+(currentQuestion+1)+" of "+questions.length;
+
+ document.getElementById("questionText").textContent=q.question;
+
+ document.getElementById("progressBar").style.width=
+ ((currentQuestion+1)/questions.length*100)+"%";
+
+ const optionsDiv=document.getElementById("options");
+ optionsDiv.innerHTML="";
+
+ q.options.forEach((option,index)=>{
+
+  const label=document.createElement("label");
+  label.className="option";
+
+  if(selectedAnswers[currentQuestion]===index){
+   label.classList.add("selected");
+  }
+
+  const radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="answer";
+  radio.value=index;
+  radio.checked=selectedAnswers[currentQuestion]===index;
+
+  radio.addEventListener("change",()=>{
+
+   selectedAnswers[currentQuestion]=index;
+
+   document.querySelectorAll(".option").forEach(el=>{
+    el.classList.remove("selected");
+   });
+
+   label.classList.add("selected");
+
+   document.getElementById("continueBtn").disabled=false;
+
+   if(currentQuestion===questions.length-1){
+    document.getElementById("continueBtn").textContent="Submit Test";
+   }
+
+  });
+
+  label.appendChild(radio);
+  label.appendChild(document.createTextNode(option));
+
+  optionsDiv.appendChild(label);
+
+ });
+
+ document.getElementById("continueBtn").disabled=
+ selectedAnswers[currentQuestion]===null;
+
+ document.getElementById("continueBtn").textContent=
+ currentQuestion===questions.length-1?"Submit Test":"Continue →";
+
+}
+
+function nextQuestion(){
+
+ if(submitted)return;
+
+ if(selectedAnswers[currentQuestion]===null){
+  alert("Please select one answer.");
+  return;
+ }
+
+ if(currentQuestion<questions.length-1){
+
+  currentQuestion++;
+  showQuestion();
+
+ }else{
+
+  finishTest();
+
+ }
+
+}
+
+async function finishTest(){
+
+ submitted=true;
+
+ let marks=0;
+
+ questions.forEach((q,index)=>{
+  if(selectedAnswers[index]===q.answer){
+   marks++;
+  }
+ });
+
+ document.getElementById("quizArea").style.display="none";
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("finalMarks").textContent=
+ marks+" / "+questions.length+" Marks";
+
+ await saveMarks(marks);
+
+}
+
+async function saveMarks(marks){
+
  const fullName=
  sessionStorage.getItem("studentName") ||
  localStorage.getItem("studentName") || "";
 
- let publicId=localStorage.getItem("quizPublicId");
-
- if(!publicId){
-  publicId="Student-"+Math.floor(100000+Math.random()*900000);
-  localStorage.setItem("quizPublicId",publicId);
- }
+ const status=document.getElementById("saveStatus");
 
  if(!fullName){
-  alert("Student name not found. Please open the website and enter your Full Name first.");
+
+  status.textContent=
+  "Student name not found. Please return to Home Page and enter your name.";
+
   return;
  }
 
- fetch(SCRIPT_URL,{
-  method:"POST",
-  mode:"no-cors",
-  headers:{"Content-Type":"text/plain;charset=utf-8"},
-  body:JSON.stringify({
+ let publicId=localStorage.getItem("quizPublicId");
+
+ if(!publicId){
+
+  publicId="Student-"+Math.floor(100000+Math.random()*900000);
+
+  localStorage.setItem("quizPublicId",publicId);
+
+ }
+
+ const payload={
+  fullName:fullName,
+  displayName:publicId,
+  testName:"Biology Test 1",
+  marks:marks
+ };
+
+ try{
+
+  await fetch(SCRIPT_URL,{
+   method:"POST",
+   mode:"no-cors",
+   headers:{
+    "Content-Type":"text/plain;charset=utf-8"
+   },
+   body:JSON.stringify(payload)
+  });
+
+  status.textContent=
+  "Marks submission sent. Please verify the Google Sheet.";
+
+  document.getElementById("rankMessage").textContent=
+  "Your marks will appear in the Daily Top 10 Rank List after the Sheet is updated.";
+
+ }catch(error){
+
+  status.textContent=
+  "Unable to send marks. Please check your internet connection.";
+
+ }
+
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
+
   
