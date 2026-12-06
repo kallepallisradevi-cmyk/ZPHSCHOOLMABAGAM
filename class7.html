@@ -1,1 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7th Class - ZPH SCHOOL MABGAM</title>
 
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4faf6;color:#193b30}
+header{background:linear-gradient(120deg,#145c3c,#39aa76);color:white;text-align:center;padding:30px 15px}
+.container{max-width:1000px;margin:auto;padding:25px 18px}
+.heading{text-align:center;color:#145c3c;margin:20px 0 25px}
+.heading h2{font-size:26px;margin-bottom:8px}
+.heading p{color:#648271}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.subject{background:white;border:1px solid #dceee2;border-radius:18px;padding:23px;box-shadow:0 5px 18px #145c3c0c}
+.subject-icon{font-size:35px;margin-bottom:12px}
+.subject h3{color:#145c3c;font-size:21px;margin-bottom:10px}
+.subject p{color:#779084;font-size:14px;margin-bottom:15px}
+.link{display:block;color:#176c46;background:#eff9f2;border-radius:9px;padding:13px;margin-top:9px;font-weight:bold;font-size:14px;cursor:pointer;border:0;width:100%;text-align:left}
+.link:hover{background:#d8f3e2}
+.back{display:block;text-align:center;text-decoration:none;background:#198653;color:white;padding:15px;border-radius:10px;margin:30px auto 10px;max-width:300px;font-weight:bold}
+footer{background:#104d34;color:white;text-align:center;padding:25px;margin-top:30px}
+footer p{font-size:13px;margin-top:8px;color:#d4eee0}
+#testArea{display:none;background:white;padding:22px;border-radius:18px;margin-top:25px;border:1px solid #dceee2}
+.progress{height:9px;background:#e3eee6;border-radius:10px;margin:15px 0 22px;overflow:hidden}
+#progressBar{height:100%;width:10%;background:#198653;transition:.2s}
+#questionText{color:#145c3c;line-height:1.6;margin-bottom:18px}
+.option{display:block;padding:13px;margin:9px 0;background:#f1f8f3;border-radius:8px;cursor:pointer}
+.option input{margin-right:9px}
+.action{padding:13px 20px;background:#198653;color:white;border:0;border-radius:9px;margin-top:18px;font-size:16px;font-weight:bold;cursor:pointer}
+#result{display:none;margin-top:18px;padding:16px;background:#e3f8eb;border-radius:10px;color:#145c3c;line-height:1.8}
+.review{margin-top:15px;font-size:14px;line-height:1.8}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏫 ZPH SCHOOL MABGAM</h1>
+<p>7th Class Learning Website</p>
+</header>
+
+<main class="container">
+
+<div class="heading">
+<h2>📚 7th CLASS</h2>
+<p>Select Your Subject</p>
+</div>
+
+<section class="subjects">
+
+<div class="subject">
+<div class="subject-icon">🔬</div>
+<h3>Biology</h3>
+<p>7th Class Biology Test</p>
+<button class="link" onclick="startTest('biology')">Biology Test 1 →</button>
+</div>
+
+<div class="subject">
+<div class="subject-icon">📐</div>
+<h3>Mathematics</h3>
+<p>7th Class Maths Test</p>
+<button class="link" onclick="startTest('maths')">Maths Test 1 →</button>
+</div>
+
+<div class="subject">
+<div class="subject-icon">📖</div>
+<h3>Hindi</h3>
+<p>7th Class Hindi Test</p>
+<button class="link" onclick="startTest('hindi')">Hindi Test 1 →</button>
+</div>
+
+<div class="subject">
+<div class="subject-icon">🔤</div>
+<h3>English</h3>
+<p>7th Class English Test</p>
+<button class="link" onclick="startTest('english')">English Test 1 →</button>
+</div>
+
+<div class="subject">
+<div class="subject-icon">🌍</div>
+<h3>Social Studies</h3>
+<p>7th Class Social Studies Test</p>
+<button class="link" onclick="startTest('social')">Social Test 1 →</button>
+</div>
+
+</section>
+
+<section id="testArea">
+
+<h2 id="testTitle" style="color:#145c3c"></h2>
+
+<div style="display:flex;justify-content:space-between;margin-top:18px">
+<b id="questionNumber">Question 1 / 10</b>
+<b>10 Marks</b>
+</div>
+
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+
+<div id="questionBox">
+<h3 id="questionText"></h3>
+<div id="options"></div>
+</div>
+
+<button class="action" id="continueBtn" onclick="nextQuestion()">Continue →</button>
+<button class="action" id="submitBtn" onclick="submitTest()" style="display:none">Submit Test</button>
+
+<div id="result"></div>
+<div id="review" class="review"></div>
+
+<button class="action" id="restartBtn" onclick="restartTest()" style="display:none;background:#777">Restart Test</button>
+
+</section>
+
+<a class="back" href="index.html">← Back to Select Class</a>
+
+</main>
+
+<footer>
+<h3>🏫 ZPH SCHOOL MABGAM</h3>
+<p>Learn • Practice • Succeed</p>
+</footer>
+
+<script>
+
+const tests={
+
+biology:{
+title:"7th Class Biology Test 1",
+questions:[
+["Which part of a plant absorbs water?",["Leaf","Root","Flower","Fruit"],1],
+["Which gas is released during photosynthesis?",["Oxygen","Nitrogen","Hydrogen","Carbon dioxide"],0],
+["Which organ helps in digestion?",["Heart","Stomach","Lungs","Brain"],1],
+["What is the basic unit of life?",["Cell","Tissue","Organ","Bone"],0],
+["Which of these is a herbivore?",["Lion","Tiger","Cow","Wolf"],2],
+["Which nutrient helps in body growth?",["Proteins","Water only","Salt","Fibre"],0],
+["Which organ controls the human body?",["Heart","Brain","Kidney","Lungs"],1],
+["Which organisms make their own food?",["Animals","Plants","Fungi","Humans"],1],
+["Which part of the plant produces seeds?",["Root","Stem","Flower","Leaf"],2],
+["Which is a microorganism?",["Bacteria","Elephant","Tree","Bird"],0]
+]},
+
+maths:{
+title:"7th Class Mathematics Test 1",
+questions:[
+["What is 15 + 27?",["32","42","52","40"],1],
+["What is 12 × 8?",["86","92","96","108"],2],
+["What is 144 ÷ 12?",["10","11","12","14"],2],
+["What is -5 + 8?",["-13","-3","3","13"],2],
+["What is 3/4 + 1/4?",["1/2","1","2","3/4"],1],
+["What is the square of 9?",["18","27","72","81"],3],
+["How many degrees are in a right angle?",["45°","90°","180°","360°"],1],
+["What is 25% of 100?",["10","20","25","50"],2],
+["What is the perimeter of a square with side 5 cm?",["10 cm","15 cm","20 cm","25 cm"],2],
+["Solve: x + 7 = 12",["3","4","5","6"],2]
+]},
+
+hindi:{
+title:"7th Class Hindi Test 1",
+questions:[
+["'सूरज' का समानार्थी शब्द कौन सा है?",["चंद्रमा","सूर्य","तारा","बादल"],1],
+["'दिन' का विलोम शब्द क्या है?",["सुबह","शाम","रात","दोपहर"],2],
+["'जल' का अर्थ क्या है?",["आग","पानी","हवा","मिट्टी"],1],
+["'लड़का' का बहुवचन क्या है?",["लड़की","लड़के","लड़कों","लड़का"],1],
+["'सुंदर' का विलोम शब्द क्या है?",["अच्छा","खुश","कुरूप","मीठा"],2],
+["'पुस्तक' का अर्थ क्या है?",["किताब","कलम","कुर्सी","मेज"],0],
+["'गाय' कौन सा जानवर है?",["जंगली","पालतू","जलचर","पक्षी"],1],
+["'कमल' किसका नाम है?",["फूल","फल","पेड़","पक्षी"],0],
+["'मैं स्कूल जाता हूँ।' इस वाक्य में सर्वनाम कौन सा है?",["स्कूल","जाता","मैं","हूँ"],2],
+["'आकाश' का समानार्थी शब्द क्या है?",["धरती","गगन","समुद्र","पर्वत"],1]
+]},
+
+english:{
+title:"7th Class English Test 1",
+questions:[
+["What is the plural of 'Child'?",["Childs","Children","Childes","Childrens"],1],
+["Choose the correct article: ___ apple",["A","An","The","No article"],1],
+["What is the opposite of 'Brave'?",["Strong","Cowardly","Kind","Happy"],1],
+["Choose the past tense of 'Go'.",["Goed","Going","Went","Gone"],2],
+["Which word is a noun?",["Run","Beautiful","School","Quickly"],2],
+["What is the synonym of 'Happy'?",["Sad","Angry","Joyful","Weak"],2],
+["Choose the correct spelling.",["Beautifull","Beautiful","Beutiful","Beautifal"],1],
+["Identify the pronoun: 'She is reading.'",["Is","Reading","She","The"],2],
+["What is the opposite of 'Early'?",["Soon","Late","Fast","Quick"],1],
+["Choose the correct sentence.",["He are a boy.","He is a boy.","He am a boy.","He be a boy."],1]
+]},
+
+social:{
+title:"7th Class Social Studies Test 1",
+questions:[
+["Which is the largest continent?",["Africa","Asia","Europe","Australia"],1],
+["What is the capital of India?",["Mumbai","Chennai","New Delhi","Hyderabad"],2],
+["Which is the largest ocean?",["Indian","Atlantic","Pacific","Arctic"],2],
+["Who is the head of a Gram Panchayat?",["Sarpanch","Governor","President","Judge"],0],
+["Which planet do we live on?",["Mars","Earth","Venus","Jupiter"],1],
+["In which direction does the Sun rise?",["West","North","South","East"],3],
+["Which is a natural resource?",["Plastic","Water","Mobile","Car"],1],
+["How many states are there in India?",["26","27","28","29"],2],
+["Which is the national animal of India?",["Lion","Tiger","Elephant","Leopard"],1],
+["Which is a means of transport?",["Bus","Tree","Mountain","River"],0]
+]}
+
+};
+
+let currentSubject="";
+let currentTest=null;
+let currentQuestion=0;
+let answers=[];
+
+function startTest(subject){
+currentSubject=subject;
+currentTest=tests[subject];
+currentQuestion=0;
+answers=Array(currentTest.questions.length).fill(null);
+
+document.getElementById("testTitle").textContent=currentTest.title;
+document.getElementById("result").style.display="none";
+document.getElementById("review").innerHTML="";
+document.getElementById("restartBtn").style.display="none";
+document.getElementById("questionBox").style.display="block";
+
+showQuestion();
+
+document.getElementById("testArea").style.display="block";
+document.getElementById("testArea").scrollIntoView({behavior:"smooth"});
+}
+
+function showQuestion(){
+
+let q=currentTest.questions[currentQuestion];
+
+document.getElementById("questionNumber").textContent=
+"Question "+(currentQuestion+1)+" / "+currentTest.questions.length;
+
+document.getElementById("progressBar").style.width=
+((currentQuestion+1)/currentTest.questions.length*100)+"%";
+
+document.getElementById("questionText").textContent=
+(currentQuestion+1)+". "+q[0];
+
+let html="";
+
+q[1].forEach((option,index)=>{
+let checked=answers[currentQuestion]===index?"checked":"";
+
+html+=`
+<label class="option">
+<input type="radio" name="answer" value="${index}" ${checked}>
+${String.fromCharCode(65+index)}. ${option}
+</label>`;
+});
+
+document.getElementById("options").innerHTML=html;
+
+if(currentQuestion===currentTest.questions.length-1){
+document.getElementById("continueBtn").style.display="none";
+document.getElementById("submitBtn").style.display="inline-block";
+}else{
+document.getElementById("continueBtn").style.display="inline-block";
+document.getElementById("submitBtn").style.display="none";
+}
+}
+
+function saveAnswer(){
+let selected=document.querySelector('input[name="answer"]:checked');
+
+if(!selected){
+alert("Please select an answer before continuing.");
+return false;
+}
+
+answers[currentQuestion]=Number(selected.value);
+return true;
+}
+
+function nextQuestion(){
+if(!saveAnswer())return;
+currentQuestion++;
+showQuestion();
+}
+
+function submitTest(){
+
+if(!saveAnswer())return;
+
+let score=0;
+let reviewHTML="<h3>Answer Review</h3>";
+
+currentTest.questions.forEach((q,i)=>{
+
+if(answers[i]===q[2])score++;
+
+reviewHTML+=`
+<p style="margin-top:10px">
+${i+1}. ${q[0]}<br>
+Your Answer: <b>${q[1][answers[i]]}</b><br>
+Correct Answer: <b>${q[1][q[2]]}</b>
+</p>`;
+});
+
+document.getElementById("questionBox").style.display="none";
+document.getElementById("continueBtn").style.display="none";
+document.getElementById("submitBtn").style.display="none";
+
+document.getElementById("result").style.display="block";
+document.getElementById("result").innerHTML="Your Marks: "+score+" / 10";
+
+document.getElementById("review").innerHTML=reviewHTML;
+document.getElementById("restartBtn").style.display="inline-block";
+}
+
+function restartTest(){
+startTest(currentSubject);
+}
+
+</script>
+</body>
+  </html>
