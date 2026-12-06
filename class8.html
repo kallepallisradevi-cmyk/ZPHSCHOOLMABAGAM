@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8th Class - ZPH SCHOOL</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;background:#eef2f7;margin:0;padding:14px;color:#172033}
+.container{max-width:700px;margin:15px auto;background:white;padding:20px;border-radius:15px;box-shadow:0 3px 15px #ccd2dc}
+h1,h2,h3{text-align:center}
+h1{color:#174ea6}
+button{border:0;border-radius:9px;padding:12px 18px;background:#1769d2;color:white;font-size:16px;margin:5px;cursor:pointer}
+.subject{background:#eaf2ff;color:#174ea6;width:100%;text-align:left;font-weight:bold}
+.test{background:#16834b;width:100%}
+.option{display:block;width:100%;text-align:left;background:#f0f3f8;color:#172033;margin:9px 0;border:2px solid transparent}
+.option.selected{border-color:#1769d2;background:#dceaff}
+.hidden{display:none}
+.small{color:#667085;text-align:center}
+.result{padding:15px;background:#eaf7ee;border-radius:10px;text-align:center}
+.review{padding:13px;margin:12px 0;border:1px solid #ddd;border-radius:10px}
+.good{color:#16834b;font-weight:bold}
+.bad{color:#c62828;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>ZPH SCHOOL</h1>
+<h2>8th Class Online Tests</h2>
+<p class="small">Select Subject and Test</p>
+<div id="home"></div>
+<div id="quiz" class="hidden">
+<h3 id="testTitle"></h3>
+<p id="progress" class="small"></p>
+<h3 id="question"></h3>
+<div id="options"></div>
+<button id="next" onclick="nextQuestion()">Continue</button>
+</div>
+<div id="result" class="hidden"></div>
+</div>
+
+<script>
+const banks = {
+"History":[
+["What is the study of the past called?","Geography","History","Biology","Science",1,"History is the study of past events."],
+["Who studies ancient objects and remains?","Doctors","Archaeologists","Pilots","Farmers",1,"Archaeologists study material remains of the past."],
+["What is a manuscript?","Handwritten document","Machine","Building","Coin",0,"A manuscript is a document written by hand."],
+["What is a dynasty?","Family of rulers","River","Mountain","Crop",0,"A dynasty is a succession of rulers from one family."],
+["Which is a historical source?","Inscription","Mobile phone","Television","Traffic light",0,"Inscriptions provide evidence about the past."],
+["What does chronology mean?","Events in time order","A type of food","A language","A map",0,"Chronology arranges events according to time."],
+["Why are old coins useful?","To study rulers and trade","To predict rain","To grow crops","To measure height",0,"Coins give information about rulers and economy."],
+["What is an empire?","Large territory under one ruler","Small classroom","Single house","River",0,"An empire is a large territory ruled by one authority."],
+["What is heritage?","Things inherited from the past","Only new buildings","Weather report","Sports event",0,"Heritage includes traditions, monuments and historical objects."],
+["Why should monuments be protected?","To preserve history","To destroy records","To stop education","To hide culture",0,"Monuments preserve evidence of our history and culture."]
+],
+"Politics":[
+["What is democracy?","Rule by the people","Rule by one person only","Rule by a company","Rule by an army only",0,"In democracy people choose their representatives."],
+["What is the Constitution?","Supreme law of a country","Story book","School timetable","Map",0,"The Constitution lays down the basic rules of government."],
+["What is voting?","Choosing representatives","Paying a bill","Writing a poem","Reading a map",0,"Voting allows citizens to choose their representatives."],
+["What is equality?","Equal rights and treatment","Rights for one group only","No laws","No schools",0,"Equality means equal rights and opportunities."],
+["What is a citizen?","Legal member of a country","Tourist only","Visitor","Shopkeeper only",0,"A citizen is a recognised member of a country."],
+["What is the judiciary?","System of courts","Post office","School","Market",0,"The judiciary interprets laws and delivers justice."],
+["What is local government?","Government at village or town level","Foreign government","Private club","World court",0,"Local government looks after local needs."],
+["What is a Gram Panchayat?","Village local government","National bank","Railway office","State court",0,"A Gram Panchayat manages village-level administration."],
+["Why are elections held?","To choose representatives","To cancel schools","To select rivers","To decide weather",0,"Elections allow people to choose their leaders."],
+["What is a fundamental right?","Basic right protected by Constitution","School prize","Private gift","Tax receipt",0,"Fundamental rights protect important freedoms."],
+],
+"Geography":[
+["What is the approximate shape of Earth?","Sphere","Cube","Triangle","Square",0,"Earth is nearly spherical."],
+["Which is the largest ocean?","Pacific","Indian","Arctic","Atlantic",0,"The Pacific Ocean is the largest ocean."],
+["What is a resource?","Anything useful to people","Only a mountain","Only a cloud","A type of animal",0,"A resource is something useful to people."],
+["Which is renewable?","Sunlight","Coal","Petroleum","Natural gas",0,"Sunlight is naturally replenished."],
+["What is a map?","Representation of an area","Type of soil","Weather event","Planet",0,"A map represents all or part of Earth's surface."],
+["Which direction is opposite to north?","South","East","West","North-east",0,"South is opposite to north."],
+["What is a plateau?","Elevated flat land","Deep ocean","Narrow river","Desert storm",0,"A plateau is raised land with a relatively flat top."],
+["What is weather?","Day-to-day atmospheric condition","Long-term climate","Type of rock","River system",0,"Weather describes short-term atmospheric conditions."],
+["What is deforestation?","Removal of trees","Planting trees","Saving forests","Cleaning rivers",0,"Deforestation means clearing forests."],
+["Which instrument measures rainfall?","Rain gauge","Thermometer","Compass","Clock",0,"A rain gauge measures rainfall."]
+],
+"Telugu":[
+["'అమ్మ' అనే పదం ఏ పదభేదం?","నామవాచకం","క్రియ","విశేషణం","అవ్యయం",0,"అమ్మ ఒక వ్యక్తిని సూచిస్తుంది కాబట్టి నామవాచకం."],
+["'మంచి' అనే పదం ఏది?","విశేషణం","క్రియ","సర్వనామం","విభక్తి",0,"మంచి అనే పదం లక్షణాన్ని తెలియజేస్తుంది."],
+["'వెళ్లాడు' ఏ పదభేదం?","నామవాచకం","క్రియ","విశేషణం","సర్వనామం",1,"వెళ్లాడు పని జరిగినట్లు తెలియజేస్తుంది."],
+["'పుస్తకాలు' ఏకవచనం?","పుస్తకం","పుస్తకాలు","పుస్తకములు","పుస్తకానికి",0,"పుస్తకం అనేది ఏకవచనం."],
+["'వెలుగు' వ్యతిరేక పదం?","చీకటి","కాంతి","ప్రకాశం","దీపం",0,"వెలుగుకు వ్యతిరేక పదం చీకటి."],
+["'ఆకాశం' పర్యాయపదం?","గగనం","భూమి","నీరు","అగ్ని",0,"గగనం అనేది ఆకాశానికి పర్యాయపదం."],
+["ప్రశ్నార్థక వాక్యం చివర ఏ గుర్తు?","?","!","కామా","పూర్తివిరామం",0,"ప్రశ్నార్థక వాక్యం చివర ప్రశ్నార్థక గుర్తు వాడాలి."],
+["'నేను చదువుతున్నాను' ఏ కాలం?","వర్తమాన కాలం","భూత కాలం","భవిష్యత్ కాలం","ఏదీ కాదు",0,"ప్రస్తుతం జరుగుతున్న పనిని వర్తమాన కాలం అంటారు."],
+["'పిల్లలు' ఏ వచనం?","బహువచనం","ఏకవచనం","ద్వివచనం","ఏదీ కాదు",0,"పిల్లలు అనేది బహువచనం."],
+["'ధైర్యం' సమానార్థక పదం?","సాహసం","భయం","బాధ","కోపం",0,"సాహసం ధైర్యానికి సమానార్థకం."]
+],
+"English":[
+["Choose the plural of child.","Childs","Children","Childes","Childrens",1,"The plural form of child is children."],
+["Opposite of brave?","Cowardly","Bold","Fearless","Courageous",0,"Cowardly means lacking courage."],
+["Identify the verb: Birds fly.","Birds","Fly","The","None",1,"Fly expresses an action."],
+["Choose the correct article: ___ apple.","A","An","Thee","No article",1,"An is used before a vowel sound."],
+["Past tense of go?","Goed","Going","Went","Gone",2,"Went is the simple past tense of go."],
+["Synonym of happy?","Glad","Sad","Angry","Tired",0,"Glad has a similar meaning to happy."],
+["Which is a pronoun?","She","Table","Run","Beautiful",0,"She is a pronoun."],
+["Choose the correct sentence.","He are playing.","He is playing.","He am playing.","He be playing.",1,"He takes the helping verb is."],
+["Opposite of ancient?","Modern","Old","Historic","Early",0,"Modern means belonging to recent times."],
+["The book is ___ the table.","On","At","Into","By",0,"On shows the position of the book."]
+],
+"Biology":[
+["What is the basic unit of life?","Cell","Tissue","Organ","Organ system",0,"The cell is the basic structural and functional unit of life."],
+["Which part controls cell activities?","Nucleus","Cell wall","Vacuole","Cytoplasm",0,"The nucleus controls most cell activities."],
+["Which is found in plant cells?","Cell wall","Only blood","Feathers","Bones",0,"Plant cells have a cell wall."],
+["Which pigment helps plants make food?","Chlorophyll","Haemoglobin","Melanin","Keratin",0,"Chlorophyll absorbs light energy."],
+["What is photosynthesis?","Making food using light","Breaking rocks","Breathing only","Absorbing minerals",0,"Plants use light, water and carbon dioxide to make food."],
+["Which organism is microscopic?","Bacteria","Elephant","Eagle","Mango tree",0,"Bacteria are microscopic organisms."],
+["Which microorganism helps make curd?","Lactobacillus","Amoeba","Plasmodium","Virus",0,"Lactobacillus helps convert milk into curd."],
+["Which disease is usually caused by a virus?","Common cold","Typhoid","Tuberculosis","Cholera",0,"The common cold is usually caused by viruses."],
+["What is the function of roots?","Absorb water and minerals","Make flowers","Produce fruits only","Catch insects",0,"Roots absorb water and minerals from soil."],
+["Which organ pumps blood?","Heart","Lungs","Kidney","Stomach",0,"The heart pumps blood throughout the body."]
+],
+"Hindi":[
+["'जल' का अर्थ क्या है?","पानी","आग","हवा","मिट्टी",0,"जल का अर्थ पानी होता है।"],
+["'दिन' का विलोम क्या है?","रात","सुबह","प्रकाश","समय",0,"दिन का विलोम रात है।"],
+["'बड़ा' का विलोम क्या है?","छोटा","लंबा","ऊँचा","मोटा",0,"बड़ा का विलोम छोटा है।"],
+["'लड़का' का बहुवचन क्या है?","लड़के","लड़की","लड़कों का","लड़का",0,"लड़का का बहुवचन लड़के है।"],
+["'सुंदर' कौन-सा शब्द है?","विशेषण","क्रिया","सर्वनाम","अव्यय",0,"सुंदर किसी का गुण बताता है।"],
+["'मैं' कौन-सा शब्द है?","सर्वनाम","संज्ञा","क्रिया","विशेषण",0,"मैं एक सर्वनाम है।"],
+["'खाना' किसका उदाहरण है?","क्रिया","रंग","संख्या","विराम",0,"खाना एक कार्य को दर्शाने वाली क्रिया है।"],
+["'माता' का समानार्थी शब्द क्या है?","माँ","पिता","भाई","मित्र",0,"माँ माता का समानार्थी शब्द है।"],
+["प्रश्न के अंत में कौन-सा चिह्न लगता है?","?","।",",","!",0,"प्रश्न के अंत में प्रश्नवाचक चिह्न लगता है।"],
+["'पुस्तक' का अर्थ क्या है?","किताब","कलम","मेज","घर",0,"पुस्तक का अर्थ किताब है।"]
+],
+"Mathematics":[
+["What is 3/4 + 1/4?","1","1/2","3/8","2",0,"3/4 + 1/4 = 4/4 = 1."],
+["What is the square of 12?","124","144","122","24",1,"12 × 12 = 144."],
+["Solve: x + 5 = 12.","5","7","17","6",1,"x = 12 - 5 = 7."],
+["What is 25% of 200?","25","40","50","75",2,"200 × 25/100 = 50."],
+["How many sides does an octagon have?","6","7","8","9",2,"An octagon has eight sides."],
+["What is 2³?","6","8","9","12",1,"2 × 2 × 2 = 8."],
+["Perimeter of a square with side 5 cm?","10 cm","15 cm","20 cm","25 cm",2,"Perimeter = 4 × 5 = 20 cm."],
+["What is -3 + 8?","-11","-5","5","11",2,"-3 + 8 = 5."],
+["Mean of 2, 4 and 6?","3","4","5","6",1,"(2 + 4 + 6) / 3 = 4."],
+["What is 0.5 as a fraction?","1/2","1/5","5/1","1/4",0,"0.5 = 1/2."]
+],
+"Physical Science":[
+["What is force?","A push or pull","A colour","A sound","A type of food",0,"Force is a push or pull acting on an object."],
+["What is the SI unit of force?","Newton","Metre","Kilogram","Second",0,"The SI unit of force is newton."],
+["What is speed?","Distance travelled per unit time","Mass per volume","Force per area","Temperature",0,"Speed is distance divided by time."],
+["Which instrument measures temperature?","Thermometer","Barometer","Compass","Ammeter",0,"A thermometer measures temperature."],
+["Which is a form of energy?","Heat","Stone","Soil","Sand",0,"Heat is a form of energy."],
+["What is friction?","Force opposing motion","A type of light","A sound wave","A chemical",0,"Friction opposes relative motion between surfaces."],
+["Which material is a good conductor?","Copper","Rubber","Wood","Plastic",0,"Copper allows electric current to pass easily."],
+["What is the source of solar energy?","Sun","Moon","Coal","Petrol",0,"Solar energy comes from the Sun."],
+["Which device produces light using electricity?","Electric bulb","Compass","Thermometer","Weighing scale",0,"An electric bulb converts electrical energy into light."],
+["What is reflection of light?","Bouncing back of light","Absorption of sound","Flow of water","Heating of air",0,"Reflection is the bouncing back of light from a surface."]
+]
+};
+
+let subject="",testNo=1,questions=[],index=0,answers=[];
+
+function showHome(){
+document.getElementById("home").classList.remove("hidden");
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("result").classList.add("hidden");
+let h="";
+h+="<h2>Social Studies</h2>";
+["History","Politics","Geography"].forEach(s=>h+=subjectButtons(s));
+h+="<h2>Other Subjects</h2>";
+["Telugu","English","Biology","Hindi","Mathematics","Physical Science"].forEach(s=>h+=subjectButtons(s));
+document.getElementById("home").innerHTML=h;
+}
+function subjectButtons(s){
+return `<button class="subject" onclick="chooseSubject('${s}')">${s}</button>`;
+}
+function chooseSubject(s){
+subject=s;
+document.getElementById("home").innerHTML=
+`<h2>${s}</h2>
+<button class="test" onclick="startTest(1)">Test 1</button>
+<button class="test" onclick="startTest(2)">Test 2</button>
+<button onclick="showHome()">Back to Subjects</button>`;
+}
+function startTest(n){
+testNo=n;
+questions=[...banks[subject]];
+if(n===2) questions.reverse();
+index=0;
+answers=Array(questions.length).fill(null);
+document.getElementById("home").classList.add("hidden");
+document.getElementById("result").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+document.getElementById("testTitle").innerText=subject+" - Test "+n;
+showQuestion();
+}
+function showQuestion(){
+let q=questions[index];
+document.getElementById("progress").innerText=
+"Question "+(index+1)+" of "+questions.length;
+document.getElementById("question").innerText=q[0];
+let html="";
+for(let i=1;i<=4;i++){
+let selected=answers[index]===i-1?"selected":"";
+html+=`<button class="option ${selected}" onclick="selectAnswer(${i-1})">${String.fromCharCode(64+i)}. ${q[i]}</button>`;
+}
+document.getElementById("options").innerHTML=html;
+document.getElementById("next").innerText=index===questions.length-1?"Submit Test":"Continue";
+}
+function selectAnswer(n){
+answers[index]=n;
+showQuestion();
+}
+function nextQuestion(){
+if(answers[index]===null){
+alert("Please select an answer.");
+return;
+}
+if(index<questions.length-1){
+index++;
+showQuestion();
+}else{
+showResult();
+}
+}
+function showResult(){
+document.getElementById("quiz").classList.add("hidden");
+let score=0;
+questions.forEach((q,i)=>{if(answers[i]===q[5])score++;});
+let html=`<div class="result">
+<h2>Test Completed!</h2>
+<h3>${subject} - Test ${testNo}</h3>
+<h2>Your Score: ${score} / ${questions.length}</h2>
+</div><h2>Answer Review</h2>`;
+questions.forEach((q,i)=>{
+let correct=answers[i]===q[5];
+html+=`<div class="review">
+<h3>Q${i+1}. ${q[0]}</h3>
+<p>Your Answer: <span class="${correct?'good':'bad'}">${answers[i]===null?"Not answered":q[answers[i]+1]}</span></p>
+<p>Correct Answer: <span class="good">${q[q[5]+1]}</span></p>
+<p class="${correct?'good':'bad'}">${correct?"Correct":"Incorrect"}</p>
+<p><b>Explanation:</b> ${q[6]}</p>
+</div>`;
+});
+html+=`<button onclick="showHome()">Back to Subjects</button>
+<button onclick="startTest(${testNo})">Retake Test</button>`;
+document.getElementById("result").innerHTML=html;
+document.getElementById("result").classList.remove("hidden");
+}
+showHome();
+</script>
+</body>
+</html>
