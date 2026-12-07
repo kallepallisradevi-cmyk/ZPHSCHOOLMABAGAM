@@ -1,0 +1,953 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths Games - ZPH SCHOOL MABAGAM</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#171717;color:white}
+header{background:#101010;padding:20px 15px;border-bottom:2px solid #D5A83C}
+.header-inner{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{color:#F6CA62;font-size:23px;font-weight:bold}
+.tag{color:#ddd;font-size:12px}
+.hero{text-align:center;padding:40px 15px;background:linear-gradient(135deg,#171717,#35302A);border-bottom:1px solid #80652c}
+.hero h1{color:#F6CA62;font-size:32px;margin-bottom:12px}
+.hero p{color:#ddd;line-height:1.7}
+.container{max-width:950px;margin:auto;padding:30px 16px}
+.back-link{display:inline-block;color:#F6CA62;text-decoration:none;margin-bottom:22px;font-weight:bold}
+.section-title{text-align:center;color:#F6CA62;font-size:25px;margin-bottom:22px}
+.panel{background:#252525;border:1px solid #80652c;border-radius:13px;padding:18px;margin:18px 0}
+.panel h2{color:#F6CA62;margin-bottom:14px;text-align:center}
+input,select{width:100%;max-width:350px;background:#353535;color:white;border:1px solid #D5A83C;border-radius:8px;padding:12px;font-size:16px;margin:7px 0}
+button{background:#D5A83C;color:#171717;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:12px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.games-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.game-card{background:#252525;border:1px solid #80652c;border-radius:13px;padding:20px 12px;text-align:center}
+.game-icon{font-size:35px}
+.game-card h3{color:#F6CA62;margin:10px 0}
+.game-card p{color:#ccc;font-size:13px;line-height:1.5}
+.game-area{display:none;margin-top:28px;padding:20px 12px;background:#252525;border:1px solid #D5A83C;border-radius:14px;text-align:center}
+.game-area h2{color:#F6CA62;margin-bottom:15px}
+.game-info{color:#F6CA62;margin:12px 0;font-weight:bold}
+.game-question{font-size:22px;font-weight:bold;margin:22px 0;line-height:1.5}
+.game-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}
+.game-option{background:#353535;border:1px solid #80652c;color:white;padding:15px 7px;border-radius:8px;font-size:16px;cursor:pointer;margin:0}
+.game-option:disabled{cursor:default}
+.game-option.correct{background:#176b36;border-color:#38c66b}
+.game-option.wrong{background:#8b2525;border-color:#ed5555}
+.game-message{min-height:28px;margin:12px 0;line-height:1.5}
+.game-result{color:#F6CA62;font-size:25px;font-weight:bold;margin:15px 0}
+.reward-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat{background:#353535;padding:12px 5px;border-radius:9px;border:1px solid #80652c}
+.stat strong{display:block;color:#F6CA62;font-size:22px;margin-bottom:5px}
+.stat span{font-size:12px;color:#ddd}
+.leader-row{display:flex;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid #555}
+.leader-row strong{color:#F6CA62}
+.small{font-size:12px;color:#bbb;line-height:1.5}
+.status{color:#F6CA62;text-align:center;margin-top:10px;line-height:1.5}
+footer{background:#101010;text-align:center;padding:25px 12px;border-top:2px solid #D5A83C;color:#bbb;font-size:13px}
+footer strong{color:#F6CA62}
+@media(min-width:650px){
+ .games-grid{grid-template-columns:repeat(3,1fr)}
+ .hero h1{font-size:40px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="header-inner">
+  <div class="logo">
+   🎓 ZPH SCHOOL
+   <div style="color:white;font-size:16px;margin-top:5px;letter-spacing:3px">MABAGAM</div>
+  </div>
+  <div class="tag">LEARN • GROW • SUCCEED</div>
+ </div>
+</header>
+
+<section class="hero">
+ <h1>🧮 MATHS GAMES ZONE</h1>
+ <p>Think • Calculate • Improve</p>
+ <p>Play Maths Games and Test Your Skills!</p>
+</section>
+
+<div class="container">
+
+<a class="back-link" href="index.html">← Back to Home</a>
+
+<!-- STUDENT LOGIN -->
+<div class="panel" id="profilePanel">
+ <h2>👨‍🎓 Student Login</h2>
+ <p class="small" style="text-align:center">
+ Enter your name and class. Gmail and password are not required.
+ </p>
+
+ <div style="text-align:center;margin-top:12px">
+  <input id="studentName" maxlength="40" placeholder="Student Name or Nickname">
+  <br>
+
+  <select id="studentClass">
+   <option value="">Select Your Class</option>
+   <option value="6">Class 6</option>
+   <option value="7">Class 7</option>
+   <option value="8">Class 8</option>
+   <option value="9">Class 9</option>
+   <option value="10">Class 10</option>
+  </select>
+  <br>
+
+  <button id="loginButton" onclick="saveProfile()" disabled>
+   Connecting...
+  </button>
+
+  <p id="profileMessage" class="status">Connecting to Firebase...</p>
+ </div>
+</div>
+
+<!-- REWARDS -->
+<div class="panel">
+ <h2>🏅 My Rewards</h2>
+
+ <div class="reward-stats">
+  <div class="stat">
+   <strong id="xpValue">0</strong>
+   <span>Total XP</span>
+  </div>
+
+  <div class="stat">
+   <strong id="streakValue">0 🔥</strong>
+   <span>Daily Streak</span>
+  </div>
+
+  <div class="stat">
+   <strong id="questionValue">0</strong>
+   <span>Questions</span>
+  </div>
+ </div>
+
+ <p id="badgeValue" style="text-align:center;color:#F6CA62;margin-top:14px">
+  Badges: No badges yet
+ </p>
+</div>
+
+<!-- LEADERBOARD -->
+<div class="panel">
+ <h2>🏆 Weekly Leaderboard - Top 10</h2>
+
+ <div id="leaderboard" class="small" style="text-align:center">
+  Waiting for student login...
+ </div>
+
+ <button onclick="loadLeaderboard()" style="display:block;margin:12px auto">
+  Refresh Leaderboard
+ </button>
+
+ <p class="small" style="text-align:center">
+  Weekly scores reset every Monday.
+ </p>
+</div>
+
+<h2 class="section-title">CHOOSE YOUR MATHS GAME</h2>
+
+<!-- FIVE GAMES -->
+<div class="games-grid">
+
+ <div class="game-card">
+  <div class="game-icon">🧮</div>
+  <h3>Maths Quiz</h3>
+  <p>Addition, subtraction, multiplication and division.</p>
+  <button onclick="startMath('quiz')">Play Now</button>
+ </div>
+
+ <div class="game-card">
+  <div class="game-icon">✖️</div>
+  <h3>Tables Challenge</h3>
+  <p>Practise multiplication tables.</p>
+  <button onclick="startMath('tables')">Play Now</button>
+ </div>
+
+ <div class="game-card">
+  <div class="game-icon">🔢</div>
+  <h3>Missing Number</h3>
+  <p>Find the missing number in the sequence.</p>
+  <button onclick="startMath('missing')">Play Now</button>
+ </div>
+
+ <div class="game-card">
+  <div class="game-icon">🧩</div>
+  <h3>Match the Answer</h3>
+  <p>Calculate and choose the correct answer.</p>
+  <button onclick="startMath('match')">Play Now</button>
+ </div>
+
+ <div class="game-card">
+  <div class="game-icon">🏆</div>
+  <h3>Level Challenge</h3>
+  <p>Try more challenging maths questions.</p>
+  <button onclick="startMath('level')">Play Now</button>
+ </div>
+
+</div>
+
+<!-- GAME AREA -->
+<div class="game-area" id="mathArea">
+ <h2 id="mathTitle">Maths Game</h2>
+ <div id="mathSetup"></div>
+ <div class="game-info" id="mathInfo"></div>
+ <div class="game-question" id="mathQuestion"></div>
+ <div class="game-options" id="mathOptions"></div>
+ <div class="game-message" id="mathMessage"></div>
+
+ <button id="mathNext" onclick="nextMath()" style="display:none">
+  Next Question →
+ </button>
+
+ <div id="mathEnd"></div>
+
+ <button onclick="closeMath()" style="background:#555;color:white">
+  Close Game
+ </button>
+</div>
+
+</div>
+
+<footer>
+ <strong>🎓 ZPH SCHOOL MABAGAM</strong>
+ <p style="margin-top:8px">Learn Today • Lead Tomorrow</p>
+ <p style="margin-top:8px">© 2026 ZPH SCHOOL MABAGAM. All Rights Reserved.</p>
+</footer>
+
+<!-- FIREBASE LIBRARIES -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+<script>
+
+// FIREBASE CONFIG
+const firebaseConfig = {
+ apiKey: "AIzaSyDcgwawaPA8q2ZCEhxrPkNDp8Z4s51XhI",
+ authDomain: "zph-school-mabgam.firebaseapp.com",
+ projectId: "zph-school-mabgam",
+ storageBucket: "zph-school-mabgam.firebasestorage.app",
+ messagingSenderId: "632309221265",
+ appId: "1:632309221265:web:530df545467fb78e7abc30"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let currentUser = null;
+let profile = null;
+let authReady = false;
+
+let mathType = 'quiz';
+let mathNo = 0;
+let mathScore = 0;
+let mathAnswer = 0;
+let mathDone = false;
+let mathTable = 5;
+let submitted = false;
+
+const mathNames = {
+ quiz:'Maths Quiz',
+ tables:'Tables Challenge',
+ missing:'Missing Number',
+ match:'Match the Answer',
+ level:'Level Challenge'
+};
+
+// INDIA DATE
+function indiaDateKey(){
+ return new Intl.DateTimeFormat('en-CA',{
+  timeZone:'Asia/Kolkata',
+  year:'numeric',
+  month:'2-digit',
+  day:'2-digit'
+ }).format(new Date());
+}
+
+// MONDAY WEEK START
+function getWeekStart(){
+ const parts = indiaDateKey().split('-').map(Number);
+ const date = new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+ const day = date.getUTCDay();
+
+ date.setUTCDate(date.getUTCDate()-(day===0?6:day-1));
+
+ return date.toISOString().slice(0,10);
+}
+
+function showMessage(message){
+ document.getElementById('profileMessage').innerText = message;
+}
+
+// ANONYMOUS LOGIN
+auth.onAuthStateChanged(async user => {
+
+ if(user){
+  currentUser = user;
+  authReady = true;
+
+  try{
+   await loadStudentProfile();
+
+   document.getElementById('loginButton').disabled = false;
+   document.getElementById('loginButton').innerText = 'Save Student Details';
+
+   loadLeaderboard();
+
+  }catch(error){
+   console.error(error);
+   showMessage('Could not load data: '+error.message);
+
+   document.getElementById('loginButton').disabled = false;
+   document.getElementById('loginButton').innerText = 'Try Again';
+  }
+
+ }else{
+
+  auth.signInAnonymously().catch(error=>{
+   console.error(error);
+
+   if(error.code === 'auth/operation-not-allowed'){
+    showMessage('Enable Anonymous sign-in in Firebase Authentication.');
+   }else{
+    showMessage('Login connection failed: '+error.message);
+   }
+  });
+
+ }
+
+});
+
+// LOAD STUDENT PROFILE
+async function loadStudentProfile(){
+
+ const ref = db.collection('students').doc(currentUser.uid);
+ const snap = await ref.get();
+
+ if(snap.exists){
+
+  const d = snap.data();
+
+  profile = {
+   name:d.fullName || '',
+   className:String(d.className || ''),
+   xpPoints:Number(d.xpPoints || 0),
+   streak:Number(d.streak || 0),
+   questionsCompleted:Number(d.questionsCompleted || 0),
+   badges:Array.isArray(d.badges) ? d.badges : []
+  };
+
+  document.getElementById('studentName').value = profile.name;
+  document.getElementById('studentClass').value = profile.className;
+
+  updateRewardsUI();
+  showMessage('Welcome back, '+profile.name+'!');
+
+ }else{
+
+  profile = null;
+  showMessage('Enter your name and class to continue.');
+
+ }
+
+}
+
+// SAVE STUDENT DETAILS
+async function saveProfile(){
+
+ if(!authReady || !currentUser){
+  alert('Please wait for Firebase connection.');
+  return;
+ }
+
+ const name = document.getElementById('studentName').value.trim();
+ const className = document.getElementById('studentClass').value;
+
+ if(!name || !className){
+  alert('Please enter your name and select your class.');
+  return;
+ }
+
+ const button = document.getElementById('loginButton');
+
+ button.disabled = true;
+ showMessage('Saving student details...');
+
+ try{
+
+  const ref = db.collection('students').doc(currentUser.uid);
+  const snap = await ref.get();
+  const old = snap.exists ? snap.data() : {};
+
+  await ref.set({
+
+   fullName:name,
+   className:className,
+
+   xpPoints:Number(old.xpPoints || 0),
+   weeklyXP:Number(old.weeklyXP || 0),
+   weekStart:old.weekStart || getWeekStart(),
+
+   streak:Number(old.streak || 0),
+   questionsCompleted:Number(old.questionsCompleted || 0),
+
+   badges:Array.isArray(old.badges) ? old.badges : [],
+
+   lastActiveDate:old.lastActiveDate || '',
+
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+
+  },{merge:true});
+
+  profile = {
+   name:name,
+   className:className,
+   xpPoints:Number(old.xpPoints || 0),
+   streak:Number(old.streak || 0),
+   questionsCompleted:Number(old.questionsCompleted || 0),
+   badges:Array.isArray(old.badges) ? old.badges : []
+  };
+
+  updateRewardsUI();
+
+  showMessage('Login successful! Welcome, '+name+'.');
+
+  loadLeaderboard();
+
+ }catch(error){
+
+  console.error(error);
+  showMessage('Could not save: '+error.message);
+
+ }finally{
+
+  button.disabled = false;
+
+ }
+
+}
+
+// UPDATE REWARDS DISPLAY
+function updateRewardsUI(){
+
+ if(!profile)return;
+
+ document.getElementById('xpValue').innerText = profile.xpPoints || 0;
+
+ document.getElementById('streakValue').innerText =
+  (profile.streak || 0)+' 🔥';
+
+ document.getElementById('questionValue').innerText =
+  profile.questionsCompleted || 0;
+
+ document.getElementById('badgeValue').innerText =
+  'Badges: '+(
+   profile.badges.length
+   ? profile.badges.join(' • ')
+   : 'No badges yet'
+  );
+
+}
+
+// RANDOM NUMBER
+function rnd(a,b){
+ return Math.floor(Math.random()*(b-a+1))+a;
+}
+
+// START GAME
+function startMath(type){
+
+ if(!profile){
+  alert('Please save your student details first.');
+
+  document.getElementById('profilePanel').scrollIntoView({
+   behavior:'smooth'
+  });
+
+  return;
+ }
+
+ mathType = type;
+ mathNo = 0;
+ mathScore = 0;
+ submitted = false;
+
+ document.getElementById('mathArea').style.display = 'block';
+
+ document.getElementById('mathTitle').innerText = mathNames[type];
+ document.getElementById('mathEnd').innerHTML = '';
+ document.getElementById('mathMessage').innerHTML = '';
+
+ if(type === 'tables'){
+
+  document.getElementById('mathSetup').innerHTML =
+   '<p>Choose your multiplication table</p>'+
+   '<select id="tableSelect">'+
+   Array.from({length:19},(_,i)=>
+    '<option value="'+(i+2)+'">'+(i+2)+' Times Table</option>'
+   ).join('')+
+   '</select><br>'+
+   '<button onclick="beginTable()">Start Challenge</button>';
+
+  document.getElementById('mathQuestion').innerText = '';
+  document.getElementById('mathOptions').innerHTML = '';
+  document.getElementById('mathInfo').innerText = '';
+  document.getElementById('mathNext').style.display = 'none';
+
+ }else{
+
+  document.getElementById('mathSetup').innerHTML = '';
+  showMath();
+
+ }
+
+ document.getElementById('mathArea').scrollIntoView({
+  behavior:'smooth'
+ });
+
+}
+
+// TABLE CHALLENGE
+function beginTable(){
+
+ mathTable = Number(document.getElementById('tableSelect').value);
+
+ mathNo = 0;
+ mathScore = 0;
+
+ showMath();
+
+}
+
+// SHOW QUESTION
+function showMath(){
+
+ mathDone = false;
+
+ document.getElementById('mathMessage').innerHTML = '';
+ document.getElementById('mathNext').style.display = 'none';
+ document.getElementById('mathEnd').innerHTML = '';
+
+ if(mathNo >= 10){
+  finishMath();
+  return;
+ }
+
+ let a,b,ans,q;
+
+ if(mathType === 'missing'){
+
+  let step = rnd(2,8);
+  let start = rnd(1,10);
+  let position = rnd(1,3);
+
+  let sequence = Array.from({length:5},(_,i)=>start+i*step);
+
+  ans = sequence[position];
+
+  q = sequence.map((x,i)=>i===position?'?':x).join(' , ');
+
+ }
+ else if(mathType === 'tables'){
+
+  a = mathTable;
+  b = rnd(2,12);
+
+  ans = a*b;
+  q = a+' × '+b+' = ?';
+
+ }
+ else if(mathType === 'level'){
+
+  let op = rnd(1,4);
+
+  if(op === 1){
+
+   a = rnd(100,500);
+   b = rnd(50,200);
+   ans = a+b;
+   q = a+' + '+b+' = ?';
+
+  }else if(op === 2){
+
+   a = rnd(200,700);
+   b = rnd(20,150);
+   ans = a-b;
+   q = a+' − '+b+' = ?';
+
+  }else if(op === 3){
+
+   a = rnd(12,30);
+   b = rnd(5,15);
+   ans = a*b;
+   q = a+' × '+b+' = ?';
+
+  }else{
+
+   a = rnd(5,20);
+   b = rnd(2,10);
+   ans = a;
+   q = (a*b)+' ÷ '+b+' = ?';
+
+  }
+
+ }else{
+
+  a = rnd(2,20);
+  b = rnd(2,12);
+
+  let op = rnd(1,4);
+
+  if(op === 1){
+
+   ans = a+b;
+   q = a+' + '+b+' = ?';
+
+  }else if(op === 2){
+
+   if(b>a)[a,b] = [b,a];
+
+   ans = a-b;
+   q = a+' − '+b+' = ?';
+
+  }else if(op === 3){
+
+   ans = a*b;
+   q = a+' × '+b+' = ?';
+
+  }else{
+
+   ans = a;
+   q = (a*b)+' ÷ '+b+' = ?';
+
+  }
+
+ }
+
+ mathAnswer = ans;
+
+ let options = new Set([ans]);
+
+ while(options.size < 4){
+
+  let wrong = ans+rnd(-10,10);
+
+  if(wrong >= 0 && wrong !== ans){
+   options.add(wrong);
+  }
+
+ }
+
+ let shuffled = [...options].sort(()=>Math.random()-.5);
+
+ document.getElementById('mathInfo').innerText =
+  'Question '+(mathNo+1)+' / 10 | Score: '+mathScore;
+
+ document.getElementById('mathQuestion').innerText = q;
+
+ document.getElementById('mathOptions').innerHTML =
+  shuffled.map(value=>
+   '<button class="game-option" onclick="answerMath(this,'+value+')">'+
+   value+
+   '</button>'
+  ).join('');
+
+}
+
+// CHECK ANSWER
+function answerMath(btn,value){
+
+ if(mathDone)return;
+
+ mathDone = true;
+
+ document.querySelectorAll('#mathOptions button').forEach(button=>{
+
+  button.disabled = true;
+
+  if(Number(button.innerText) === mathAnswer){
+   button.classList.add('correct');
+  }
+
+ });
+
+ if(value === mathAnswer){
+
+  mathScore++;
+
+  document.getElementById('mathMessage').innerHTML =
+   '<span style="color:#72E69A">✓ Correct Answer!</span>';
+
+ }else{
+
+  btn.classList.add('wrong');
+
+  document.getElementById('mathMessage').innerHTML =
+   '<span style="color:#ff9999">Wrong Answer! Correct Answer: '+mathAnswer+'</span>';
+
+ }
+
+ document.getElementById('mathInfo').innerText =
+  'Question '+(mathNo+1)+' / 10 | Score: '+mathScore;
+
+ document.getElementById('mathNext').style.display = 'inline-block';
+
+ document.getElementById('mathNext').innerText =
+  mathNo === 9 ? 'See Result' : 'Next Question →';
+
+}
+
+// NEXT QUESTION
+function nextMath(){
+
+ if(!mathDone)return;
+
+ mathNo++;
+ showMath();
+
+}
+
+// FINISH GAME
+async function finishMath(){
+
+ document.getElementById('mathQuestion').innerText = 'Game Completed!';
+ document.getElementById('mathOptions').innerHTML = '';
+ document.getElementById('mathInfo').innerText = '';
+ document.getElementById('mathNext').style.display = 'none';
+
+ let message = 'Keep practising and try again!';
+
+ if(mathScore >= 8){
+  message = 'Excellent! 🌟';
+ }else if(mathScore >= 5){
+  message = 'Good Work! Keep improving!';
+ }
+
+ document.getElementById('mathMessage').innerHTML =
+  '<div class="game-result">🏆 Your Score: '+mathScore+' / 10</div>'+
+  '<p>'+message+'</p>';
+
+ document.getElementById('mathEnd').innerHTML =
+  '<p style="color:#F6CA62;margin-top:10px">Your reward: '+(mathScore*5+10)+' XP</p>'+
+  '<p id="submitStatus" class="small">Saving your result...</p>'+
+  '<button onclick="startMath(\''+mathType+'\')">Play Again ↻</button>';
+
+ await submitGameResult();
+
+}
+
+// SAVE XP AND REWARDS TO FIRESTORE
+async function submitGameResult(){
+
+ if(submitted)return;
+
+ submitted = true;
+
+ const status = document.getElementById('submitStatus');
+
+ if(!currentUser || !profile){
+  status.innerText = 'Please login first.';
+  return;
+ }
+
+ const reward = mathScore*5+10;
+ const today = indiaDateKey();
+ const weekStart = getWeekStart();
+
+ const ref = db.collection('students').doc(currentUser.uid);
+
+ try{
+
+  const updated = await db.runTransaction(async transaction=>{
+
+   const snap = await transaction.get(ref);
+   const old = snap.exists ? snap.data() : {};
+
+   const totalXP = Number(old.xpPoints || 0)+reward;
+
+   let weeklyXP = Number(old.weeklyXP || 0);
+
+   if(old.weekStart !== weekStart){
+    weeklyXP = 0;
+   }
+
+   weeklyXP += reward;
+
+   let streak = Number(old.streak || 0);
+   const lastDate = old.lastActiveDate || '';
+
+   if(lastDate !== today){
+
+    const y = new Date(today+'T00:00:00Z');
+
+    y.setUTCDate(y.getUTCDate()-1);
+
+    const yesterday = y.toISOString().slice(0,10);
+
+    streak = lastDate === yesterday ? streak+1 : 1;
+
+   }
+
+   const questions = Number(old.questionsCompleted || 0)+10;
+
+   let badges = Array.isArray(old.badges) ? [...old.badges] : [];
+
+   if(streak >= 7 && !badges.includes('7-Day Streak')){
+    badges.push('7-Day Streak');
+   }
+
+   if(totalXP >= 100 && !badges.includes('Maths Hero')){
+    badges.push('Maths Hero');
+   }
+
+   if(questions >= 100 && !badges.includes('100 Questions')){
+    badges.push('100 Questions');
+   }
+
+   transaction.set(ref,{
+
+    fullName:profile.name,
+    className:profile.className,
+
+    xpPoints:totalXP,
+    weeklyXP:weeklyXP,
+    weekStart:weekStart,
+
+    streak:streak,
+    questionsCompleted:questions,
+    badges:badges,
+
+    lastActiveDate:today,
+
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+
+   },{merge:true});
+
+   return {
+    xpPoints:totalXP,
+    streak:streak,
+    questionsCompleted:questions,
+    badges:badges
+   };
+
+  });
+
+  profile.xpPoints = updated.xpPoints;
+  profile.streak = updated.streak;
+  profile.questionsCompleted = updated.questionsCompleted;
+  profile.badges = updated.badges;
+
+  updateRewardsUI();
+
+  status.innerText = '✓ Result saved successfully!';
+
+  loadLeaderboard();
+
+ }catch(error){
+
+  console.error(error);
+
+  status.innerText = 'Could not save result: '+error.message;
+
+ }
+
+}
+
+// WEEKLY TOP 10 LEADERBOARD
+async function loadLeaderboard(){
+
+ const box = document.getElementById('leaderboard');
+
+ if(!currentUser){
+  box.innerText = 'Waiting for student login...';
+  return;
+ }
+
+ box.innerText = 'Loading leaderboard...';
+
+ try{
+
+  const snapshot = await db.collection('students').get();
+
+  const currentWeek = getWeekStart();
+
+  let students = [];
+
+  snapshot.forEach(doc=>{
+
+   const d = doc.data();
+
+   if(d.weekStart === currentWeek && Number(d.weeklyXP || 0) > 0){
+
+    students.push({
+     name:d.fullName || 'Student',
+     className:d.className || '',
+     weeklyXP:Number(d.weeklyXP || 0)
+    });
+
+   }
+
+  });
+
+  students.sort((a,b)=>b.weeklyXP-a.weeklyXP);
+
+  students = students.slice(0,10);
+
+  box.innerHTML = '';
+
+  if(students.length === 0){
+   box.innerText = 'No scores yet this week. Be the first!';
+   return;
+  }
+
+  students.forEach((student,index)=>{
+
+   const row = document.createElement('div');
+   row.className = 'leader-row';
+
+   const left = document.createElement('strong');
+
+   // Show first name only on public leaderboard
+   left.textContent =
+    '#'+(index+1)+' '+student.name.split(' ')[0]+' (Class '+student.className+')';
+
+   const right = document.createElement('span');
+   right.textContent = student.weeklyXP+' XP';
+
+   row.appendChild(left);
+   row.appendChild(right);
+
+   box.appendChild(row);
+
+  });
+
+ }catch(error){
+
+  console.error(error);
+
+  box.innerText = 'Leaderboard could not load. Check Firebase Rules.';
+
+ }
+
+}
+
+// CLOSE GAME
+function closeMath(){
+
+ document.getElementById('mathArea').style.display = 'none';
+
+}
+
+</script>
+
+</body>
+</html>
