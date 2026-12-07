@@ -1,0 +1,437 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZPH SCHOOL MABAGAM</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#171717;color:white}
+header{background:#101010;padding:20px 15px;border-bottom:2px solid #D5A83C}
+.header-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{color:#F6CA62;font-size:25px;font-weight:bold}
+.tag{color:#ddd;font-size:12px}
+.hero{background:linear-gradient(135deg,#171717,#35302A);text-align:center;padding:55px 15px;border-bottom:1px solid #80652c}
+.hero h1{color:#F6CA62;font-size:32px;margin-bottom:15px}
+.hero p{color:#eee;line-height:1.7}
+.hero button,.game-card button,.game-btn,.map-btn{
+ background:#D5A83C;color:#171717;border:0;padding:12px 18px;
+ border-radius:8px;font-weight:bold;cursor:pointer;margin-top:12px
+}
+.container{max-width:1050px;margin:auto;padding:35px 16px}
+.section-title{text-align:center;color:#F6CA62;font-size:26px;margin-bottom:25px}
+.classes,.features,.games-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.class-card,.feature,.game-card,.about{
+ background:#252525;border:1px solid #80652c;border-radius:13px;
+ padding:20px 12px;text-align:center
+}
+.class-card h3,.feature h3,.game-card h3{color:#F6CA62;margin:10px 0}
+.class-card p,.feature p,.game-card p{color:#ccc;font-size:13px;line-height:1.5}
+.class-card a{display:inline-block;text-decoration:none;background:#D5A83C;color:#171717;padding:10px 16px;border-radius:7px;font-weight:bold;margin-top:12px}
+.feature .emoji,.game-icon{font-size:34px}
+.games-section{background:linear-gradient(135deg,#171717,#292318);border-top:2px solid #D5A83C;border-bottom:2px solid #D5A83C}
+.game-area{display:none;margin-top:25px;padding:20px 12px;background:#252525;border:1px solid #D5A83C;border-radius:14px;text-align:center}
+.game-area h2{color:#F6CA62;margin-bottom:15px}
+.game-question{font-size:20px;font-weight:bold;margin:20px 0;line-height:1.5}
+.game-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}
+.game-option{background:#353535;border:1px solid #80652c;color:white;padding:14px 7px;border-radius:8px;font-size:15px;cursor:pointer}
+.game-option:disabled{cursor:default}
+.game-option.correct{background:#176b36;border-color:#38c66b}
+.game-option.wrong{background:#8b2525;border-color:#ed5555}
+.game-info{color:#F6CA62;margin:12px 0;font-weight:bold}
+.game-message{min-height:25px;margin:12px 0;line-height:1.5}
+.game-result{color:#F6CA62;font-size:23px;font-weight:bold;margin:15px 0}
+.bio-section{border-top:1px dashed #80652c;margin-top:35px;padding-top:25px}
+.bio-section .game-card{border-color:#39794b}
+.bio-section .game-card h3{color:#8FE3A1}
+.social-section{border-top:2px solid #4AB7E8;margin-top:35px;padding-top:25px}
+.social-title{text-align:center;color:#70D5FF;font-size:27px;margin-bottom:10px}
+.social-sub{text-align:center;color:#ddd;margin-bottom:22px;line-height:1.6}
+.social-section .game-card{border-color:#287DA1}
+.social-section .game-card h3{color:#70D5FF}
+.map-area{display:none;margin-top:25px;padding:15px;background:#202B34;border:2px solid #48BCEB;border-radius:14px}
+.map-area h2{text-align:center;color:#70D5FF;margin-bottom:12px}
+.map-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.map-btn{margin:0}
+.map-btn.active{background:#42BDEB;color:#101820}
+#worldMap{height:390px;width:100%;border-radius:12px;border:2px solid #70D5FF;z-index:1}
+.map-caption{text-align:center;color:#ddd;font-size:12px;margin:9px 0}
+.map-question{text-align:center;font-size:19px;font-weight:bold;margin:16px 0;color:white}
+.map-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.map-option{background:#263B49;color:white;border:1px solid #48BCEB;padding:14px 6px;border-radius:8px;font-size:15px;cursor:pointer}
+.map-option:disabled{opacity:.9}
+.map-option.correct{background:#176b36}
+.map-option.wrong{background:#8b2525}
+.map-info{text-align:center;color:#70D5FF;font-weight:bold;margin:12px}
+.map-message{text-align:center;min-height:28px;margin:10px;line-height:1.5}
+.map-result{text-align:center;color:#F6CA62;font-size:23px;font-weight:bold;margin:15px}
+.about{padding:25px}
+.about h2{color:#F6CA62;margin-bottom:12px}
+.about p{color:#ddd;line-height:1.7}
+footer{background:#101010;text-align:center;padding:25px 12px;border-top:2px solid #D5A83C;color:#bbb;font-size:13px}
+footer strong{color:#F6CA62}
+@media(min-width:650px){
+ .classes{grid-template-columns:repeat(3,1fr)}
+ .features{grid-template-columns:repeat(4,1fr)}
+ .games-grid{grid-template-columns:repeat(3,1fr)}
+ .hero h1{font-size:45px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="header-inner">
+  <div class="logo">🎓 ZPH SCHOOL
+   <div style="color:white;font-size:17px;margin-top:6px;letter-spacing:3px">MABAGAM</div>
+  </div>
+  <div class="tag">LEARN • GROW • SUCCEED</div>
+ </div>
+</header>
+
+<section class="hero">
+ <h1>Welcome to ZPH SCHOOL MABAGAM</h1>
+ <p>Excellence in Education</p>
+ <p>Dream • Learn • Succeed</p>
+ <button onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})">Explore Classes →</button>
+</section>
+
+<div class="container" id="classes">
+ <h2 class="section-title">SELECT YOUR CLASS</h2>
+ <div class="classes">
+  <div class="class-card"><h3>6th Class</h3><p>Practice Tests & Learning</p><a href="class6.html">Open Class →</a></div>
+  <div class="class-card"><h3>7th Class</h3><p>Practice Tests & Learning</p><a href="class7.html">Open Class →</a></div>
+  <div class="class-card"><h3>8th Class</h3><p>Practice Tests & Learning</p><a href="class8.html">Open Class →</a></div>
+  <div class="class-card"><h3>9th Class</h3><p>Practice Tests & Learning</p><a href="class9.html">Open Class →</a></div>
+  <div class="class-card"><h3>10th Class</h3><p>Practice Tests & Learning</p><a href="class10.html">Open Class →</a></div>
+ </div>
+</div>
+
+<section class="games-section">
+<div class="container">
+ <h2 class="section-title">🎮 MATHS GAMES ZONE</h2>
+ <p style="text-align:center;color:#ddd;margin-bottom:22px">Learn Maths • Play Games • Earn Points</p>
+ <div class="games-grid">
+  <div class="game-card"><div class="game-icon">🧮</div><h3>Maths Quiz</h3><p>Answer maths questions.</p><button onclick="startMath('quiz')">Play Now</button></div>
+  <div class="game-card"><div class="game-icon">✖️</div><h3>Tables Challenge</h3><p>Practice multiplication.</p><button onclick="startMath('tables')">Play Now</button></div>
+  <div class="game-card"><div class="game-icon">🔢</div><h3>Missing Number</h3><p>Find the missing number.</p><button onclick="startMath('missing')">Play Now</button></div>
+  <div class="game-card"><div class="game-icon">🧩</div><h3>Match the Answer</h3><p>Choose the correct answer.</p><button onclick="startMath('match')">Play Now</button></div>
+  <div class="game-card"><div class="game-icon">🏆</div><h3>Level Challenge</h3><p>Try maths challenges.</p><button onclick="startMath('level')">Play Now</button></div>
+ </div>
+
+ <div class="game-area" id="mathArea">
+  <h2 id="mathTitle"></h2>
+  <div id="mathSetup"></div>
+  <div class="game-info" id="mathInfo"></div>
+  <div class="game-question" id="mathQuestion"></div>
+  <div class="game-options" id="mathOptions"></div>
+  <div class="game-message" id="mathMessage"></div>
+  <button class="game-btn" id="mathNext" onclick="nextMath()" style="display:none">Next Question →</button>
+  <div id="mathEnd"></div>
+  <button class="game-btn" onclick="document.getElementById('mathArea').style.display='none'" style="background:#555;color:white">Close Game</button>
+ </div>
+
+ <div class="bio-section">
+  <h2 class="section-title" style="color:#8FE3A1">🧬 BIOLOGY GAMES ZONE</h2>
+  <p style="text-align:center;color:#ddd;margin-bottom:22px">Explore Biology • Discover Life</p>
+  <div class="games-grid">
+   <div class="game-card"><div class="game-icon">🫀</div><h3>Human Body Challenge</h3><p>Learn about body organs.</p><button onclick="startBio('body')">Play Now</button></div>
+   <div class="game-card"><div class="game-icon">🔬</div><h3>Cell Detective</h3><p>Discover plant and animal cells.</p><button onclick="startBio('cell')">Play Now</button></div>
+   <div class="game-card"><div class="game-icon">🌱</div><h3>Photosynthesis Game</h3><p>Learn how plants make food.</p><button onclick="startBio('photo')">Play Now</button></div>
+   <div class="game-card"><div class="game-icon">🧩</div><h3>Organ Match</h3><p>Learn organ functions.</p><button onclick="startBio('organ')">Play Now</button></div>
+   <div class="game-card"><div class="game-icon">🐍</div><h3>Food Chain Builder</h3><p>Understand food chains.</p><button onclick="startBio('food')">Play Now</button></div>
+   <div class="game-card"><div class="game-icon">🧬</div><h3>Biology Picture Quiz</h3><p>Identify biology clues.</p><button onclick="startBio('picture')">Play Now</button></div>
+  </div>
+  <div class="game-area" id="bioArea">
+   <h2 id="bioTitle"></h2><div class="game-info" id="bioInfo"></div>
+   <div class="game-question" id="bioQuestion"></div>
+   <div class="game-options" id="bioOptions"></div>
+   <div class="game-message" id="bioMessage"></div>
+   <button class="game-btn" id="bioNext" onclick="nextBio()" style="display:none">Next Question →</button>
+   <div id="bioEnd"></div>
+   <button class="game-btn" onclick="document.getElementById('bioArea').style.display='none'" style="background:#555;color:white">Close Game</button>
+  </div>
+ </div>
+
+ <!-- SOCIAL STUDIES GAMES -->
+ <div class="social-section">
+  <h2 class="social-title">🌍 SOCIAL STUDIES GAMES ZONE</h2>
+  <p class="social-sub">Explore the World • Learn Geography • Discover India</p>
+  <div class="games-grid">
+   <div class="game-card"><div class="game-icon">🌍</div><h3>World Map Pin Challenge</h3><p>Find countries on the colourful world map.</p><button onclick="startMapGame('world')">Play World Map</button></div>
+   <div class="game-card"><div class="game-icon">🇮🇳</div><h3>India Map Challenge</h3><p>Find Indian states on the map.</p><button onclick="startMapGame('india')">Play India Map</button></div>
+   <div class="game-card"><div class="game-icon">🏙️</div><h3>Capital Cities Quiz</h3><p>Learn countries and their capitals.</p><button onclick="startMapGame('capital')">Play Capitals</button></div>
+   <div class="game-card"><div class="game-icon">🌏</div><h3>Continents Challenge</h3><p>Discover the seven continents.</p><button onclick="startMapGame('continent')">Play Continents</button></div>
+   <div class="game-card"><div class="game-icon">🏞️</div><h3>Rivers & Mountains</h3><p>Learn important rivers and mountains.</p><button onclick="startMapGame('river')">Play Geography</button></div>
+  </div>
+
+  <div class="map-area" id="mapArea">
+   <h2>🗺️ INTERACTIVE MAP CHALLENGE</h2>
+   <div class="map-tabs">
+    <button class="map-btn active" id="worldTab" onclick="switchMapMode('world')">🌍 World Map</button>
+    <button class="map-btn" id="indiaTab" onclick="switchMapMode('india')">🇮🇳 India Map</button>
+   </div>
+   <p class="map-caption">Look at the red pin. Identify the place shown on the map.</p>
+   <div id="worldMap"></div>
+   <div class="map-info" id="mapInfo"></div>
+   <div class="map-question" id="mapQuestion"></div>
+   <div class="map-options" id="mapOptions"></div>
+   <div class="map-message" id="mapMessage"></div>
+   <button class="game-btn" id="mapNext" onclick="nextMapQuestion()" style="display:none">Next Question →</button>
+   <div id="mapEnd"></div>
+   <button class="game-btn" onclick="closeMapGame()" style="background:#555;color:white">Close Game</button>
+  </div>
+ </div>
+</div>
+</section>
+
+<div class="container">
+ <h2 class="section-title">OUR LEARNING FEATURES</h2>
+ <div class="features">
+  <div class="feature"><div class="emoji">📚</div><h3>Subjects</h3><p>Learn different school subjects.</p></div>
+  <div class="feature"><div class="emoji">📝</div><h3>Online Tests</h3><p>Practice multiple choice tests.</p></div>
+  <div class="feature"><div class="emoji">🏆</div><h3>Results</h3><p>Check your marks instantly.</p></div>
+  <div class="feature"><div class="emoji">💡</div><h3>Explanations</h3><p>Understand correct answers.</p></div>
+ </div>
+</div>
+
+<div class="container">
+ <div class="about">
+  <h2>About ZPH SCHOOL MABAGAM</h2>
+  <p>Welcome to ZPH SCHOOL MABAGAM Learning Portal. This website helps students practise subjects through online tests and educational games.</p>
+ </div>
+</div>
+
+<footer>
+ <strong>🎓 ZPH SCHOOL MABAGAM</strong>
+ <p>Learn Today • Lead Tomorrow</p>
+ <p>© 2026 ZPH SCHOOL MABAGAM. All Rights Reserved.</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* MATHS GAMES */
+let mathType='quiz',mathNo=0,mathScore=0,mathAnswer=0,mathDone=false,mathTable=5;
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function startMath(type){
+ mathType=type;mathNo=0;mathScore=0;
+ document.getElementById('mathArea').style.display='block';
+ document.getElementById('mathTitle').innerText=({quiz:'Maths Quiz',tables:'Tables Challenge',missing:'Missing Number',match:'Match the Answer',level:'Level Challenge'})[type];
+ document.getElementById('mathEnd').innerHTML='';
+ if(type==='tables'){
+  document.getElementById('mathSetup').innerHTML='<p>Choose a table</p><select id="tableSelect" class="game-option">'+Array.from({length:19},(_,i)=>'<option value="'+(i+2)+'">'+(i+2)+' Times Table</option>').join('')+'</select><button class="game-btn" onclick="beginTable()">Start</button>';
+  document.getElementById('mathQuestion').innerText='';
+  document.getElementById('mathOptions').innerHTML='';
+  document.getElementById('mathInfo').innerText='';
+ }else{document.getElementById('mathSetup').innerHTML='';showMath()}
+ document.getElementById('mathArea').scrollIntoView({behavior:'smooth'});
+}
+function beginTable(){mathTable=Number(document.getElementById('tableSelect').value);mathNo=0;mathScore=0;showMath()}
+function showMath(){
+ mathDone=false;
+ document.getElementById('mathMessage').innerHTML='';
+ document.getElementById('mathNext').style.display='none';
+ if(mathNo>=10){document.getElementById('mathQuestion').innerText='Game Completed!';document.getElementById('mathOptions').innerHTML='';document.getElementById('mathInfo').innerText='';document.getElementById('mathMessage').innerHTML='<div class="game-result">Your Score: '+mathScore+' / 10</div>';document.getElementById('mathEnd').innerHTML='<button class="game-btn" onclick="startMath(\''+mathType+'\')">Play Again</button>';return}
+ let a,b,ans,q;
+ if(mathType==='missing'){let s=rnd(2,8),st=rnd(1,10),p=rnd(1,3),seq=Array.from({length:5},(_,i)=>st+i*s);ans=seq[p];q=seq.map((x,i)=>i===p?'?':x).join(' , ')}
+ else if(mathType==='tables'){a=mathTable;b=rnd(2,12);ans=a*b;q=a+' × '+b+' = ?'}
+ else{a=rnd(2,20);b=rnd(2,12);let op=rnd(1,4);if(op===1){ans=a+b;q=a+' + '+b+' = ?'}else if(op===2){if(b>a)[a,b]=[b,a];ans=a-b;q=a+' − '+b+' = ?'}else if(op===3){ans=a*b;q=a+' × '+b+' = ?'}else{ans=a;q=(a*b)+' ÷ '+b+' = ?'}}
+ mathAnswer=ans;
+ let opts=new Set([ans]);while(opts.size<4){let x=ans+rnd(-9,9);if(x>=0)opts.add(x)}
+ document.getElementById('mathInfo').innerText='Question '+(mathNo+1)+' / 10 | Score: '+mathScore;
+ document.getElementById('mathQuestion').innerText=q;
+ document.getElementById('mathOptions').innerHTML=[...opts].sort(()=>Math.random()-.5).map(x=>'<button class="game-option" onclick="answerMath(this,'+x+')">'+x+'</button>').join('');
+}
+function answerMath(btn,v){
+ if(mathDone)return;mathDone=true;
+ document.querySelectorAll('#mathOptions button').forEach(b=>{b.disabled=true;if(Number(b.innerText)===mathAnswer)b.classList.add('correct')});
+ if(v===mathAnswer){mathScore++;document.getElementById('mathMessage').innerText='✓ Correct!'}else{btn.classList.add('wrong');document.getElementById('mathMessage').innerText='Correct answer: '+mathAnswer}
+ document.getElementById('mathInfo').innerText='Question '+(mathNo+1)+' / 10 | Score: '+mathScore;
+ document.getElementById('mathNext').style.display='inline-block';
+ document.getElementById('mathNext').innerText=mathNo===9?'See Result':'Next Question →';
+}
+function nextMath(){if(!mathDone)return;mathNo++;showMath()}
+
+/* BIOLOGY GAMES */
+const bioData={
+ body:[['Which organ pumps blood?',['Heart','Lungs','Brain','Stomach'],0],['Which organ helps us breathe?',['Lungs','Kidneys','Liver','Skin'],0],['Which organ controls body activities?',['Brain','Heart','Stomach','Lungs'],0],['Which organs filter blood?',['Kidneys','Eyes','Ears','Skin'],0],['Which organ helps digest food?',['Stomach','Heart','Brain','Lungs'],0],['Which part protects the brain?',['Skull','Ribs','Leg bones','Spine'],0],['Which organ helps us see?',['Eyes','Ears','Nose','Tongue'],0],['Which organ helps us hear?',['Ears','Eyes','Skin','Heart'],0],['What carries oxygen in blood?',['Red blood cells','Platelets','White blood cells','Plasma'],0],['Which system supports the body?',['Skeletal system','Digestive system','Nervous system','Respiratory system'],0]],
+ cell:[['What is the basic unit of life?',['Cell','Tissue','Organ','System'],0],['Which part controls cell activities?',['Nucleus','Cell wall','Vacuole','Cytoplasm'],0],['Which is found in plant cells but not animal cells?',['Cell wall','Cell membrane','Cytoplasm','Nucleus'],0],['Which organelle performs photosynthesis?',['Chloroplast','Mitochondrion','Nucleus','Ribosome'],0],['What surrounds cell contents?',['Cell membrane','Nucleus','Chloroplast','Vacuole'],0],['Where are organelles found?',['Cytoplasm','Cell wall','Chlorophyll','Chromosome'],0],['What supports plant cells?',['Cell wall','Nucleus','Ribosome','Mitochondrion'],0],['Which organelle releases energy?',['Mitochondrion','Chloroplast','Vacuole','Cell wall'],0],['Are bacteria usually single-celled?',['Yes','No','Only plants','Only animals'],0],['A group of similar cells forms a?',['Tissue','Organ','Organism','System'],0]],
+ photo:[['Which pigment absorbs light?',['Chlorophyll','Haemoglobin','Melanin','Keratin'],0],['Which gas do plants take in?',['Carbon dioxide','Oxygen','Nitrogen','Hydrogen'],0],['Main energy source for photosynthesis?',['Sunlight','Moonlight','Soil','Wind'],0],['Which gas is released?',['Oxygen','Carbon dioxide','Nitrogen','Methane'],0],['Where does photosynthesis mainly occur?',['Leaves','Roots','Flowers','Fruits'],0],['What is absorbed by roots?',['Water','Sugar','Starch','Salt'],0],['What food do plants make?',['Glucose','Protein','Fat','Salt'],0],['Which organelle performs photosynthesis?',['Chloroplast','Nucleus','Mitochondrion','Vacuole'],0],['Tiny openings on leaves are called?',['Stomata','Roots','Petals','Veins'],0],['Which part absorbs water?',['Roots','Flowers','Fruits','Leaves'],0]],
+ organ:[['Which organ pumps blood?',['Heart','Lungs','Brain','Stomach'],0],['Which organ digests food?',['Stomach','Heart','Kidney','Eye'],0],['Which organ filters blood?',['Kidney','Lungs','Brain','Tongue'],0],['Which organs exchange gases?',['Lungs','Stomach','Heart','Liver'],0],['Which organ controls memory?',['Brain','Heart','Kidney','Skin'],0],['Which organ produces bile?',['Liver','Lungs','Heart','Brain'],0],['Which organ stores urine?',['Urinary bladder','Stomach','Liver','Brain'],0],['Which organ helps us taste?',['Tongue','Nose','Ear','Eye'],0],['Largest organ in the human body?',['Skin','Heart','Brain','Kidney'],0],['Which organ helps us smell?',['Nose','Tongue','Ear','Eye'],0]],
+ food:[['First level in a food chain?',['Green plants','Carnivores','Decomposers','Birds'],0],['Which is a producer?',['Grass','Rabbit','Snake','Eagle'],0],['What does a herbivore eat?',['Plants','Meat','Rocks','Plastic'],0],['Primary consumer in grass-rabbit-fox?',['Rabbit','Grass','Fox','Eagle'],0],['Which breaks down dead matter?',['Fungi','Deer','Eagle','Rabbit'],0],['Main energy source for food chains?',['Sun','Moon','Soil','Rocks'],0],['What eats the rabbit in grass-rabbit-fox?',['Fox','Grass','Sun','Soil'],0],['Which is a carnivore?',['Tiger','Cow','Deer','Rabbit'],0],['What do decomposers recycle?',['Nutrients','Sunlight','Sound','Clouds'],0],['What shows who eats whom?',['Food chain','Water cycle','Rock cycle','Weather map'],0]],
+ picture:[['🌳 Which living thing is this?',['Tree','Fish','Bird','Frog'],0],['🦋 Which animal group?',['Insect','Mammal','Fish','Reptile'],0],['🐟 Where does this animal live?',['Water','Desert','Tree tops','Underground'],0],['🌻 Which plant part is a flower?',['Reproductive part','Root','Stem','Leaf'],0],['🍄 What is a mushroom?',['Fungus','Animal','Green plant','Bird'],0],['🦴 Which system includes bones?',['Skeletal','Digestive','Respiratory','Circulatory'],0],['🫁 Which organs are shown?',['Lungs','Kidneys','Eyes','Ears'],0],['❤️ Which organ is shown?',['Heart','Brain','Stomach','Liver'],0],['🌱 What can a seed grow into?',['Plant','Stone','Cloud','Metal'],0],['🔬 Which instrument helps see cells?',['Microscope','Telescope','Compass','Thermometer'],0]]
+};
+const bioNames={body:'Human Body Challenge',cell:'Cell Detective',photo:'Photosynthesis Game',organ:'Organ Match',food:'Food Chain Builder',picture:'Biology Picture Quiz'};
+let bioType='',bioNo=0,bioScore=0,bioDone=false,bioAnswer=0;
+function startBio(t){bioType=t;bioNo=0;bioScore=0;document.getElementById('bioArea').style.display='block';document.getElementById('bioTitle').innerText=bioNames[t];document.getElementById('bioEnd').innerHTML='';showBio();document.getElementById('bioArea').scrollIntoView({behavior:'smooth'})}
+function showBio(){
+ bioDone=false;document.getElementById('bioMessage').innerHTML='';document.getElementById('bioNext').style.display='none';
+ if(bioNo>=10){document.getElementById('bioQuestion').innerText='Game Completed!';document.getElementById('bioOptions').innerHTML='';document.getElementById('bioInfo').innerText='';document.getElementById('bioMessage').innerHTML='<div class="game-result">Your Score: '+bioScore+' / 10</div>';document.getElementById('bioEnd').innerHTML='<button class="game-btn" onclick="startBio(\''+bioType+'\')">Play Again</button>';return}
+ let q=bioData[bioType][bioNo];bioAnswer=q[2];document.getElementById('bioInfo').innerText='Question '+(bioNo+1)+' / 10 | Score: '+bioScore;document.getElementById('bioQuestion').innerText=q[0];
+ document.getElementById('bioOptions').innerHTML=q[1].map((v,i)=>({v,i})).sort(()=>Math.random()-.5).map(o=>'<button class="game-option" onclick="answerBio(this,'+o.i+')">'+o.v+'</button>').join('');
+}
+function answerBio(btn,v){if(bioDone)return;bioDone=true;document.querySelectorAll('#bioOptions button').forEach(b=>{b.disabled=true;if(b.innerText===bioData[bioType][bioNo][1][bioAnswer])b.classList.add('correct')});if(v===bioAnswer){bioScore++;document.getElementById('bioMessage').innerText='✓ Correct!'}else{btn.classList.add('wrong');document.getElementById('bioMessage').innerText='Correct answer: '+bioData[bioType][bioNo][1][bioAnswer]}document.getElementById('bioInfo').innerText='Question '+(bioNo+1)+' / 10 | Score: '+bioScore;document.getElementById('bioNext').style.display='inline-block';document.getElementById('bioNext').innerText=bioNo===9?'See Result':'Next Question →'}
+function nextBio(){if(!bioDone)return;bioNo++;showBio()}
+
+/* SOCIAL STUDIES MAP GAME */
+const worldPlaces=[
+ {n:'India',lat:22.5,lon:79,zoom:4},
+ {n:'China',lat:35.8,lon:103,zoom:4},
+ {n:'Australia',lat:-25,lon:134,zoom:4},
+ {n:'Brazil',lat:-10,lon:-52,zoom:4},
+ {n:'United States',lat:39,lon:-98,zoom:4},
+ {n:'Canada',lat:57,lon:-106,zoom:3},
+ {n:'Japan',lat:36,lon:138,zoom:5},
+ {n:'Egypt',lat:26,lon:30,zoom:5},
+ {n:'France',lat:46.5,lon:2.5,zoom:5},
+ {n:'South Africa',lat:-29,lon:24,zoom:4},
+ {n:'Russia',lat:60,lon:100,zoom:3},
+ {n:'Mexico',lat:23,lon:-102,zoom:4},
+ {n:'Argentina',lat:-38,lon:-64,zoom:4},
+ {n:'Germany',lat:51,lon:10,zoom:5},
+ {n:'Indonesia',lat:-2,lon:118,zoom:4},
+ {n:'United Kingdom',lat:54,lon:-2,zoom:5},
+ {n:'Saudi Arabia',lat:24,lon:45,zoom:5},
+ {n:'New Zealand',lat:-41,lon:174,zoom:5},
+ {n:'Kenya',lat:0.5,lon:37.5,zoom:5},
+ {n:'Spain',lat:40,lon:-4,zoom:5}
+];
+const indiaPlaces=[
+ {n:'Andhra Pradesh',lat:15.9,lon:79.7,zoom:6},
+ {n:'Telangana',lat:17.9,lon:79.1,zoom:7},
+ {n:'Tamil Nadu',lat:11.1,lon:78.7,zoom:6},
+ {n:'Karnataka',lat:15.3,lon:75.7,zoom:6},
+ {n:'Kerala',lat:10.3,lon:76.3,zoom:7},
+ {n:'Maharashtra',lat:19.5,lon:75.5,zoom:6},
+ {n:'Gujarat',lat:22.3,lon:71.5,zoom:6},
+ {n:'Rajasthan',lat:26.8,lon:73.8,zoom:6},
+ {n:'Madhya Pradesh',lat:23.5,lon:78.5,zoom:6},
+ {n:'Uttar Pradesh',lat:27,lon:80,zoom:6},
+ {n:'Bihar',lat:25.9,lon:85.5,zoom:7},
+ {n:'West Bengal',lat:23,lon:87.8,zoom:7},
+ {n:'Odisha',lat:20.5,lon:84.5,zoom:7},
+ {n:'Punjab',lat:31,lon:75.3,zoom:7},
+ {n:'Haryana',lat:29,lon:76,zoom:7},
+ {n:'Assam',lat:26.2,lon:92.9,zoom:7},
+ {n:'Himachal Pradesh',lat:31.8,lon:77.2,zoom:7},
+ {n:'Uttarakhand',lat:30,lon:79,zoom:7},
+ {n:'Jharkhand',lat:23.6,lon:85.5,zoom:7},
+ {n:'Chhattisgarh',lat:21.3,lon:81.8,zoom:7}
+];
+const capitals=[
+ {n:'New Delhi',lat:28.6,lon:77.2},{n:'Tokyo',lat:35.7,lon:139.7},
+ {n:'Beijing',lat:39.9,lon:116.4},{n:'Paris',lat:48.9,lon:2.3},
+ {n:'London',lat:51.5,lon:-0.1},{n:'Canberra',lat:-35.3,lon:149.1},
+ {n:'Brasilia',lat:-15.8,lon:-47.9},{n:'Cairo',lat:30,lon:31.2},
+ {n:'Ottawa',lat:45.4,lon:-75.7},{n:'Moscow',lat:55.7,lon:37.6}
+];
+const continents=[
+ {n:'Asia',lat:34,lon:95},{n:'Africa',lat:0,lon:20},
+ {n:'Europe',lat:50,lon:15},{n:'North America',lat:45,lon:-100},
+ {n:'South America',lat:-15,lon:-60},{n:'Australia',lat:-25,lon:134},
+ {n:'Antarctica',lat:-80,lon:0}
+];
+const features=[
+ {n:'River Nile',lat:25,lon:32},{n:'Himalayas',lat:28,lon:86},
+ {n:'Amazon River',lat:-3,lon:-60},{n:'Mount Everest',lat:27.99,lon:86.9},
+ {n:'River Ganga',lat:25,lon:83},{n:'Andes Mountains',lat:-20,lon:-69},
+ {n:'River Yangtze',lat:30,lon:110},{n:'Rocky Mountains',lat: forty=40,lon:-110}
+];
+let mapMode='world',mapGameType='world',map,mapPin,mapNo=0,mapScore=0,mapDone=false,mapAnswer='';
+function initLeaflet(){
+ if(map)return;
+ map=L.map('worldMap',{zoomControl:true}).setView([20,0],2);
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
+  attribution:'&copy; OpenStreetMap contributors &copy; CARTO',
+  subdomains:'abcd',maxZoom:19
+ }).addTo(map);
+}
+function startMapGame(type){
+ mapGameType=type;mapMode=type==='india'?'india':'world';mapNo=0;mapScore=0;mapDone=false;
+ document.getElementById('mapArea').style.display='block';
+ document.getElementById('mapEnd').innerHTML='';
+ document.getElementById('mapMessage').innerHTML='';
+ document.getElementById('worldTab').style.display='inline-block';
+ document.getElementById('indiaTab').style.display='inline-block';
+ if(type==='india')mapMode='india';
+ switchMapMode(mapMode);
+ document.getElementById('mapArea').scrollIntoView({behavior:'smooth'});
+}
+function switchMapMode(mode){
+ mapMode=mode;
+ document.getElementById('worldTab').classList.toggle('active',mode==='world');
+ document.getElementById('indiaTab').classList.toggle('active',mode==='india');
+ initLeaflet();
+ if(mode==='world')map.setView([20,0],2);
+ else map.setView([22.5,79],4);
+ setTimeout(()=>map.invalidateSize(),150);
+ mapNo=0;mapScore=0;mapDone=false;
+ document.getElementById('mapEnd').innerHTML='';
+ showMapQuestion();
+}
+function currentMapData(){
+ if(mapGameType==='capital')return capitals;
+ if(mapGameType==='continent')return continents;
+ if(mapGameType==='river')return features;
+ return mapMode==='india'?indiaPlaces:worldPlaces;
+}
+function mapLabel(){
+ if(mapGameType==='capital')return 'Find this capital city on the map';
+ if(mapGameType==='continent')return 'Find this continent on the map';
+ if(mapGameType==='river')return 'Find this river or mountain area on the map';
+ return mapMode==='india'?'Which Indian state is marked by the red pin?':'Which country is marked by the red pin?';
+}
+function showMapQuestion(){
+ mapDone=false;
+ document.getElementById('mapMessage').innerHTML='';
+ document.getElementById('mapNext').style.display='none';
+ document.getElementById('mapEnd').innerHTML='';
+ if(mapNo>=10){finishMapGame();return}
+ let data=currentMapData();
+ let pool=data.slice();
+ let target=pool.splice(rnd(0,pool.length-1),1)[0];
+ mapAnswer=target.n;
+ let zoom=target.zoom||(mapMode==='india'?6:4);
+ map.setView([target.lat,target.lon],zoom);
+ if(mapPin)map.removeLayer(mapPin);
+ mapPin=L.marker([target.lat,target.lon]).addTo(map);
+ mapPin.bindPopup('📍 Mystery Location').openPopup();
+ document.getElementById('mapInfo').innerText='Question '+(mapNo+1)+' / 10 | Score: '+mapScore;
+ document.getElementById('mapQuestion').innerText=mapLabel();
+ let options=[target.n];
+ while(options.length<4){
+  let candidate=data[rnd(0,data.length-1)].n;
+  if(!options.includes(candidate))options.push(candidate);
+ }
+ options.sort(()=>Math.random()-.5);
+ document.getElementById('mapOptions').innerHTML=options.map(name=>'<button class="map-option" onclick="answerMap(this,\''+name.replace(/'/g,"\\'")+'\')">'+name+'</button>').join('');
+}
+function answerMap(btn,value){
+ if(mapDone)return;mapDone=true;
+ document.querySelectorAll('.map-option').forEach(b=>{b.disabled=true;if(b.innerText===mapAnswer)b.classList.add('correct')});
+ if(value===mapAnswer){mapScore++;document.getElementById('mapMessage').innerHTML='<span style="color:#70E69A">✓ Correct! +1 point</span>'}
+ else{btn.classList.add('wrong');document.getElementById('mapMessage').innerHTML='<span style="color:#ff9999">✗ Correct answer: '+mapAnswer+'</span>'}
+ document.getElementById('mapInfo').innerText='Question '+(mapNo+1)+' / 10 | Score: '+mapScore;
+ document.getElementById('mapNext').style.display='inline-block';
+ document.getElementById('mapNext').innerText=mapNo===9?'See Result':'Next Question →';
+}
+function nextMapQuestion(){if(!mapDone)return;mapNo++;showMapQuestion()}
+function finishMapGame(){
+ document.getElementById('mapQuestion').innerText='Challenge Completed!';
+ document.getElementById('mapOptions').innerHTML='';
+ document.getElementById('mapInfo').innerText='';
+ document.getElementById('mapMessage').innerHTML='<div class="map-result">🏆 Your Score: '+mapScore+' / 10</div><p style="color:#ddd;text-align:center">'+(mapScore>=8?'Excellent Geography Knowledge! 🌟':mapScore>=5?'Good work! Keep practising!':'Keep learning and try again!')+'</p>';
+ document.getElementById('mapNext').style.display='none';
+ document.getElementById('mapEnd').innerHTML='<button class="game-btn" onclick="startMapGame(\''+mapGameType+'\')">Play Again ↻</button>';
+}
+function closeMapGame(){
+ document.getElementById('mapArea').style.display='none';
+}
+</script>
+</body>
+</html>
