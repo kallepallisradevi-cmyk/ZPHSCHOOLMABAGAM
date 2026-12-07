@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maths Games - ZPH SCHOOL MABAGAM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#171717;color:white}
+header{background:#101010;padding:20px 15px;border-bottom:2px solid #D5A83C}
+.header-inner{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{color:#F6CA62;font-size:23px;font-weight:bold}
+.tag{color:#ddd;font-size:12px}
+.hero{text-align:center;padding:40px 15px;background:linear-gradient(135deg,#171717,#35302A);border-bottom:1px solid #80652c}
+.hero h1{color:#F6CA62;font-size:32px;margin-bottom:12px}
+.hero p{color:#ddd;line-height:1.7}
+.container{max-width:950px;margin:auto;padding:30px 16px}
+.back-link{display:inline-block;color:#F6CA62;text-decoration:none;margin-bottom:22px;font-weight:bold}
+.section-title{text-align:center;color:#F6CA62;font-size:25px;margin-bottom:22px}
+.panel{background:#252525;border:1px solid #80652c;border-radius:13px;padding:18px;margin:18px 0}
+.panel h2{color:#F6CA62;margin-bottom:14px;text-align:center}
+input,select{width:100%;max-width:350px;background:#353535;color:white;border:1px solid #D5A83C;border-radius:8px;padding:12px;font-size:16px;margin:7px 0}
+button{background:#D5A83C;color:#171717;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:12px}
+.games-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.game-card{background:#252525;border:1px solid #80652c;border-radius:13px;padding:20px 12px;text-align:center}
+.game-icon{font-size:35px}
+.game-card h3{color:#F6CA62;margin:10px 0}
+.game-card p{color:#ccc;font-size:13px;line-height:1.5}
+.game-area{display:none;margin-top:28px;padding:20px 12px;background:#252525;border:1px solid #D5A83C;border-radius:14px;text-align:center}
+.game-area h2{color:#F6CA62;margin-bottom:15px}
+.game-info{color:#F6CA62;margin:12px 0;font-weight:bold}
+.game-question{font-size:22px;font-weight:bold;margin:22px 0;line-height:1.5}
+.game-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}
+.game-option{background:#353535;border:1px solid #80652c;color:white;padding:15px 7px;border-radius:8px;font-size:16px;cursor:pointer;margin:0}
+.game-option:disabled{cursor:default}
+.game-option.correct{background:#176b36;border-color:#38c66b}
+.game-option.wrong{background:#8b2525;border-color:#ed5555}
+.game-message{min-height:28px;margin:12px 0;line-height:1.5}
+.game-result{color:#F6CA62;font-size:25px;font-weight:bold;margin:15px 0}
+.reward-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat{background:#353535;padding:12px 5px;border-radius:9px;border:1px solid #80652c}
+.stat strong{display:block;color:#F6CA62;font-size:22px;margin-bottom:5px}
+.stat span{font-size:12px;color:#ddd}
+.leader-row{display:flex;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid #555}
+.leader-row strong{color:#F6CA62}
+.small{font-size:12px;color:#bbb;line-height:1.5}
+footer{background:#101010;text-align:center;padding:25px 12px;border-top:2px solid #D5A83C;color:#bbb;font-size:13px}
+footer strong{color:#F6CA62}
+@media(min-width:650px){
+.games-grid{grid-template-columns:repeat(3,1fr)}
+.hero h1{font-size:40px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="header-inner">
+  <div class="logo">🎓 ZPH SCHOOL
+   <div style="color:white;font-size:16px;margin-top:5px;letter-spacing:3px">MABAGAM</div>
+  </div>
+  <div class="tag">LEARN • GROW • SUCCEED</div>
+ </div>
+</header>
+
+<section class="hero">
+ <h1>🧮 MATHS GAMES ZONE</h1>
+ <p>Think • Calculate • Improve</p>
+ <p>Play Maths Games and Test Your Skills!</p>
+</section>
+
+<div class="container">
+<a class="back-link" href="index.html">← Back to Home</a>
+
+<div class="panel" id="profilePanel">
+ <h2>👨‍🎓 Student Details</h2>
+ <p class="small" style="text-align:center">Enter your name and class before playing. Use a first name or nickname for privacy.</p>
+ <div style="text-align:center;margin-top:12px">
+  <input id="studentName" maxlength="40" placeholder="Student Name or Nickname">
+  <br>
+  <select id="studentClass">
+   <option value="">Select Your Class</option>
+   <option value="6">Class 6</option>
+   <option value="7">Class 7</option>
+   <option value="8">Class 8</option>
+   <option value="9">Class 9</option>
+   <option value="10">Class 10</option>
+  </select>
+  <br>
+  <button onclick="saveProfile()">Save Student Details</button>
+  <p id="profileMessage" class="small" style="margin-top:10px"></p>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>🏅 My Rewards</h2>
+ <div class="reward-stats">
+  <div class="stat"><strong id="xpValue">0</strong><span>Total XP</span></div>
+  <div class="stat"><strong id="streakValue">0 🔥</strong><span>Daily Streak</span></div>
+  <div class="stat"><strong id="questionValue">0</strong><span>Questions</span></div>
+ </div>
+ <p id="badgeValue" style="text-align:center;color:#F6CA62;margin-top:14px">Badges: No badges yet</p>
+ <p class="small" style="text-align:center;margin-top:8px">Rewards update after a completed game is submitted.</p>
+</div>
+
+<div class="panel">
+ <h2>🏆 Weekly Leaderboard - Top 10</h2>
+ <div id="leaderboard" class="small" style="text-align:center">Loading leaderboard...</div>
+ <button onclick="loadLeaderboard()" style="display:block;margin:12px auto">Refresh Leaderboard</button>
+</div>
+
+<h2 class="section-title">CHOOSE YOUR MATHS GAME</h2>
+
+<div class="games-grid">
+ <div class="game-card">
+  <div class="game-icon">🧮</div><h3>Maths Quiz</h3>
+  <p>Addition, subtraction, multiplication and division.</p>
+  <button onclick="startMath('quiz')">Play Now</button>
+ </div>
+ <div class="game-card" id="tables">
+  <div class="game-icon">✖️</div><h3>Tables Challenge</h3>
+  <p>Practise multiplication tables.</p>
+  <button onclick="startMath('tables')">Play Now</button>
+ </div>
+ <div class="game-card">
+  <div class="game-icon">🔢</div><h3>Missing Number</h3>
+  <p>Find the missing number in the sequence.</p>
+  <button onclick="startMath('missing')">Play Now</button>
+ </div>
+ <div class="game-card">
+  <div class="game-icon">🧩</div><h3>Match the Answer</h3>
+  <p>Calculate and choose the correct answer.</p>
+  <button onclick="startMath('match')">Play Now</button>
+ </div>
+ <div class="game-card">
+  <div class="game-icon">🏆</div><h3>Level Challenge</h3>
+  <p>Try more challenging maths questions.</p>
+  <button onclick="startMath('level')">Play Now</button>
+ </div>
+</div>
+
+<div class="game-area" id="mathArea">
+ <h2 id="mathTitle">Maths Game</h2>
+ <div id="mathSetup"></div>
+ <div class="game-info" id="mathInfo"></div>
+ <div class="game-question" id="mathQuestion"></div>
+ <div class="game-options" id="mathOptions"></div>
+ <div class="game-message" id="mathMessage"></div>
+ <button id="mathNext" onclick="nextMath()" style="display:none">Next Question →</button>
+ <div id="mathEnd"></div>
+ <button onclick="closeMath()" style="background:#555;color:white">Close Game</button>
+</div>
+</div>
+
+<footer>
+ <strong>🎓 ZPH SCHOOL MABAGAM</strong>
+ <p style="margin-top:8px">Learn Today • Lead Tomorrow</p>
+ <p style="margin-top:8px">© 2026 ZPH SCHOOL MABAGAM. All Rights Reserved.</p>
+</footer>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyhDEN0jZwW0cSf1QTcMWSpxGrrA1pSaTRiNq_ySHujR27XzJZ89vdwSRSexM9NJ73Xyw/exec";
+
+let profile = JSON.parse(localStorage.getItem("mathStudentProfile") || "null");
+let mathType='quiz', mathNo=0, mathScore=0, mathAnswer=0;
+let mathDone=false, mathTable=5, submitted=false;
+
+let mathNames={
+ quiz:'Maths Quiz',
+ tables:'Tables Challenge',
+ missing:'Missing Number',
+ match:'Match the Answer',
+ level:'Level Challenge'
+};
+
+function updateProfileUI(){
+ if(profile){
+  document.getElementById('studentName').value=profile.name;
+  document.getElementById('studentClass').value=profile.className;
+  document.getElementById('profileMessage').innerText='Student details saved.';
+ }
+}
+
+function saveProfile(){
+ const name=document.getElementById('studentName').value.trim();
+ const className=document.getElementById('studentClass').value;
+
+ if(!name || !className){
+  alert('Please enter your name and select your class.');
+  return;
+ }
+
+ profile={name:name,className:className};
+ localStorage.setItem('mathStudentProfile',JSON.stringify(profile));
+ document.getElementById('profileMessage').innerText='Details saved successfully!';
+}
+
+function rnd(a,b){
+ return Math.floor(Math.random()*(b-a+1))+a;
+}
+
+function startMath(type){
+ if(!profile){
+  alert('Please save your student details first.');
+  document.getElementById('profilePanel').scrollIntoView({behavior:'smooth'});
+  return;
+ }
+
+ mathType=type;
+ mathNo=0;
+ mathScore=0;
+ submitted=false;
+
+ document.getElementById('mathArea').style.display='block';
+ document.getElementById('mathTitle').innerText=mathNames[type];
+ document.getElementById('mathEnd').innerHTML='';
+ document.getElementById('mathMessage').innerHTML='';
+
+ if(type==='tables'){
+  document.getElementById('mathSetup').innerHTML=
+   '<p>Choose your multiplication table</p>'+
+   '<select id="tableSelect">'+
+   Array.from({length:19},(_,i)=>
+    '<option value="'+(i+2)+'">'+(i+2)+' Times Table</option>'
+   ).join('')+
+   '</select><br><button onclick="beginTable()">Start Challenge</button>';
+  document.getElementById('mathQuestion').innerText='';
+  document.getElementById('mathOptions').innerHTML='';
+  document.getElementById('mathInfo').innerText='';
+  document.getElementById('mathNext').style.display='none';
+ }else{
+  document.getElementById('mathSetup').innerHTML='';
+  showMath();
+ }
+ document.getElementById('mathArea').scrollIntoView({behavior:'smooth'});
+}
+
+function beginTable(){
+ mathTable=Number(document.getElementById('tableSelect').value);
+ mathNo=0;
+ mathScore=0;
+ showMath();
+}
+
+function showMath(){
+ mathDone=false;
+ document.getElementById('mathMessage').innerHTML='';
+ document.getElementById('mathNext').style.display='none';
+ document.getElementById('mathEnd').innerHTML='';
+
+ if(mathNo>=10){finishMath();return;}
+
+ let a,b,ans,q;
+
+ if(mathType==='missing'){
+  let step=rnd(2,8),start=rnd(1,10),position=rnd(1,3);
+  let sequence=Array.from({length:5},(_,i)=>start+i*step);
+  ans=sequence[position];
+  q=sequence.map((x,i)=>i===position?'?':x).join(' , ');
+ }
+ else if(mathType==='tables'){
+  a=mathTable;b=rnd(2,12);ans=a*b;q=a+' × '+b+' = ?';
+ }
+ else if(mathType==='level'){
+  let operation=rnd(1,4);
+  if(operation===1){a=rnd(100,500);b=rnd(50,200);ans=a+b;q=a+' + '+b+' = ?';}
+  else if(operation===2){a=rnd(200,700);b=rnd(20,150);ans=a-b;q=a+' − '+b+' = ?';}
+  else if(operation===3){a=rnd(12,30);b=rnd(5,15);ans=a*b;q=a+' × '+b+' = ?';}
+  else{a=rnd(5,20);b=rnd(2,10);ans=a;q=(a*b)+' ÷ '+b+' = ?';}
+ }else{
+  a=rnd(2,20);b=rnd(2,12);
+  let operation=rnd(1,4);
+  if(operation===1){ans=a+b;q=a+' + '+b+' = ?';}
+  else if(operation===2){if(b>a)[a,b]=[b,a];ans=a-b;q=a+' − '+b+' = ?';}
+  else if(operation===3){ans=a*b;q=a+' × '+b+' = ?';}
+  else{ans=a;q=(a*b)+' ÷ '+b+' = ?';}
+ }
+
+ mathAnswer=ans;
+ let options=new Set([ans]);
+ while(options.size<4){
+  let wrong=ans+rnd(-10,10);
+  if(wrong>=0 && wrong!==ans)options.add(wrong);
+ }
+ let shuffled=[...options].sort(()=>Math.random()-.5);
+
+ document.getElementById('mathInfo').innerText=
+  'Question '+(mathNo+1)+' / 10 | Score: '+mathScore;
+ document.getElementById('mathQuestion').innerText=q;
+ document.getElementById('mathOptions').innerHTML=
+  shuffled.map(value=>
+   '<button class="game-option" onclick="answerMath(this,'+value+')">'+value+'</button>'
+  ).join('');
+}
+
+function answerMath(btn,value){
+ if(mathDone)return;
+ mathDone=true;
+
+ document.querySelectorAll('#mathOptions button').forEach(button=>{
+  button.disabled=true;
+  if(Number(button.innerText)===mathAnswer)button.classList.add('correct');
+ });
+
+ if(value===mathAnswer){
+  mathScore++;
+  document.getElementById('mathMessage').innerHTML=
+   '<span style="color:#72E69A">✓ Correct Answer! +5 XP after game submission</span>';
+ }else{
+  btn.classList.add('wrong');
+  document.getElementById('mathMessage').innerHTML=
+   '<span style="color:#ff9999">Wrong Answer! Correct Answer: '+mathAnswer+'</span>';
+ }
+
+ document.getElementById('mathInfo').innerText=
+  'Question '+(mathNo+1)+' / 10 | Score: '+mathScore;
+ document.getElementById('mathNext').style.display='inline-block';
+ document.getElementById('mathNext').innerText=
+  mathNo===9?'See Result':'Next Question →';
+}
+
+function nextMath(){
+ if(!mathDone)return;
+ mathNo++;
+ showMath();
+}
+
+function finishMath(){
+ document.getElementById('mathQuestion').innerText='Game Completed!';
+ document.getElementById('mathOptions').innerHTML='';
+ document.getElementById('mathInfo').innerText='';
+ document.getElementById('mathNext').style.display='none';
+
+ let message='Keep practising and try again!';
+ if(mathScore>=8)message='Excellent! 🌟';
+ else if(mathScore>=5)message='Good Work! Keep improving!';
+
+ document.getElementById('mathMessage').innerHTML=
+  '<div class="game-result">🏆 Your Score: '+mathScore+' / 10</div><p>'+message+'</p>';
+
+ document.getElementById('mathEnd').innerHTML=
+  '<p style="color:#F6CA62;margin-top:10px">Your reward: '+(mathScore*5+10)+' XP</p>'+
+  '<p id="submitStatus" class="small">Sending your result...</p>'+
+  '<button onclick="startMath(\''+mathType+'\')">Play Again ↻</button>';
+
+ submitGameResult();
+}
+
+function submitGameResult(){
+ if(submitted)return;
+ submitted=true;
+
+ const status=document.getElementById('submitStatus');
+ const payload={
+  action:'submit',
+  fullName:profile.name,
+  className:profile.className,
+  gameName:mathNames[mathType],
+  correct:mathScore,
+  total:10
+ };
+
+ fetch(API_URL,{
+  method:'POST',
+  mode:'no-cors',
+  headers:{'Content-Type':'text/plain;charset=utf-8'},
+  body:JSON.stringify(payload)
+ })
+ .then(()=>{
+  status.innerText='Result submission sent. Refresh the leaderboard shortly.';
+  setTimeout(loadLeaderboard,3000);
+ })
+ .catch(()=>{
+  status.innerText='Could not send result. Please check your internet and try again.';
+ });
+}
+
+function loadLeaderboard(){
+ const box=document.getElementById('leaderboard');
+ box.innerText='Loading...';
+
+ const old=document.getElementById('leaderScript');
+ if(old)old.remove();
+
+ const script=document.createElement('script');
+ script.id='leaderScript';
+ script.src=API_URL+'?action=leaderboard&callback=showLeaderboard&t='+Date.now();
+ script.onerror=()=>{box.innerText='Leaderboard could not load. Please try again.';};
+ document.body.appendChild(script);
+}
+
+function showLeaderboard(data){
+ const box=document.getElementById('leaderboard');
+ if(!data || !data.success){
+  box.innerText='Leaderboard is not available.';
+  return;
+ }
+ if(!data.leaderboard || data.leaderboard.length===0){
+  box.innerText='No scores yet this week. Be the first!';
+  return;
+ }
+ box.innerHTML='';
+ data.leaderboard.forEach((item,index)=>{
+  const row=document.createElement('div');
+  row.className='leader-row';
+  const rank=document.createElement('strong');
+  rank.textContent='#'+(index+1)+' '+String(item.name).split(' ')[0];
+  const score=document.createElement('span');
+  score.textContent=String(item.weeklyXP)+' XP';
+  row.appendChild(rank);
+  row.appendChild(score);
+  box.appendChild(row);
+ });
+}
+
+function closeMath(){
+ document.getElementById('mathArea').style.display='none';
+}
+
+updateProfileUI();
+loadLeaderboard();
+</script>
+</body>
+</html>
