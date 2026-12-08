@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZPH SCHOOL MABGAM - LEARNING WEBSITE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#171717;
+ color:white;
+}
+
+header{
+ background:#101010;
+ padding:20px 15px;
+ border-bottom:2px solid #D5A83C;
+}
+
+.header-inner{
+ max-width:1100px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+
+.logo{
+ color:#F6CA62;
+ font-size:25px;
+ font-weight:bold;
+}
+
+.tag{color:#ddd;font-size:12px}
+
+.hero{
+ background:linear-gradient(135deg,#171717,#35302A);
+ text-align:center;
+ padding:55px 15px;
+ border-bottom:1px solid #80652c;
+}
+
+.hero h1{
+ color:#F6CA62;
+ font-size:32px;
+ margin-bottom:15px;
+}
+
+.hero p{color:#eee;line-height:1.7}
+
+.hero button{
+ background:#D5A83C;
+ color:#171717;
+ border:0;
+ padding:12px 18px;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:12px;
+}
+
+.container{
+ max-width:1050px;
+ margin:auto;
+ padding:35px 16px;
+}
+
+.section-title{
+ text-align:center;
+ color:#F6CA62;
+ font-size:26px;
+ margin-bottom:25px;
+}
+
+.classes,.features{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:14px;
+}
+
+.class-card,.feature,.about{
+ background:#252525;
+ border:1px solid #80652c;
+ border-radius:13px;
+ padding:20px 12px;
+ text-align:center;
+}
+
+.class-card h3,.feature h3{
+ color:#F6CA62;
+ margin:10px 0;
+}
+
+.class-card p,.feature p{
+ color:#ccc;
+ font-size:13px;
+ line-height:1.5;
+}
+
+.class-card a{
+ display:inline-block;
+ text-decoration:none;
+ background:#D5A83C;
+ color:#171717;
+ padding:10px 16px;
+ border-radius:7px;
+ font-weight:bold;
+ margin-top:12px;
+}
+
+.feature .emoji{font-size:34px}
+
+.about{padding:25px}
+
+.about h2{
+ color:#F6CA62;
+ margin-bottom:12px;
+}
+
+.about p{
+ color:#ddd;
+ line-height:1.7;
+}
+
+footer{
+ background:#101010;
+ text-align:center;
+ padding:25px 12px;
+ border-top:2px solid #D5A83C;
+ color:#bbb;
+ font-size:13px;
+}
+
+footer strong{color:#F6CA62}
+
+@media(min-width:650px){
+ .classes{grid-template-columns:repeat(3,1fr)}
+ .features{grid-template-columns:repeat(4,1fr)}
+ .hero h1{font-size:45px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="header-inner">
+  <div class="logo">
+   🎓 ZPH SCHOOL
+   <div style="color:white;font-size:17px;margin-top:6px;letter-spacing:3px">
+    MABAGAM
+   </div>
+  </div>
+  <div class="tag">LEARN • GROW • SUCCEED</div>
+ </div>
+</header>
+
+<section class="hero">
+ <h1>Welcome to ZPH SCHOOL MABAGAM</h1>
+ <p>Excellence in Education</p>
+ <p>Dream • Learn • Succeed</p>
+ <button onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})">
+  Explore Classes →
+ </button>
+</section>
+
+<div class="container" id="classes">
+
+ <h2 class="section-title">SELECT YOUR CLASS</h2>
+
+ <div class="classes">
+
+  <div class="class-card">
+   <h3>6th Class</h3>
+   <p>Practice Tests & Learning</p>
+   <a href="class6.html">Open Class →</a>
+  </div>
+
+  <div class="class-card">
+   <h3>7th Class</h3>
+   <p>Practice Tests & Learning</p>
+   <a href="class7.html">Open Class →</a>
+  </div>
+
+  <div class="class-card">
+   <h3>8th Class</h3>
+   <p>Practice Tests & Learning</p>
+   <a href="class8.html">Open Class →</a>
+  </div>
+
+  <div class="class-card">
+   <h3>9th Class</h3>
+   <p>Practice Tests & Learning</p>
+   <a href="class9.html">Open Class →</a>
+  </div>
+
+  <div class="class-card">
+   <h3>10th Class</h3>
+   <p>Practice Tests & Learning</p>
+   <a href="class10.html">Open Class →</a>
+  </div>
+
+ </div>
+</div>
+
+<div class="container">
+
+ <h2 class="section-title">OUR LEARNING FEATURES</h2>
+
+ <div class="features">
+
+  <div class="feature">
+   <div class="emoji">📚</div>
+   <h3>Subjects</h3>
+   <p>Learn different school subjects.</p>
+  </div>
+
+  <div class="feature">
+   <div class="emoji">📝</div>
+   <h3>Online Tests</h3>
+   <p>Practice multiple choice tests.</p>
+  </div>
+
+  <div class="feature">
+   <div class="emoji">🏆</div>
+   <h3>Results</h3>
+   <p>Check your marks instantly.</p>
+  </div>
+
+  <div class="feature">
+   <div class="emoji">💡</div>
+   <h3>Explanations</h3>
+   <p>Understand correct answers.</p>
+  </div>
+
+ </div>
+</div>
+
+<div class="container">
+ <div class="about">
+  <h2>About ZPH SCHOOL MABAGAM</h2>
+  <p>
+   Welcome to ZPH SCHOOL MABAGAM Learning Portal.
+   This website helps students practise subjects
+   through online tests and educational activities.
+  </p>
+ </div>
+</div>
+
+<footer>
+ <strong>🎓 ZPH SCHOOL MABAGAM</strong>
+ <p>Learn Today • Lead Tomorrow</p>
+ <p>© 2026 ZPH SCHOOL MABAGAM. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
