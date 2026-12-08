@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maths Tables Adventure</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#123b29;color:white}
+.game{min-height:100vh;position:relative;overflow:hidden;background:linear-gradient(#61c5ed 0%,#c9eddd 40%,#43834a 41%,#174b2b 100%)}
+.sky{position:absolute;top:0;left:0;width:100%;height:42%;background:linear-gradient(#55bce8,#d4f3df)}
+.sun{position:absolute;right:12%;top:35px;width:65px;height:65px;border-radius:50%;background:#ffe77a;box-shadow:0 0 40px #fff0a0}
+.mountain{position:absolute;bottom:52%;width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;border-bottom:190px solid #578c83}
+.m1{left:-50px}.m2{left:35%;border-bottom-color:#6b9d87}.m3{right:-50px}
+.forest{position:absolute;top:35%;left:0;width:100%;height:65%;background:linear-gradient(#28633b,#123b26)}
+.tree{position:absolute;bottom:0;width:0;height:0;border-left:42px solid transparent;border-right:42px solid transparent;border-bottom:130px solid #14502d;filter:drop-shadow(5px 5px 2px #092c1a)}
+.tree:after{content:"";position:absolute;top:95px;left:-10px;width:20px;height:45px;background:#65432d}
+.t1{left:2%;transform:scale(1.2)}.t2{left:20%;transform:scale(.8)}.t3{right:17%;transform:scale(1.1)}.t4{right:0;transform:scale(1.3)}
+.path{position:absolute;bottom:-15%;left:25%;width:50%;height:65%;background:#b89558;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;background:#143c2cdd}
+.brand{font-weight:bold;font-size:18px}
+.stats{display:flex;gap:8px}
+.stat{background:#ffffff20;padding:9px 12px;border-radius:12px;font-weight:bold}
+.scene{position:relative;z-index:1;height:42vh;min-height:250px}
+.boy{position:absolute;bottom:5%;left:8%;font-size:65px;filter:drop-shadow(4px 5px 3px #102b22);transition:left 1.2s ease;z-index:3}
+.map-ground{position:absolute;bottom:8%;left:43%;font-size:48px;transition:all 1s ease;z-index:2}
+.map-hand{position:absolute;bottom:35%;left:17%;font-size:38px;opacity:0;transition:all .7s ease;z-index:4}
+.map-hand.show{opacity:1}
+.chest{position:absolute;bottom:5%;right:8%;font-size:65px;filter:drop-shadow(4px 5px 3px #102b22);z-index:2}
+.story{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#fff4d1;color:#5c4526;border:3px solid #80552d;border-radius:12px;padding:8px 13px;font-weight:bold;text-align:center;white-space:nowrap;max-width:90%;font-size:14px}
+.question-box{position:relative;z-index:3;width:92%;max-width:570px;margin:0 auto 20px;background:#fff;color:#183d2b;border-radius:20px;padding:18px;box-shadow:0 8px 20px #061c13a0}
+.question-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#247346;font-weight:bold}
+.question{font-size:25px;font-weight:bold;text-align:center;margin:18px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{padding:14px 8px;border:2px solid #c5dfce;border-radius:12px;background:#eff9f1;color:#17472c;font-size:19px;font-weight:bold;cursor:pointer}
+.option:disabled{cursor:default;opacity:.9}
+.option.correct{background:#b8f2c5;border-color:#159447}
+.option.wrong{background:#ffd0d0;border-color:#d33}
+.feedback{text-align:center;font-weight:bold;margin-top:12px;min-height:24px}
+.next{display:block;width:100%;padding:14px;margin-top:12px;border:0;border-radius:12px;background:#167a40;color:white;font-size:17px;font-weight:bold;cursor:pointer}
+.next:disabled{opacity:.45}
+.overlay{position:fixed;inset:0;z-index:10;background:#071c14ed;display:flex;align-items:center;justify-content:center;padding:18px}
+.panel{width:100%;max-width:420px;background:#fff;color:#173d29;border-radius:22px;padding:25px;text-align:center;box-shadow:0 12px 35px #0008}
+.panel h1{color:#176b39;margin-top:0}
+.panel p{line-height:1.5}
+.panel select{width:100%;padding:13px;border:2px solid #b6d8c0;border-radius:10px;font-size:18px;margin:12px 0;background:#f1fff4}
+.start{width:100%;padding:15px;border:0;border-radius:12px;background:#168343;color:white;font-size:18px;font-weight:bold;cursor:pointer}
+.hidden{display:none!important}
+.result-score{font-size:30px;color:#168343;font-weight:bold}
+.result-line{background:#eff9f1;border-radius:10px;padding:9px;margin:7px 0;font-weight:bold}
+@media(max-width:420px){
+ .brand{font-size:15px}.stat{font-size:13px;padding:8px}
+ .scene{height:36vh;min-height:230px}
+ .boy,.chest{font-size:52px}.map-ground{font-size:40px}
+ .question{font-size:22px}.option{font-size:17px;padding:13px 5px}
+}
+</style>
+</head>
+<body>
+<div class="game">
+ <div class="sky"></div><div class="sun"></div>
+ <div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div>
+ <div class="forest"></div>
+ <div class="tree t1"></div><div class="tree t2"></div>
+ <div class="tree t3"></div><div class="tree t4"></div>
+ <div class="path"></div>
+
+ <header class="header">
+  <div class="brand">🌳 MATHS TABLES ADVENTURE</div>
+  <div class="stats">
+   <div class="stat">⭐ Score: <span id="score">0</span></div>
+   <div class="stat">🪙 Coins: <span id="coins">0</span></div>
+  </div>
+ </header>
+
+ <section class="scene">
+  <div class="story" id="story">🗺️ Find the magical map!</div>
+  <div class="boy" id="boy">🧒</div>
+  <div class="map-ground" id="mapGround">🗺️</div>
+  <div class="map-hand" id="mapHand">🗺️</div>
+  <div class="chest" id="chest">🔒🧰</div>
+ </section>
+
+ <section class="question-box">
+  <div class="question-top">
+   <span id="tableName">Maths Table</span>
+   <span>Question <span id="qNumber">1</span>/10</span>
+  </div>
+  <div class="question" id="question">Choose your table to begin!</div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="next" id="nextBtn" disabled onclick="nextQuestion()">NEXT ➜</button>
+ </section>
+</div>
+
+<div class="overlay" id="startScreen">
+ <div class="panel">
+  <h1>🌲 Forest Adventure</h1>
+  <p>Choose your Maths Table and find the hidden treasure!</p>
+  <h3>📚 Choose Maths Table</h3>
+  <select id="tableSelect">
+   <option value="2">Table of 2</option><option value="3">Table of 3</option>
+   <option value="4">Table of 4</option><option value="5">Table of 5</option>
+   <option value="6">Table of 6</option><option value="7">Table of 7</option>
+   <option value="8">Table of 8</option><option value="9">Table of 9</option>
+   <option value="10">Table of 10</option><option value="11">Table of 11</option>
+   <option value="12">Table of 12</option><option value="13">Table of 13</option>
+   <option value="14">Table of 14</option><option value="15">Table of 15</option>
+   <option value="16">Table of 16</option><option value="17">Table of 17</option>
+   <option value="18">Table of 18</option><option value="19">Table of 19</option>
+   <option value="20">Table of 20</option>
+  </select>
+  <button class="start" onclick="startGame()">START ADVENTURE 🚀</button>
+ </div>
+</div>
+
+<div class="overlay hidden" id="resultScreen">
+ <div class="panel">
+  <h1>🎉 THANK YOU FOR PARTICIPATING!</h1>
+  <h2>🏆 Treasure Unlocked!</h2>
+  <p id="resultTable"></p>
+  <div class="result-score" id="finalScore">0 / 100</div>
+  <div class="result-line">✅ Correct Answers: <span id="correctTotal">0</span></div>
+  <div class="result-line">❌ Wrong Answers: <span id="wrongTotal">0</span></div>
+  <div class="result-line">📚 Total Questions: 10</div>
+  <div class="result-line">🪙 Coins Earned: <span id="finalCoins">0</span></div>
+  <button class="start" onclick="location.reload()">PLAY AGAIN 🔄</button>
+ </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let selectedTable=2;
+let questions=[];
+let current=0;
+let score=0;
+let coins=0;
+let correctCount=0;
+let wrongCount=0;
+let answered=false;
+let mapCollected=false;
+
+function makeQuestions(){
+ questions=[];
+ for(let i=1;i<=10;i++){
+  const answer=selectedTable*i;
+  const wrong=new Set();
+  while(wrong.size<3){
+   let value=answer+Math.floor(Math.random()*11)-5;
+   if(value>0 && value!==answer) wrong.add(value);
+  }
+  const choices=[answer,...wrong];
+  choices.sort(()=>Math.random()-.5);
+  questions.push({text:selectedTable+" × "+i+" = ?",answer,options:choices});
+ }
+}
+
+function startGame(){
+ selectedTable=Number($("tableSelect").value);
+ current=0;score=0;coins=0;correctCount=0;wrongCount=0;
+ mapCollected=false;
+ makeQuestions();
+
+ $("score").textContent=0;
+ $("coins").textContent=0;
+ $("tableName").textContent="📚 Table of "+selectedTable;
+ $("boy").style.left="8%";
+ $("mapGround").classList.remove("hidden");
+ $("mapHand").classList.remove("show");
+ $("chest").textContent="🔒🧰";
+ $("story").textContent="🗺️ Find the magical map!";
+ $("startScreen").classList.add("hidden");
+ showQuestion();
+}
+
+function showQuestion(){
+ answered=false;
+ const q=questions[current];
+ $("qNumber").textContent=current+1;
+ $("question").textContent=q.text;
+ $("feedback").textContent="";
+ $("options").innerHTML="";
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent=current===9?"OPEN TREASURE 🎁":"NEXT ➜";
+
+ q.options.forEach(value=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=value;
+  btn.onclick=()=>checkAnswer(value,btn);
+  $("options").appendChild(btn);
+ });
+}
+
+function checkAnswer(value,button){
+ if(answered)return;
+ answered=true;
+ const q=questions[current];
+ const buttons=document.querySelectorAll(".option");
+
+ buttons.forEach(btn=>{
+  btn.disabled=true;
+  if(Number(btn.textContent)===q.answer)btn.classList.add("correct");
+ });
+
+ if(value===q.answer){
+  score+=10;coins+=5;correctCount++;
+  $("feedback").textContent="✅ Correct! Great job!";
+  $("feedback").style.color="#168343";
+ }else{
+  wrongCount++;
+  button.classList.add("wrong");
+  $("feedback").textContent="❌ Correct answer: "+q.answer;
+  $("feedback").style.color="#c12b2b";
+ }
+
+ $("score").textContent=score;
+ $("coins").textContent=coins;
+
+ // After question 3, the boy walks to the map and picks it up.
+ if(current===2 && !mapCollected){
+  $("story").textContent="🗺️ You found the magical map!";
+  $("boy").style.left="35%";
+
+  setTimeout(()=>{
+   $("mapGround").classList.add("hidden");
+   $("mapHand").classList.add("show");
+   mapCollected=true;
+   $("story").textContent="✨ Map collected! Follow the map to the treasure!";
+   $("nextBtn").disabled=false;
+  },1300);
+  return;
+ }
+
+ // From question 4 onwards, the boy follows the map towards the chest.
+ if(current>=3 && current<9){
+  const positions=["42%","49%","56%","63%","70%","76%"];
+  $("boy").style.left=positions[current-3]||"76%";
+  $("story").textContent="🗺️ Follow the map! The treasure is near!";
+ }
+
+ // On question 10, the boy reaches the treasure and opens the chest.
+ if(current===9){
+  $("boy").style.left="82%";
+  $("story").textContent="🎁 You reached the treasure chest!";
+  $("nextBtn").disabled=false;
+  $("nextBtn").textContent="OPEN TREASURE 🎁";
+  return;
+ }
+
+ $("nextBtn").disabled=false;
+}
+
+function nextQuestion(){
+ if(!answered)return;
+
+ if(current===9){
+  finishGame();
+ }else{
+  current++;
+  showQuestion();
+ }
+}
+
+function finishGame(){
+ $("chest").textContent="💰🎁";
+ $("story").textContent="🎉 Treasure Chest Opened!";
+ $("resultTable").textContent="You completed Table of "+selectedTable+"!";
+ $("finalScore").textContent=score+" / 100";
+ $("correctTotal").textContent=correctCount;
+ $("wrongTotal").textContent=wrongCount;
+ $("finalCoins").textContent=coins;
+ $("resultScreen").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
