@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maths Tables Adventure</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#123b29;color:white}
+.game{min-height:100vh;position:relative;overflow:hidden;background:linear-gradient(#61c5ed 0%,#c9eddd 40%,#43834a 41%,#174b2b 100%)}
+.sky{position:absolute;top:0;left:0;width:100%;height:42%;background:linear-gradient(#55bce8,#d4f3df)}
+.sun{position:absolute;right:12%;top:35px;width:65px;height:65px;border-radius:50%;background:#ffe77a;box-shadow:0 0 40px #fff0a0}
+.mountain{position:absolute;bottom:52%;width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;border-bottom:190px solid #578c83}
+.m1{left:-50px}.m2{left:35%;border-bottom-color:#6b9d87}.m3{right:-50px}
+.forest{position:absolute;top:35%;left:0;width:100%;height:65%;background:linear-gradient(#28633b,#123b26)}
+.tree{position:absolute;bottom:0;width:0;height:0;border-left:42px solid transparent;border-right:42px solid transparent;border-bottom:130px solid #14502d;filter:drop-shadow(5px 5px 2px #092c1a)}
+.tree:after{content:"";position:absolute;top:95px;left:-10px;width:20px;height:45px;background:#65432d}
+.t1{left:2%;transform:scale(1.2)}.t2{left:20%;transform:scale(.8)}.t3{right:17%;transform:scale(1.1)}.t4{right:0;transform:scale(1.3)}
+.path{position:absolute;bottom:-15%;left:25%;width:50%;height:65%;background:#b89558;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.header{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;background:#143c2cdd}
+.brand{font-weight:bold;font-size:18px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:#ffffff20;padding:9px 12px;border-radius:12px;font-weight:bold}
+.wallet-button{border:0;background:#f4c542;color:#382600;padding:9px 12px;border-radius:12px;font-weight:bold;cursor:pointer}
+.scene{position:relative;z-index:2;height:42vh;min-height:280px;overflow:hidden}
+.story{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#fff4d1;color:#5c4526;border:3px solid #80552d;border-radius:12px;padding:8px 13px;font-weight:bold;text-align:center;max-width:90%;font-size:14px;z-index:8}
+
+/* FULL BODY HERO */
+.boy{position:absolute;bottom:3%;left:8%;width:125px;height:225px;z-index:4;transition:left 1.2s ease;filter:drop-shadow(4px 5px 3px #102b22)}
+.avatar-head{position:absolute;top:5px;left:36px;width:55px;height:58px;border-radius:48% 48% 45% 45%;background:#f1bd91;border:3px solid #784b32;z-index:5}
+.avatar-hair{position:absolute;top:0;left:33px;width:61px;height:27px;border-radius:50% 50% 25% 25%;background:#39251d;z-index:6}
+.eye{position:absolute;top:27px;width:5px;height:6px;border-radius:50%;background:#21170f;z-index:7}
+.eye.left{left:49px}.eye.right{left:70px}
+.smile{position:absolute;top:41px;left:56px;width:14px;height:7px;border-bottom:2px solid #743c32;border-radius:50%;z-index:7}
+.avatar-neck{position:absolute;top:56px;left:54px;width:19px;height:17px;background:#f1bd91;z-index:2}
+.avatar-body{position:absolute;top:68px;left:31px;width:66px;height:76px;border-radius:16px 16px 10px 10px;background:linear-gradient(90deg,#2476c9,#55b4ff);border:3px solid #17436c;z-index:3}
+.avatar-belt{position:absolute;top:125px;left:31px;width:66px;height:9px;background:#8c592c;border:1px solid #51331d;z-index:4}
+.avatar-arm{position:absolute;top:74px;width:20px;height:69px;border-radius:14px;background:#f1bd91;border:2px solid #784b32;z-index:2}
+.avatar-arm.left{left:12px;transform:rotate(13deg)}
+.avatar-arm.right{right:5px;transform:rotate(-18deg)}
+.avatar-hand{position:absolute;top:130px;width:20px;height:19px;border-radius:50%;background:#f1bd91;border:2px solid #784b32;z-index:5}
+.avatar-hand.left{left:9px}.avatar-hand.right{right:1px}
+.avatar-leg{position:absolute;top:140px;width:25px;height:66px;border-radius:8px;background:#273d70;border:2px solid #18284c;z-index:2}
+.avatar-leg.left{left:34px}.avatar-leg.right{left:69px}
+.avatar-shoe{position:absolute;top:199px;width:38px;height:19px;border-radius:12px 8px 6px 6px;background:#402b24;border:2px solid #211711;z-index:5}
+.avatar-shoe.left{left:22px}.avatar-shoe.right{left:65px}
+
+/* EQUIPMENT */
+.equip{position:absolute;z-index:9;pointer-events:none}
+.avatar-helmet{top:-12px;left:25px;font-size:49px}
+.avatar-golden{top:-19px;left:35px;font-size:43px}
+.avatar-necklace{top:58px;left:48px;font-size:26px}
+.avatar-sword{top:90px;right:-17px;font-size:42px;transform:rotate(-35deg)}
+.avatar-hammer{top:87px;right:-23px;font-size:42px;transform:rotate(-35deg)}
+.avatar-shield{top:92px;left:-22px;font-size:39px}
+.avatar-fire{top:84px;right:-31px;font-size:37px;animation:glow .8s infinite alternate}
+.avatar-blast{top:109px;right:-39px;font-size:38px;animation:glow .6s infinite alternate}
+.avatar-pet{bottom:0;left:-48px;font-size:43px;z-index:1}
+@keyframes glow{from{filter:drop-shadow(0 0 2px #ffb000)}to{filter:drop-shadow(0 0 12px #ffec55)}}
+
+/* ADVENTURE SCENE ITEMS */
+.map-ground{position:absolute;bottom:8%;left:43%;font-size:48px;transition:all 1s ease;z-index:2}
+.map-hand{position:absolute;bottom:35%;left:17%;font-size:38px;opacity:0;transition:all .7s ease;z-index:5}
+.map-hand.show{opacity:1}
+.chest{position:absolute;bottom:5%;right:8%;font-size:65px;filter:drop-shadow(4px 5px 3px #102b22);z-index:2}
+.scene-decor{position:absolute;inset:0;pointer-events:none;z-index:2}
+.scene-item{position:absolute;font-size:40px;display:none;filter:drop-shadow(2px 3px 2px #183b20)}
+.scene-item.owned{display:block}
+.scene-trees{left:25%;bottom:8%;font-size:44px}
+.scene-waterfall{right:27%;top:34%;font-size:48px}
+.scene-cave{left:43%;bottom:5%;font-size:47px}
+.scene-bridge{left:52%;bottom:4%;font-size:40px}
+.scene-castle{right:3%;top:30%;font-size:49px}
+.scene-chest{right:5%;bottom:5%;font-size:45px}
+
+.question-box{position:relative;z-index:3;width:92%;max-width:570px;margin:0 auto 20px;background:#fff;color:#183d2b;border-radius:20px;padding:18px;box-shadow:0 8px 20px #061c13a0}
+.question-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#247346;font-weight:bold}
+.question{font-size:25px;font-weight:bold;text-align:center;margin:18px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{padding:14px 8px;border:2px solid #c5dfce;border-radius:12px;background:#eff9f1;color:#17472c;font-size:19px;font-weight:bold;cursor:pointer}
+.option:disabled{cursor:default;opacity:.9}
+.option.correct{background:#b8f2c5;border-color:#159447}
+.option.wrong{background:#ffd0d0;border-color:#d33}
+.feedback{text-align:center;font-weight:bold;margin-top:12px;min-height:24px}
+.next{display:block;width:100%;padding:14px;margin-top:12px;border:0;border-radius:12px;background:#167a40;color:white;font-size:17px;font-weight:bold;cursor:pointer}
+.next:disabled{opacity:.45}
+
+/* POPUPS */
+.overlay{position:fixed;inset:0;z-index:20;background:#071c14ed;display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+.panel{width:100%;max-width:500px;background:#fff;color:#173d29;border-radius:22px;padding:22px;text-align:center;box-shadow:0 12px 35px #0008;max-height:92vh;overflow-y:auto}
+.panel h1{color:#176b39;margin-top:0}
+.panel p{line-height:1.5}
+.panel select{width:100%;padding:13px;border:2px solid #b6d8c0;border-radius:10px;font-size:18px;margin:12px 0;background:#f1fff4}
+.start{width:100%;padding:15px;border:0;border-radius:12px;background:#168343;color:white;font-size:18px;font-weight:bold;cursor:pointer;margin-top:8px}
+.hidden{display:none!important}
+.result-score{font-size:30px;color:#168343;font-weight:bold}
+.result-line{background:#eff9f1;border-radius:10px;padding:9px;margin:7px 0;font-weight:bold}
+.shop-section-title{grid-column:1/-1;text-align:left;color:#176b39;border-bottom:2px solid #d7e8dc;padding:8px 2px 5px;font-weight:bold}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.item{border:2px solid #d7e8dc;border-radius:13px;padding:10px;background:#f5fff7;color:#173d29}
+.item-icon{font-size:38px}
+.item button{width:100%;border:0;border-radius:9px;padding:10px;background:#168343;color:white;font-weight:bold;margin-top:7px;cursor:pointer}
+.item button:disabled{background:#888}
+.balance{font-size:28px;font-weight:bold;color:#a87500;background:#fff6d7;border-radius:12px;padding:12px}
+.history{background:#f1f8f2;border-radius:10px;padding:10px;color:#23452d;text-align:left;max-height:130px;overflow:auto;font-size:13px}
+.close{background:#53665a}
+.inventory-item{display:inline-block;padding:7px;background:#e5f5e8;border-radius:8px;margin:3px;color:#173d29}
+@media(max-width:420px){
+ .brand{font-size:14px}.stat{font-size:12px;padding:8px}
+ .scene{height:36vh;min-height:250px}
+ .boy{transform:scale(.85);transform-origin:bottom left}
+ .chest{font-size:52px}.map-ground{font-size:40px}
+ .question{font-size:22px}.option{font-size:17px;padding:13px 5px}
+ .scene-item{font-size:31px}
+}
+</style>
+</head>
+<body>
+<div class="game">
+ <div class="sky"></div><div class="sun"></div>
+ <div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div>
+ <div class="forest"></div>
+ <div class="tree t1"></div><div class="tree t2"></div>
+ <div class="tree t3"></div><div class="tree t4"></div>
+ <div class="path"></div>
+
+ <header class="header">
+  <div class="brand">🌳 MATHS TABLES ADVENTURE</div>
+  <div class="stats">
+   <div class="stat">⭐ Score: <span id="score">0</span></div>
+   <button class="wallet-button" onclick="openWallet()">🪙 Coins: <span id="coins">0</span></button>
+  </div>
+ </header>
+
+ <section class="scene">
+  <div class="story" id="story">🗺️ Find the magical map!</div>
+
+  <div class="boy" id="boy">
+   <div class="equip avatar-pet" id="petSlot"></div>
+   <div class="avatar-hair"></div>
+   <div class="avatar-head"></div>
+   <div class="eye left"></div><div class="eye right"></div>
+   <div class="smile"></div>
+   <div class="avatar-neck"></div>
+   <div class="avatar-body"></div>
+   <div class="avatar-belt"></div>
+   <div class="avatar-arm left"></div><div class="avatar-arm right"></div>
+   <div class="avatar-hand left"></div><div class="avatar-hand right"></div>
+   <div class="avatar-leg left"></div><div class="avatar-leg right"></div>
+   <div class="avatar-shoe left" id="shoeLeft"></div>
+   <div class="avatar-shoe right" id="shoeRight"></div>
+
+   <div class="equip avatar-helmet" id="helmetSlot"></div>
+   <div class="equip avatar-golden" id="goldenSlot"></div>
+   <div class="equip avatar-necklace" id="necklaceSlot"></div>
+   <div class="equip avatar-sword" id="swordSlot"></div>
+   <div class="equip avatar-hammer" id="hammerSlot"></div>
+   <div class="equip avatar-shield" id="shieldSlot"></div>
+   <div class="equip avatar-fire" id="fireSlot"></div>
+   <div class="equip avatar-blast" id="blastSlot"></div>
+  </div>
+
+  <div class="map-ground" id="mapGround">🗺️</div>
+  <div class="map-hand" id="mapHand">🗺️</div>
+  <div class="chest" id="chest">🔒🧰</div>
+
+  <div class="scene-decor">
+   <div class="scene-item scene-trees" id="treesSlot">🌳</div>
+   <div class="scene-item scene-waterfall" id="waterfallSlot">🏞️</div>
+   <div class="scene-item scene-cave" id="caveSlot">🕳️</div>
+   <div class="scene-item scene-bridge" id="bridgeSlot">🌉</div>
+   <div class="scene-item scene-castle" id="castleSlot">🏰</div>
+   <div class="scene-item scene-chest" id="sceneChestSlot">🧰</div>
+  </div>
+ </section>
+
+ <section class="question-box">
+  <div class="question-top">
+   <span id="tableName">Maths Table</span>
+   <span>Question <span id="qNumber">1</span>/10</span>
+  </div>
+  <div class="question" id="question">Choose your table to begin!</div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="next" id="nextBtn" disabled onclick="nextQuestion()">NEXT ➜</button>
+ </section>
+</div>
+
+<!-- START SCREEN -->
+<div class="overlay" id="startScreen">
+ <div class="panel">
+  <h1>🌲 Forest Adventure</h1>
+  <p>Choose your Maths Table and find the hidden treasure!</p>
+  <h3>📚 Choose Maths Table</h3>
+  <select id="tableSelect">
+   <option value="2">Table of 2</option><option value="3">Table of 3</option>
+   <option value="4">Table of 4</option><option value="5">Table of 5</option>
+   <option value="6">Table of 6</option><option value="7">Table of 7</option>
+   <option value="8">Table of 8</option><option value="9">Table of 9</option>
+   <option value="10">Table of 10</option><option value="11">Table of 11</option>
+   <option value="12">Table of 12</option><option value="13">Table of 13</option>
+   <option value="14">Table of 14</option><option value="15">Table of 15</option>
+   <option value="16">Table of 16</option><option value="17">Table of 17</option>
+   <option value="18">Table of 18</option><option value="19">Table of 19</option>
+   <option value="20">Table of 20</option>
+  </select>
+  <button class="start" onclick="startGame()">START ADVENTURE 🚀</button>
+ </div>
+</div>
+
+<!-- WALLET -->
+<div class="overlay hidden" id="walletScreen">
+ <div class="panel">
+  <h1>🪙 My Coin Wallet</h1>
+  <div class="balance">🪙 <span id="walletBalance">0</span></div>
+  <h3>📜 Coin History</h3>
+  <div class="history" id="coinHistory">No coins earned yet.</div>
+  <button class="start" onclick="openStore()">🏪 OPEN MAGIC STORE</button>
+  <button class="start close" onclick="closeWallet()">CLOSE</button>
+ </div>
+</div>
+
+<!-- STORE -->
+<div class="overlay hidden" id="storeScreen">
+ <div class="panel">
+  <h1>🏪 Magic Store</h1>
+  <div class="balance">🪙 <span id="storeBalance">0</span></div>
+  <p>Buy items and customize your Hero and Adventure Scene!</p>
+  <div class="shop-grid" id="shopGrid"></div>
+  <h3>🎒 My Purchased Items</h3>
+  <div id="inventory">No items purchased yet.</div>
+  <button class="start close" onclick="closeStore()">BACK</button>
+ </div>
+</div>
+
+<!-- RESULT -->
+<div class="overlay hidden" id="resultScreen">
+ <div class="panel">
+  <h1>🎉 THANK YOU FOR PARTICIPATING!</h1>
+  <h2>🏆 Treasure Unlocked!</h2>
+  <p id="resultTable"></p>
+  <div class="result-score" id="finalScore">0 / 100</div>
+  <div class="result-line">✅ Correct Answers: <span id="correctTotal">0</span></div>
+  <div class="result-line">❌ Wrong Answers: <span id="wrongTotal">0</span></div>
+  <div class="result-line">📚 Total Questions: 10</div>
+  <div class="result-line">🪙 Coins Earned: <span id="finalCoins">0</span></div>
+  <button class="start" onclick="playAgain()">PLAY AGAIN 🔄</button>
+  <button class="start close" onclick="openWallet()">MY COINS WALLET</button>
+ </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* SHOP ITEMS AND PRICES */
+const shopItems = [
+ {id:"helmet",name:"Helmet",icon:"🪖",price:100,category:"hero"},
+ {id:"goldenHelmet",name:"Golden Helmet",icon:"👑",price:150,category:"hero"},
+ {id:"shoes",name:"Shoes",icon:"👟",price:75,category:"hero"},
+ {id:"necklace",name:"Necklace",icon:"📿",price:75,category:"hero"},
+ {id:"sword",name:"Sword",icon:"⚔️",price:150,category:"hero"},
+ {id:"hammer",name:"Magic Hammer",icon:"🔨",price:150,category:"hero"},
+ {id:"shield",name:"Magic Shield",icon:"🛡️",price:150,category:"hero"},
+ {id:"fire",name:"Fire Power",icon:"🔥",price:200,category:"hero"},
+ {id:"blast",name:"Magic Blast",icon:"💥",price:200,category:"hero"},
+ {id:"petFox",name:"Pet Fox",icon:"🦊",price:300,category:"hero"},
+ {id:"bundle",name:"Complete Hero Bundle",icon:"🎁",price:200,category:"hero"},
+ {id:"trees",name:"Trees",icon:"🌳",price:100,category:"scene"},
+ {id:"waterfall",name:"Waterfall",icon:"🏞️",price:100,category:"scene"},
+ {id:"cave",name:"Cave",icon:"🕳️",price:50,category:"scene"},
+ {id:"bridge",name:"Bridge",icon:"🌉",price:50,category:"scene"},
+ {id:"castle",name:"Castle",icon:"🏰",price:150,category:"scene"},
+ {id:"treasureChest",name:"Treasure Chest",icon:"🧰",price:200,category:"scene"}
+];
+
+/* LOAD SAVED WALLET; KEEP OLD PURCHASES */
+let wallet;
+try{
+ wallet=JSON.parse(localStorage.getItem("mathAdventureWallet")||"null");
+}catch(e){wallet=null}
+
+if(!wallet || typeof wallet!=="object"){
+ wallet={coins:0,history:[],owned:[]};
+}
+if(!Array.isArray(wallet.history))wallet.history=[];
+if(!Array.isArray(wallet.owned))wallet.owned=[];
+if(typeof wallet.coins!=="number")wallet.coins=0;
+
+/* OLD STORE ITEM CONVERSION */
+const oldItemMap={
+ crown:"goldenHelmet",
+ dress:"helmet",
+ chest:"treasureChest",
+ trees:"trees",
+ necklace:"necklace",
+ bundle:"bundle"
+};
+wallet.owned=wallet.owned.map(id=>oldItemMap[id]||id);
+wallet.owned=[...new Set(wallet.owned)];
+
+function saveWallet(){
+ localStorage.setItem("mathAdventureWallet",JSON.stringify(wallet));
+ updateWalletDisplay();
+ updateDecorations();
+}
+
+function updateWalletDisplay(){
+ $("coins").textContent=wallet.coins;
+ $("walletBalance").textContent=wallet.coins;
+ $("storeBalance").textContent=wallet.coins;
+}
+
+function addCoins(amount,table){
+ if(amount<=0)return;
+ wallet.coins+=amount;
+ wallet.history.unshift({
+  text:"Table of "+table+" - earned "+amount+" coins",
+  date:new Date().toLocaleString()
+ });
+ wallet.history=wallet.history.slice(0,50);
+ saveWallet();
+}
+
+function openWallet(){
+ updateWalletDisplay();
+ const history=$("coinHistory");
+ if(wallet.history.length===0){
+  history.textContent="No coins earned yet.";
+ }else{
+  history.innerHTML=wallet.history.map(h=>
+   "<div>🪙 "+escapeHTML(h.text)+"<br><small>"+escapeHTML(h.date)+"</small></div><hr>"
+  ).join("");
+ }
+ $("walletScreen").classList.remove("hidden");
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,ch=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[ch]));
+}
+
+function closeWallet(){
+ $("walletScreen").classList.add("hidden");
+}
+
+function openStore(){
+ closeWallet();
+ renderStore();
+ $("storeScreen").classList.remove("hidden");
+}
+
+function closeStore(){
+ $("storeScreen").classList.add("hidden");
+}
+
+function renderStore(){
+ updateWalletDisplay();
+ const grid=$("shopGrid");
+ grid.innerHTML="";
+
+ const heroTitle=document.createElement("div");
+ heroTitle.className="shop-section-title";
+ heroTitle.textContent="🛡️ HERO CHARACTER ITEMS";
+ grid.appendChild(heroTitle);
+
+ shopItems.filter(x=>x.category==="hero").forEach(item=>{
+  grid.appendChild(createShopCard(item));
+ });
+
+ const sceneTitle=document.createElement("div");
+ sceneTitle.className="shop-section-title";
+ sceneTitle.textContent="🌳 ADVENTURE SCENE ITEMS";
+ grid.appendChild(sceneTitle);
+
+ shopItems.filter(x=>x.category==="scene").forEach(item=>{
+  grid.appendChild(createShopCard(item));
+ });
+
+ showInventory();
+}
+
+function createShopCard(item){
+ const owned=wallet.owned.includes(item.id);
+ const card=document.createElement("div");
+ card.className="item";
+
+ const icon=document.createElement("div");
+ icon.className="item-icon";
+ icon.textContent=item.icon;
+
+ const name=document.createElement("strong");
+ name.textContent=item.name;
+
+ const price=document.createElement("p");
+ price.textContent="🪙 "+item.price+" Coins";
+
+ const button=document.createElement("button");
+ button.textContent=owned?"OWNED ✓":"BUY ITEM";
+ button.disabled=owned;
+ button.onclick=()=>buyItem(item.id);
+
+ card.append(icon,name,price,button);
+ return card;
+}
+
+function buyItem(id){
+ const item=shopItems.find(x=>x.id===id);
+ if(!item || wallet.owned.includes(id))return;
+
+ if(wallet.coins<item.price){
+  alert("Not enough coins! Keep playing to earn more.");
+  return;
+ }
+
+ wallet.coins-=item.price;
+
+ if(id==="bundle"){
+  const bundleItems=[
+   "helmet","goldenHelmet","shoes","necklace",
+   "sword","hammer","shield","fire","blast","petFox"
+  ];
+  bundleItems.forEach(itemId=>{
+   if(!wallet.owned.includes(itemId))wallet.owned.push(itemId);
+  });
+  wallet.owned.push("bundle");
+ }else{
+  wallet.owned.push(id);
+ }
+
+ wallet.history.unshift({
+  text:"Purchased "+item.name+" for "+item.price+" coins",
+  date:new Date().toLocaleString()
+ });
+ wallet.history=wallet.history.slice(0,50);
+
+ saveWallet();
+ renderStore();
+ alert(item.name+" purchased! It is now added to your game.");
+}
+
+function showInventory(){
+ const inventory=$("inventory");
+ if(wallet.owned.length===0){
+  inventory.textContent="No items purchased yet.";
+  return;
+ }
+
+ inventory.innerHTML=wallet.owned.map(id=>{
+  const item=shopItems.find(x=>x.id===id);
+  return item
+   ? '<span class="inventory-item">'+item.icon+' '+escapeHTML(item.name)+'</span>'
+   : "";
+ }).join("");
+}
+
+/* DISPLAY PURCHASED ITEMS IN THEIR CORRECT SLOTS */
+function setSlot(id,value){
+ $(id).textContent=value;
+}
+
+function updateDecorations(){
+ const has=id=>wallet.owned.includes(id);
+
+ setSlot("helmetSlot",has("helmet")&&!has("goldenHelmet")?"🪖":"");
+ setSlot("goldenSlot",has("goldenHelmet")?"👑":"");
+ setSlot("necklaceSlot",has("necklace")?"📿":"");
+
+ setSlot("shoeLeft",has("shoes")?"👟":"");
+ setSlot("shoeRight",has("shoes")?"👟":"");
+
+ setSlot("swordSlot",has("sword")&&!has("hammer")?"⚔️":"");
+ setSlot("hammerSlot",has("hammer")?"🔨":"");
+ setSlot("shieldSlot",has("shield")?"🛡️":"");
+ setSlot("fireSlot",has("fire")?"🔥":"");
+ setSlot("blastSlot",has("blast")?"💥":"");
+ setSlot("petSlot",has("petFox")?"🦊":"");
+
+ const sceneSlots={
+  treesSlot:"trees",
+  waterfallSlot:"waterfall",
+  caveSlot:"cave",
+  bridgeSlot:"bridge",
+  castleSlot:"castle",
+  sceneChestSlot:"treasureChest"
+ };
+
+ Object.entries(sceneSlots).forEach(([slot,itemId])=>{
+  $(slot).classList.toggle("owned",has(itemId));
+ });
+}
+
+/* GAME QUESTIONS */
+let selectedTable=2;
+let questions=[];
+let current=0;
+let score=0;
+let coins=0;
+let correctCount=0;
+let wrongCount=0;
+let answered=false;
+let mapCollected=false;
+let finishStarted=false;
+
+function makeQuestions(){
+ questions=[];
+ for(let i=1;i<=10;i++){
+  const answer=selectedTable*i;
+  const wrong=new Set();
+
+  while(wrong.size<3){
+   let value=answer+Math.floor(Math.random()*11)-5;
+   if(value>0 && value!==answer)wrong.add(value);
+  }
+
+  const choices=[answer,...wrong];
+  choices.sort(()=>Math.random()-.5);
+  questions.push({text:selectedTable+" × "+i+" = ?",answer,options:choices});
+ }
+}
+
+function startGame(){
+ selectedTable=Number($("tableSelect").value);
+ current=0;score=0;coins=0;
+ correctCount=0;wrongCount=0;
+ answered=false;mapCollected=false;finishStarted=false;
+
+ makeQuestions();
+
+ $("score").textContent=0;
+ $("tableName").textContent="📚 Table of "+selectedTable;
+ $("boy").style.left="8%";
+ $("mapGround").classList.remove("hidden");
+ $("mapHand").classList.remove("show");
+ $("chest").textContent="🔒🧰";
+ $("story").textContent="🗺️ Find the magical map!";
+
+ $("startScreen").classList.add("hidden");
+ $("resultScreen").classList.add("hidden");
+ updateWalletDisplay();
+ showQuestion();
+}
+
+function showQuestion(){
+ answered=false;
+ const q=questions[current];
+
+ $("qNumber").textContent=current+1;
+ $("question").textContent=q.text;
+ $("feedback").textContent="";
+ $("options").innerHTML="";
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent=current===9?"OPEN TREASURE 🎁":"NEXT ➜";
+
+ q.options.forEach(value=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=value;
+  btn.onclick=()=>checkAnswer(value,btn);
+  $("options").appendChild(btn);
+ });
+}
+
+function checkAnswer(value,button){
+ if(answered)return;
+ answered=true;
+
+ const q=questions[current];
+ const buttons=document.querySelectorAll(".option");
+
+ buttons.forEach(btn=>{
+  btn.disabled=true;
+  if(Number(btn.textContent)===q.answer)btn.classList.add("correct");
+ });
+
+ if(value===q.answer){
+  score+=10;
+  coins+=5;
+  correctCount++;
+  $("feedback").textContent="✅ Correct! Great job! +5 Coins";
+  $("feedback").style.color="#168343";
+ }else{
+  wrongCount++;
+  button.classList.add("wrong");
+  $("feedback").textContent="❌ Correct answer: "+q.answer;
+  $("feedback").style.color="#c12b2b";
+ }
+
+ $("score").textContent=score;
+ updateWalletDisplay();
+
+ if(current===2 && !mapCollected){
+  $("story").textContent="🗺️ You found the magical map!";
+  $("boy").style.left="35%";
+
+  setTimeout(()=>{
+   $("mapGround").classList.add("hidden");
+   $("mapHand").classList.add("show");
+   mapCollected=true;
+   $("story").textContent="✨ Map collected! Follow the map to the treasure!";
+   $("nextBtn").disabled=false;
+  },1300);
+  return;
+ }
+
+ if(current>=3 && current<9){
+  const positions=["42%","49%","56%","63%","70%","76%"];
+  $("boy").style.left=positions[current-3]||"76%";
+  $("story").textContent="🗺️ Follow the map! The treasure is near!";
+ }
+
+ if(current===9){
+  $("boy").style.left="82%";
+  $("story").textContent="🎁 You reached the treasure chest!";
+  $("nextBtn").disabled=false;
+  $("nextBtn").textContent="OPEN TREASURE 🎁";
+  return;
+ }
+
+ $("nextBtn").disabled=false;
+}
+
+function nextQuestion(){
+ if(!answered)return;
+
+ if(current===9){
+  finishGame();
+ }else{
+  current++;
+  showQuestion();
+ }
+}
+
+function finishGame(){
+ if(finishStarted)return;
+ finishStarted=true;
+
+ $("chest").textContent="💰🎁";
+ $("story").textContent="🎉 Treasure Chest Opened!";
+ $("resultTable").textContent="You completed Table of "+selectedTable+"!";
+ $("finalScore").textContent=score+" / 100";
+ $("correctTotal").textContent=correctCount;
+ $("wrongTotal").textContent=wrongCount;
+ $("finalCoins").textContent=coins;
+
+ // Save earned coins once when the game finishes.
+ addCoins(coins,selectedTable);
+ $("resultScreen").classList.remove("hidden");
+}
+
+function playAgain(){
+ $("resultScreen").classList.add("hidden");
+ $("startScreen").classList.remove("hidden");
+}
+
+updateWalletDisplay();
+updateDecorations();
+</script>
+</body>
+</html>
