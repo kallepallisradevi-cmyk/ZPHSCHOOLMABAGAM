@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZPH Maths Racing Adventure</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#123b29;
+ color:white;
+}
+#game{
+ min-height:100vh;
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(#69c9ed 0%,#b7edff 35%,#277c35 35%,#145426 100%);
+}
+#road{
+ position:absolute;
+ left:20%;
+ width:60%;
+ height:100%;
+ background:#333;
+ border-left:7px solid white;
+ border-right:7px solid white;
+ overflow:hidden;
+}
+#roadLines{
+ position:absolute;
+ left:49%;
+ top:-100px;
+ width:8px;
+ height:200%;
+ background:repeating-linear-gradient(to bottom,white 0 55px,transparent 55px 110px);
+}
+.moving #roadLines{
+ animation:roadMove .5s linear infinite;
+}
+@keyframes roadMove{
+ from{transform:translateY(0)}
+ to{transform:translateY(110px)}
+}
+
+/* RIGHT ANSWER SPEED BOOST */
+.moving.speedBoost #roadLines{
+ animation-duration:0.08s;
+}
+
+.tree{
+ position:absolute;
+ font-size:38px;
+ animation:treeMove 3s linear infinite;
+}
+@keyframes treeMove{
+ from{transform:translateY(-100px)}
+ to{transform:translateY(110vh)}
+}
+.speedBoost .tree{
+ animation-duration:0.7s !important;
+}
+
+#questionBox{
+ position:absolute;
+ top:12px;
+ left:50%;
+ transform:translateX(-50%);
+ width:76%;
+ max-width:500px;
+ background:white;
+ color:#172554;
+ padding:12px;
+ border-radius:14px;
+ text-align:center;
+ z-index:10;
+ box-shadow:0 4px 12px #0005;
+}
+#question{
+ font-size:17px;
+ font-weight:bold;
+ margin-bottom:9px;
+}
+#answers{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:7px;
+}
+.answer{
+ border:0;
+ border-radius:8px;
+ padding:10px 5px;
+ background:#2563eb;
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+}
+.answer:disabled{opacity:.65}
+
+#shop{
+ position:absolute;
+ right:8px;
+ top:165px;
+ z-index:15;
+ border:0;
+ border-radius:9px;
+ padding:10px 13px;
+ background:#ffbd16;
+ font-weight:bold;
+ font-size:14px;
+}
+#coinBox{
+ position:absolute;
+ left:8px;
+ top:165px;
+ z-index:15;
+ background:#111827;
+ padding:9px 12px;
+ border-radius:9px;
+ font-weight:bold;
+}
+#player{
+ position:absolute;
+ bottom:30px;
+ left:50%;
+ transform:translateX(-50%);
+ width:55px;
+ height:90px;
+ border-radius:14px 14px 9px 9px;
+ background:#1688ff;
+ border:4px solid white;
+ z-index:12;
+ box-shadow:0 5px 10px #0008;
+}
+#player:before,#player:after{
+ content:"";
+ position:absolute;
+ width:9px;
+ height:23px;
+ background:#111;
+ bottom:10px;
+ border-radius:4px;
+}
+#player:before{left:-9px}
+#player:after{right:-9px}
+#player .window{
+ position:absolute;
+ top:13px;
+ left:8px;
+ width:31px;
+ height:24px;
+ background:#bdefff;
+ border-radius:7px;
+}
+.moving #player{
+ animation:carBounce .35s ease-in-out infinite alternate;
+}
+@keyframes carBounce{
+ from{bottom:28px}
+ to{bottom:38px}
+}
+
+/* CAR MOVES FORWARD DURING BOOST */
+.moving.speedBoost #player{
+ animation:fastCar .2s ease-in-out infinite alternate;
+}
+@keyframes fastCar{
+ from{
+  bottom:28px;
+  transform:translateX(-50%) scale(1);
+ }
+ to{
+  bottom:65px;
+  transform:translateX(-50%) scale(1.12);
+ }
+}
+
+#startScreen,#resultScreen,#shopScreen{
+ position:absolute;
+ inset:0;
+ z-index:30;
+ background:#071a2bee;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:18px;
+}
+.panel{
+ background:white;
+ color:#172554;
+ width:100%;
+ max-width:420px;
+ padding:22px;
+ border-radius:18px;
+ text-align:center;
+}
+.mainBtn{
+ border:0;
+ background:#16a34a;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ padding:13px 22px;
+ border-radius:10px;
+ margin:7px;
+}
+#shopScreen{display:none}
+#resultScreen{display:none}
+.carItem{
+ border:2px solid #dbeafe;
+ padding:10px;
+ margin:8px 0;
+ border-radius:10px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+}
+.carPreview{
+ width:25px;
+ height:40px;
+ border:3px solid #222;
+ border-radius:7px;
+}
+.buyBtn{
+ border:0;
+ background:#2563eb;
+ color:white;
+ border-radius:7px;
+ padding:8px 10px;
+}
+#shopItems{
+ max-height:55vh;
+ overflow:auto;
+}
+</style>
+</head>
+
+<body>
+<div id="game">
+
+<div id="road">
+ <div id="roadLines"></div>
+</div>
+
+<div id="questionBox">
+ <div id="question">Press Start to Play!</div>
+ <div id="answers"></div>
+</div>
+
+<div id="coinBox">🪙 Coins: <span id="coins">0</span></div>
+<button id="shop">🚗 CAR SHOP</button>
+
+<div id="player">
+ <div class="window"></div>
+</div>
+
+<div id="startScreen">
+ <div class="panel">
+  <h1>🏁 Maths Racing Adventure</h1>
+  <p>Answer Maths questions and collect coins!</p>
+  <p>Correct answer = 20 coins</p>
+  <button class="mainBtn" id="startBtn">START RACE</button>
+ </div>
+</div>
+
+<div id="resultScreen">
+ <div class="panel">
+  <h1>🏆 Race Completed!</h1>
+  <h3 id="resultText"></h3>
+  <p id="coinResult"></p>
+  <p id="totalResult"></p>
+  <button class="mainBtn" id="againBtn">RACE AGAIN</button>
+  <button class="mainBtn" id="resultShopBtn">CAR SHOP</button>
+ </div>
+</div>
+
+<div id="shopScreen">
+ <div class="panel">
+  <h2>🚗 CAR SHOP</h2>
+  <p>Each new car costs 300 coins.</p>
+  <p>Available Coins: <b id="shopCoins">0</b></p>
+  <div id="shopItems"></div>
+  <button class="mainBtn" id="closeShop">CLOSE</button>
+ </div>
+</div>
+
+</div>
+
+<script>
+const questions=[
+ {q:"What is 5 × 6?",a:["25","30","35","40"],c:1},
+ {q:"What is 12 × 4?",a:["36","42","48","52"],c:2},
+ {q:"What is 100 ÷ 10?",a:["5","10","15","20"],c:1},
+ {q:"What is 15 + 25?",a:["35","40","45","50"],c:1},
+ {q:"What is 9 × 9?",a:["72","81","90","99"],c:1},
+ {q:"What is 144 ÷ 12?",a:["10","11","12","13"],c:2},
+ {q:"What is 25 × 4?",a:["50","75","100","125"],c:2},
+ {q:"What is 75 - 28?",a:["37","47","57","67"],c:1},
+ {q:"What is the square of 8?",a:["16","32","64","72"],c:2},
+ {q:"What is 2³?",a:["4","6","8","12"],c:2}
+];
+
+const cars=[
+ {name:"Blue Car",color:"#1688ff"},
+ {name:"Red Car",color:"#ef4444"},
+ {name:"Gold Car",color:"#facc15"},
+ {name:"Green Car",color:"#22c55e"},
+ {name:"Purple Car",color:"#a855f7"},
+ {name:"Black Car",color:"#111827"},
+ {name:"White Car",color:"#f8fafc"},
+ {name:"Orange Car",color:"#f97316"},
+ {name:"Pink Car",color:"#ec4899"},
+ {name:"Cyan Car",color:"#06b6d4"}
+];
+
+let coins=Number(localStorage.getItem("raceCoins")||0);
+let owned=JSON.parse(localStorage.getItem("raceCars")||'["Blue Car"]');
+let selected=localStorage.getItem("raceCar")||"Blue Car";
+let current=0,correct=0,wrong=0,earned=0,locked=false;
+let decorationTimer=null;
+let speedBoostTimer=null;
+
+const game=document.getElementById("game");
+const player=document.getElementById("player");
+
+function saveData(){
+ localStorage.setItem("raceCoins",coins);
+ localStorage.setItem("raceCars",JSON.stringify(owned));
+ localStorage.setItem("raceCar",selected);
+}
+
+function updateCoins(){
+ document.getElementById("coins").textContent=coins;
+ document.getElementById("shopCoins").textContent=coins;
+}
+
+function applyCar(){
+ const car=cars.find(x=>x.name===selected);
+ if(car)player.style.background=car.color;
+}
+
+/* SPEED BOOST FUNCTION */
+function activateSpeedBoost(){
+ clearTimeout(speedBoostTimer);
+
+ game.classList.add("speedBoost");
+
+ speedBoostTimer=setTimeout(()=>{
+  game.classList.remove("speedBoost");
+  speedBoostTimer=null;
+ },1500);
+}
+
+function stopSpeedBoost(){
+ clearTimeout(speedBoostTimer);
+ speedBoostTimer=null;
+ game.classList.remove("speedBoost");
+}
+
+function startGame(){
+ stopSpeedBoost();
+
+ current=0;
+ correct=0;
+ wrong=0;
+ earned=0;
+ locked=false;
+
+ document.getElementById("startScreen").style.display="none";
+ document.getElementById("resultScreen").style.display="none";
+
+ game.classList.add("moving");
+
+ applyCar();
+ startDecorations();
+ showQuestion();
+}
+
+function showQuestion(){
+ locked=false;
+
+ if(current>=questions.length){
+  finishGame();
+  return;
+ }
+
+ const q=questions[current];
+
+ document.getElementById("question").textContent=
+  "Question "+(current+1)+"/10: "+q.q;
+
+ const box=document.getElementById("answers");
+ box.innerHTML="";
+
+ q.a.forEach((answer,index)=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=answer;
+  btn.addEventListener("click",()=>chooseAnswer(index));
+  box.appendChild(btn);
+ });
+}
+
+function chooseAnswer(index){
+ if(locked)return;
+
+ locked=true;
+
+ const q=questions[current];
+ const buttons=document.querySelectorAll(".answer");
+
+ buttons.forEach(b=>b.disabled=true);
+
+ if(index===q.c){
+  correct++;
+  coins+=20;
+  earned+=20;
+
+  buttons[index].style.background="#16a34a";
+
+  /* RIGHT ANSWER = CAR SPEED BOOST */
+  activateSpeedBoost();
+
+ }else{
+  wrong++;
+  buttons[index].style.background="#dc2626";
+  buttons[q.c].style.background="#16a34a";
+ }
+
+ saveData();
+ updateCoins();
+
+ setTimeout(()=>{
+  current++;
+  showQuestion();
+ },900);
+}
+
+function finishGame(){
+ stopSpeedBoost();
+
+ game.classList.remove("moving");
+
+ stopDecorations();
+
+ document.getElementById("question").textContent="Race Completed!";
+ document.getElementById("answers").innerHTML="";
+
+ document.getElementById("resultText").textContent=
+  "Correct: "+correct+" | Wrong: "+wrong;
+
+ document.getElementById("coinResult").textContent=
+  "Coins Earned: "+earned;
+
+ document.getElementById("totalResult").textContent=
+  "Total Coins: "+coins;
+
+ document.getElementById("resultScreen").style.display="flex";
+}
+
+function openShop(){
+ document.getElementById("shopScreen").style.display="flex";
+ buildShop();
+}
+
+function buildShop(){
+ const list=document.getElementById("shopItems");
+ list.innerHTML="";
+
+ cars.forEach(car=>{
+  const item=document.createElement("div");
+  item.className="carItem";
+
+  const preview=document.createElement("div");
+  preview.className="carPreview";
+  preview.style.background=car.color;
+
+  const name=document.createElement("b");
+  name.textContent=car.name;
+
+  const btn=document.createElement("button");
+  btn.className="buyBtn";
+
+  if(selected===car.name){
+   btn.textContent="Selected";
+   btn.disabled=true;
+
+  }else if(owned.includes(car.name)){
+   btn.textContent="Select";
+
+   btn.onclick=()=>{
+    selected=car.name;
+    saveData();
+    applyCar();
+    buildShop();
+   };
+
+  }else{
+   btn.textContent="Buy 300 🪙";
+
+   btn.onclick=()=>{
+    if(coins<300){
+     alert("Not enough coins! Play more races.");
+     return;
+    }
+
+    coins-=300;
+    owned.push(car.name);
+    selected=car.name;
+
+    saveData();
+    updateCoins();
+    applyCar();
+    buildShop();
+   };
+  }
+
+  item.append(preview,name,btn);
+  list.appendChild(item);
+ });
+}
+
+function startDecorations(){
+ stopDecorations();
+
+ decorationTimer=setInterval(()=>{
+  const tree=document.createElement("div");
+
+  tree.className="tree";
+  tree.textContent=Math.random()>.5?"🌳":"🌲";
+  tree.style.left=Math.random()>.5?"2%":"87%";
+  tree.style.animationDuration=(2.5+Math.random()*2)+"s";
+
+  game.appendChild(tree);
+
+  setTimeout(()=>tree.remove(),5000);
+ },900);
+}
+
+function stopDecorations(){
+ if(decorationTimer)clearInterval(decorationTimer);
+ decorationTimer=null;
+
+ document.querySelectorAll(".tree").forEach(t=>t.remove());
+}
+
+document.getElementById("startBtn").addEventListener("click",startGame);
+document.getElementById("againBtn").addEventListener("click",startGame);
+document.getElementById("shop").addEventListener("click",openShop);
+document.getElementById("resultShopBtn").addEventListener("click",openShop);
+
+document.getElementById("closeShop").addEventListener("click",()=>{
+ document.getElementById("shopScreen").style.display="none";
+});
+
+updateCoins();
+applyCar();
+</script>
+</body>
+</html>
