@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZPH SCHOOL - Rewards</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:18px;
+ font-family:Arial,sans-serif;
+ background:#171717;
+ color:white;
+}
+.container{max-width:650px;margin:auto}
+header{text-align:center;padding:22px 10px}
+header h1{color:#F6CA62}
+header p{color:#ddd}
+.card{
+ background:#252525;
+ border:1px solid #80652c;
+ border-radius:14px;
+ padding:20px;
+ margin:16px 0;
+}
+.card h2{color:#F6CA62;margin-top:0}
+.card p{color:#ddd;line-height:1.7}
+.balance{text-align:center}
+.balance strong{
+ display:block;
+ font-size:38px;
+ color:#F6CA62;
+ margin:12px;
+}
+button,.back{
+ display:inline-block;
+ border:0;
+ background:#D5A83C;
+ color:#171717;
+ padding:13px 18px;
+ border-radius:8px;
+ font-weight:bold;
+ text-decoration:none;
+ cursor:pointer;
+ margin-top:10px;
+}
+button:disabled{background:#777;color:white}
+.reward{color:#4ade80!important;font-weight:bold}
+footer{text-align:center;color:#aaa;margin:25px 0}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<h1>🎁 ZPH SCHOOL REWARDS</h1>
+<p>Learn • Play • Earn Coins</p>
+</header>
+
+<div class="card balance">
+<h2>🪙 YOUR COINS BALANCE</h2>
+<strong id="coins">0</strong>
+<p>Your learning rewards wallet</p>
+</div>
+
+<div class="card">
+<h2>🎁 Daily Reward</h2>
+<p>Visit every day and collect your free reward.</p>
+<p class="reward">+100 Coins Every Day</p>
+<button id="dailyButton" onclick="claimDaily()">CLAIM 100 COINS</button>
+<p id="dailyMessage"></p>
+</div>
+
+<div class="card">
+<h2>🎮 1. Play Educational Games</h2>
+<p>Play Maths Tables Adventure and Maths Racing Adventure.</p>
+<p class="reward">Earn coins through eligible game challenges.</p>
+</div>
+
+<div class="card">
+<h2>📝 2. Complete Class Tests</h2>
+<p>1. Select your class.</p>
+<p>2. Choose a subject and test.</p>
+<p>3. Answer the questions.</p>
+<p>4. Complete the test to earn eligible rewards.</p>
+<p class="reward">Example reward: 100 Coins per eligible test.</p>
+</div>
+
+<div class="card">
+<h2>📅 3. Complete Daily Tasks</h2>
+<p>📚 Complete a lesson.</p>
+<p>✏️ Practise Maths.</p>
+<p>🔬 Practise Science.</p>
+<p>🌍 Learn Social Studies.</p>
+<p class="reward">Earn coins for eligible completed tasks.</p>
+</div>
+
+<div class="card">
+<h2>👑 4. Unlock Gold Royal Theme</h2>
+<p>Collect 1,000 coins to unlock the Gold Royal theme.</p>
+<p class="reward">Unlock cost: 1,000 Coins</p>
+</div>
+
+<center>
+<a class="back" href="index.html">← BACK TO HOME</a>
+</center>
+
+<footer>
+ZPH SCHOOL MABAGAM<br>
+Learn Today • Lead Tomorrow
+</footer>
+</div>
+
+<script>
+const COIN_KEY="zph_school_coins";
+const DAILY_KEY="zph_daily_reward_date";
+
+let coins=Number(localStorage.getItem(COIN_KEY))||0;
+
+function updateCoins(){
+ document.getElementById("coins").textContent=coins;
+}
+
+function updateDaily(){
+ const today=new Date().toLocaleDateString("en-CA");
+ const claimed=localStorage.getItem(DAILY_KEY);
+ const btn=document.getElementById("dailyButton");
+
+ if(claimed===today){
+  btn.disabled=true;
+  btn.textContent="REWARD COLLECTED ✓";
+  document.getElementById("dailyMessage").textContent=
+   "You have already collected today's reward.";
+ }else{
+  btn.disabled=false;
+  btn.textContent="CLAIM 100 COINS";
+ }
+}
+
+function claimDaily(){
+ const today=new Date().toLocaleDateString("en-CA");
+
+ if(localStorage.getItem(DAILY_KEY)===today){
+  updateDaily();
+  return;
+ }
+
+ coins+=100;
+ localStorage.setItem(COIN_KEY,coins);
+ localStorage.setItem(DAILY_KEY,today);
+
+ updateCoins();
+ updateDaily();
+
+ document.getElementById("dailyMessage").textContent=
+  "Congratulations! 100 coins added!";
+}
+
+updateCoins();
+updateDaily();
+</script>
+</body>
+</html>
