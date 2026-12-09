@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZPH SCHOOL - Themes</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#171717;
+ --header:#101010;
+ --card:#252525;
+ --accent:#F6CA62;
+ --border:#80652c;
+}
+body{
+ margin:0;
+ padding:18px;
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:white;
+ transition:.3s;
+}
+.container{max-width:700px;margin:auto}
+header{text-align:center;padding:20px}
+header h1{color:var(--accent)}
+.balance,.theme-card{
+ background:var(--card);
+ border:2px solid var(--border);
+ border-radius:14px;
+ padding:18px;
+ text-align:center;
+ margin:15px 0;
+}
+.balance{color:var(--accent);font-size:21px}
+h2{text-align:center;color:var(--accent);margin-top:28px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.theme-card{margin:0}
+.preview{
+ width:65px;height:65px;border-radius:50%;
+ margin:0 auto 12px;border:3px solid white;
+}
+.theme-card h3{margin:8px 0}
+.theme-card p{color:#ccc;font-size:13px}
+button,.back{
+ display:inline-block;
+ border:0;
+ border-radius:8px;
+ padding:12px 15px;
+ margin-top:12px;
+ background:var(--accent);
+ color:#171717;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:active{transform:scale(.96)}
+.back{
+ text-decoration:none;
+ display:block;
+ width:max-content;
+ margin:25px auto;
+}
+.message{text-align:center;color:#4ade80;margin:18px 0}
+.gold{background:#171717}
+.blue{background:#075985}
+.green{background:#166534}
+.purple{background:#6b21a8}
+.pink{background:#be185d}
+.royal{background:linear-gradient(135deg,#ffd700,#8b6508)}
+@media(max-width:380px){
+ .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<h1>🎨 CHOOSE YOUR THEME</h1>
+<p>Customize Your ZPH SCHOOL Website</p>
+</header>
+
+<div class="balance">
+🪙 YOUR COINS: <span id="coins">0</span>
+</div>
+
+<h2>⭐ FREE THEMES</h2>
+<div class="grid">
+
+<div class="theme-card">
+<div class="preview gold"></div>
+<h3>Gold Theme</h3>
+<p>Free</p>
+<button onclick="selectTheme('gold')">APPLY</button>
+</div>
+
+<div class="theme-card">
+<div class="preview blue"></div>
+<h3>Blue Theme</h3>
+<p>Free</p>
+<button onclick="selectTheme('blue')">APPLY</button>
+</div>
+
+<div class="theme-card">
+<div class="preview green"></div>
+<h3>Green Theme</h3>
+<p>Free</p>
+<button onclick="selectTheme('green')">APPLY</button>
+</div>
+
+<div class="theme-card">
+<div class="preview purple"></div>
+<h3>Purple Theme</h3>
+<p>Free</p>
+<button onclick="selectTheme('purple')">APPLY</button>
+</div>
+
+<div class="theme-card">
+<div class="preview pink"></div>
+<h3>Pink Theme</h3>
+<p>Free</p>
+<button onclick="selectTheme('pink')">APPLY</button>
+</div>
+
+</div>
+
+<h2>👑 PREMIUM THEME</h2>
+<div class="theme-card">
+<div class="preview royal"></div>
+<h3>Gold Royal Theme</h3>
+<p>Unlock Cost: 1,000 Coins</p>
+<button onclick="unlockRoyal()">UNLOCK / APPLY</button>
+</div>
+
+<div class="message" id="message">Choose your favourite theme!</div>
+
+<a class="back" href="index.html">← BACK TO HOME</a>
+
+</div>
+
+<script>
+const COIN_KEY="zph_school_coins";
+const THEME_KEY="zph_selected_theme";
+const UNLOCK_KEY="zph_unlocked_themes";
+
+const themeColors={
+ gold:["#171717","#101010","#252525","#F6CA62","#80652c"],
+ blue:["#071b35","#061326","#102c4d","#38bdf8","#0284c7"],
+ green:["#102719","#081b10","#193b25","#4ade80","#15803d"],
+ purple:["#211432","#160d24","#34214c","#c4a1ff","#8b5cf6"],
+ pink:["#351426","#230b18","#4a1c35","#f9a8d4","#db2777"],
+ royal:["#19120a","#100b05","#302313","#ffd700","#b8860b"]
+};
+
+let coins=Number(localStorage.getItem(COIN_KEY))||0;
+
+function showCoins(){
+ document.getElementById("coins").textContent=coins;
+}
+
+function applyColors(name){
+ const c=themeColors[name];
+ if(!c)return;
+
+ const root=document.documentElement;
+ root.style.setProperty("--bg",c[0]);
+ root.style.setProperty("--header",c[1]);
+ root.style.setProperty("--card",c[2]);
+ root.style.setProperty("--accent",c[3]);
+ root.style.setProperty("--border",c[4]);
+
+ localStorage.setItem(THEME_KEY,name);
+ document.getElementById("message").textContent=
+ "✓ "+name.toUpperCase()+" THEME APPLIED!";
+}
+
+function selectTheme(name){
+ applyColors(name);
+}
+
+function getUnlocked(){
+ try{
+  return JSON.parse(localStorage.getItem(UNLOCK_KEY))||[];
+ }catch(e){
+  return [];
+ }
+}
+
+function unlockRoyal(){
+ let unlocked=getUnlocked();
+
+ if(!unlocked.includes("royal")){
+  if(coins<1000){
+   document.getElementById("message").textContent=
+   "Not enough coins! You need 1,000 coins.";
+   return;
+  }
+
+  if(!confirm("Spend 1,000 coins to unlock Gold Royal?"))return;
+
+  coins-=1000;
+  localStorage.setItem(COIN_KEY,String(coins));
+
+  unlocked.push("royal");
+  localStorage.setItem(UNLOCK_KEY,JSON.stringify(unlocked));
+ }
+
+ showCoins();
+ applyColors("royal");
+}
+
+function loadSavedTheme(){
+ let name=localStorage.getItem(THEME_KEY)||"gold";
+ let unlocked=getUnlocked();
+
+ if(name==="royal" && !unlocked.includes("royal")){
+  name="gold";
+ }
+ applyColors(name);
+ document.getElementById("message").textContent=
+ "Your saved theme: "+name.toUpperCase();
+}
+
+showCoins();
+loadSavedTheme();
+</script>
+
+</body>
+</html>
