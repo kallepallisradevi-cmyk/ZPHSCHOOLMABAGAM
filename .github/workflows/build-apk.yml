@@ -34,7 +34,7 @@ jobs:
           npm install
           npm install --no-save @capacitor/assets@4.0.0
 
-      - name: Prepare website files
+      - name: Prepare app files
         run: |
           mkdir -p www
           rsync -av ./ www/ \
@@ -47,6 +47,12 @@ jobs:
             --exclude='capacitor.config.*' \
             --exclude='.gitignore' \
             --exclude='README*'
+
+          test -f www/index.html
+          test -f www/app.html
+
+          cp www/index.html www/website.html
+          cp www/app.html www/index.html
 
       - name: Prepare app icon and splash
         run: |
