@@ -32,7 +32,7 @@ jobs:
       - name: Install dependencies
         run: |
           npm install
-          npm install --no-save @capacitor/assets@^4.0.0
+          npm install --no-save @capacitor/assets@4.0.0
 
       - name: Prepare website files
         run: |
@@ -57,17 +57,20 @@ jobs:
 
           folder = Path("assets")
 
-          icon = Image.open(
-              folder / "zph-school-mabgam-icon-1.png"
-          ).convert("RGBA")
-          icon.resize((1024, 1024), Image.Resampling.LANCZOS).save(
-              folder / "icon-only.png"
-          )
+          icon_path = folder / "icon.png"
+          splash_path = folder / "splash.png"
 
-          splash = Image.open(
-              folder / "zph-school-mabgam-splash(1).png"
-          ).convert("RGB")
+          if not icon_path.exists():
+              raise FileNotFoundError("assets/icon.png not found")
 
+          if not splash_path.exists():
+              raise FileNotFoundError("assets/splash.png not found")
+
+          icon = Image.open(icon_path).convert("RGBA")
+          icon = icon.resize((1024, 1024), Image.Resampling.LANCZOS)
+          icon.save(folder / "icon-only.png")
+
+          splash = Image.open(splash_path).convert("RGB")
           splash = ImageOps.contain(
               splash, (2450, 2450), Image.Resampling.LANCZOS
           )
@@ -106,4 +109,3 @@ jobs:
           path: output/ZPH-SCHOOL-MABGAM.apk
           if-no-files-found: error
           retention-days: 30
-
