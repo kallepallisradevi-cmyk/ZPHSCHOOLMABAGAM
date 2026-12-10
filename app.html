@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152f">
+<title>ZPH SCHOOL MABGAM APP</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#07152f;
+ color:#fff;
+ min-height:100vh;
+ padding-bottom:85px;
+}
+header{
+ padding:22px 18px;
+ background:linear-gradient(135deg,#06112a,#102c5c);
+ border-bottom:1px solid #c9a64c;
+}
+.brand{color:#e8c66b;font-size:12px;letter-spacing:2px}
+header h1{font-size:22px;margin-top:8px}
+header p{font-size:12px;color:#bdc9dc;margin-top:6px}
+.container{padding:18px;max-width:750px;margin:auto}
+.welcome{
+ background:linear-gradient(135deg,#12366e,#091b3c);
+ border:1px solid #c9a64c;
+ border-radius:18px;
+ padding:22px;
+ margin-bottom:20px;
+}
+.welcome small{color:#e8c66b}
+.welcome h2{font-size:23px;margin:10px 0}
+.welcome p{font-size:13px;color:#cbd5e1}
+.section-title{font-size:18px;margin:22px 0 14px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.subject{
+ min-height:105px;
+ border:1px solid #29446e;
+ background:#102448;
+ border-radius:15px;
+ color:white;
+ padding:15px 10px;
+ text-align:left;
+ cursor:pointer;
+}
+.subject:active{transform:scale(.97)}
+.subject .emoji{font-size:27px}
+.subject h3{font-size:15px;margin-top:9px}
+.subject p{font-size:11px;color:#b9c8dc;margin-top:5px}
+.gold{color:#e8c66b}
+.quick{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.quick button{
+ padding:16px 10px;
+ background:#142d52;
+ border:1px solid #34547f;
+ color:white;
+ border-radius:13px;
+ font-size:14px;
+ cursor:pointer;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin-top:15px;
+}
+.stat{
+ background:#102448;
+ border:1px solid #29446e;
+ padding:15px;
+ border-radius:13px;
+}
+.stat strong{display:block;color:#e8c66b;font-size:22px}
+.stat span{font-size:12px;color:#cbd5e1}
+.viewer{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:#07152f;
+}
+.viewer-head{
+ height:60px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:10px 14px;
+ background:#102448;
+ border-bottom:1px solid #c9a64c;
+}
+.viewer-head button{
+ background:#e8c66b;
+ color:#07152f;
+ border:0;
+ border-radius:8px;
+ padding:9px 13px;
+ font-weight:bold;
+}
+#pageFrame{
+ width:100%;
+ height:calc(100% - 60px);
+ border:0;
+ background:white;
+}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ height:70px;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ background:#081a37;
+ border-top:1px solid #c9a64c;
+ z-index:5;
+}
+nav button{
+ background:none;
+ border:0;
+ color:#cbd5e1;
+ font-size:12px;
+ padding:10px;
+ cursor:pointer;
+}
+nav button span{display:block;font-size:21px;margin-bottom:4px}
+nav button.active{color:#e8c66b}
+footer{
+ text-align:center;
+ color:#8192ac;
+ font-size:11px;
+ padding:25px 10px;
+}
+@media(max-width:360px){
+ .container{padding:12px}
+ .subject h3{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand">ZPH SCHOOL MABGAM</div>
+ <h1>LEARNING APP</h1>
+ <p>Learn • Practice • Improve</p>
+</header>
+
+<main id="homeScreen" class="container">
+
+ <section class="welcome">
+  <small>WELCOME STUDENT</small>
+  <h2 id="welcomeName">Hello, Student!</h2>
+  <p>Your learning journey starts here. Choose a subject and start learning.</p>
+ </section>
+
+ <h2 class="section-title">Your Dashboard</h2>
+
+ <section class="stats">
+  <div class="stat">
+   <strong id="coinCount">0</strong>
+   <span>Available Coins</span>
+  </div>
+  <div class="stat">
+   <strong>10+</strong>
+   <span>Learning Subjects</span>
+  </div>
+ </section>
+
+ <h2 class="section-title">Knowledge Quiz</h2>
+ <section class="grid" id="homeSubjects"></section>
+
+ <h2 class="section-title">Quick Access</h2>
+ <section class="quick">
+  <button data-page="website.html#classes">📚 All Classes</button>
+  <button data-page="rewards.html">🎁 Daily Rewards</button>
+  <button data-page="themes.html">🎨 Themes</button>
+  <button data-page="maths-tables-game.html">🎮 Maths Game</button>
+ </section>
+
+ <footer>ZPH SCHOOL MABGAM<br>Learning Website & App</footer>
+</main>
+
+<main id="learnScreen" class="container" hidden>
+ <h2 class="section-title">All Subjects</h2>
+ <section class="grid" id="learnSubjects"></section>
+</main>
+
+<main id="profileScreen" class="container" hidden>
+ <h2 class="section-title">Student Profile</h2>
+ <section class="welcome">
+  <small>YOUR PROFILE</small>
+  <h2 id="profileName">Student</h2>
+  <p>ZPH SCHOOL MABGAM</p>
+ </section>
+ <button class="quick" id="changeName" style="width:100%;padding:15px;color:white;background:#142d52;border:1px solid #c9a64c;border-radius:12px">
+  Edit Student Name
+ </button>
+</main>
+
+<div class="viewer" id="viewer">
+ <div class="viewer-head">
+  <button id="backButton">← Back</button>
+  <strong id="viewerTitle">Learning</strong>
+  <button id="homeButton">Home</button>
+ </div>
+ <iframe id="pageFrame" title="Learning pages"></iframe>
+</div>
+
+<nav>
+ <button class="active" data-tab="home"><span>⌂</span>Home</button>
+ <button data-tab="learn"><span>📚</span>Learn</button>
+ <button data-tab="profile"><span>👤</span>Profile</button>
+</nav>
+
+<script>
+const subjects=[
+ {name:"Biology",emoji:"🧬",desc:"Science learning"},
+ {name:"Geography",emoji:"🌍",desc:"Earth and places"},
+ {name:"Mathematics",emoji:"📐",desc:"Maths practice"},
+ {name:"Artificial Intelligence",emoji:"🤖",desc:"AI learning"},
+ {name:"Economics",emoji:"📊",desc:"Economics lessons"},
+ {name:"Physics",emoji:"⚡",desc:"Science learning"},
+ {name:"Chemistry",emoji:"🧪",desc:"Chemistry lessons"},
+ {name:"Civics",emoji:"⚖️",desc:"Political science"},
+ {name:"History",emoji:"🏛️",desc:"Past and events"},
+ {name:"English Grammar",emoji:"📖",desc:"English practice"}
+];
+
+const homeSubjects=document.getElementById("homeSubjects");
+const learnSubjects=document.getElementById("learnSubjects");
+
+function createSubjectCards(){
+ const html=subjects.map(s=>`
+  <button class="subject" data-subject="${s.name}">
+   <div class="emoji">${s.emoji}</div>
+   <h3>${s.name}</h3>
+   <p>${s.desc}</p>
+  </button>
+ `).join("");
+ homeSubjects.innerHTML=html;
+ learnSubjects.innerHTML=html;
+}
+createSubjectCards();
+
+function updateStudent(){
+ let name=localStorage.getItem("zph_student_name");
+ if(!name){
+  name=prompt("Enter your full name:");
+  if(name && name.trim()){
+   localStorage.setItem("zph_student_name",name.trim());
+  }else{
+   name="Student";
+  }
+ }
+ document.getElementById("welcomeName").textContent="Hello, "+name+"!";
+ document.getElementById("profileName").textContent=name;
+}
+updateStudent();
+
+function updateCoins(){
+ const coins=localStorage.getItem("zph_school_coins")||"0";
+ document.getElementById("coinCount").textContent=coins;
+}
+updateCoins();
+
+function showTab(tab){
+ document.getElementById("homeScreen").hidden=tab!=="home";
+ document.getElementById("learnScreen").hidden=tab!=="learn";
+ document.getElementById("profileScreen").hidden=tab!=="profile";
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.tab===tab);
+ });
+ updateCoins();
+}
+
+function openPage(url,title){
+ document.getElementById("viewerTitle").textContent=title||"Learning";
+ document.getElementById("pageFrame").src=url;
+ document.getElementById("viewer").style.display="block";
+}
+
+function closePage(){
+ document.getElementById("viewer").style.display="none";
+ document.getElementById("pageFrame").src="about:blank";
+}
+
+document.addEventListener("click",function(e){
+ const subject=e.target.closest("[data-subject]");
+ if(subject){
+  openPage("website.html#classes",subject.dataset.subject+" - Choose Class");
+  return;
+ }
+
+ const page=e.target.closest("[data-page]");
+ if(page){
+  openPage(page.dataset.page,"Learning");
+  return;
+ }
+
+ const tab=e.target.closest("[data-tab]");
+ if(tab){
+  showTab(tab.dataset.tab);
+ }
+});
+
+document.getElementById("backButton").addEventListener("click",closePage);
+document.getElementById("homeButton").addEventListener("click",closePage);
+
+document.getElementById("changeName").addEventListener("click",function(){
+ const oldName=localStorage.getItem("zph_student_name")||"";
+ const newName=prompt("Enter your full name:",oldName);
+ if(newName && newName.trim()){
+  localStorage.setItem("zph_student_name",newName.trim());
+  updateStudent();
+ }
+});
+
+window.addEventListener("pageshow",updateCoins);
+</script>
+
+</body>
+</html>
