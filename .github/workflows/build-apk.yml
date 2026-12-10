@@ -29,8 +29,10 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Install Capacitor
-        run: npm install
+      - name: Install dependencies
+        run: |
+          npm install
+          npm install --no-save @capacitor/assets@^4.0.0
 
       - name: Prepare website files
         run: |
@@ -46,10 +48,44 @@ jobs:
             --exclude='.gitignore' \
             --exclude='README*'
 
+      - name: Prepare app icon and splash
+        run: |
+          pip install pillow
+          python3 - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+
+          folder = Path("assets")
+
+          icon = Image.open(
+              folder / "zph-school-mabgam-icon-1.png"
+          ).convert("RGBA")
+          icon.resize((1024, 1024), Image.Resampling.LANCZOS).save(
+              folder / "icon-only.png"
+          )
+
+          splash = Image.open(
+              folder / "zph-school-mabgam-splash(1).png"
+          ).convert("RGB")
+
+          splash = ImageOps.contain(
+              splash, (2450, 2450), Image.Resampling.LANCZOS
+          )
+
+          canvas = Image.new("RGB", (2732, 2732), (10, 35, 95))
+          x = (2732 - splash.width) // 2
+          y = (2732 - splash.height) // 2
+          canvas.paste(splash, (x, y))
+          canvas.save(folder / "splash.png")
+          PY
+
       - name: Create Android project
         run: npx cap add android
 
-      - name: Sync website
+      - name: Generate Android icon and splash
+        run: npx @capacitor/assets generate --android
+
+      - name: Sync Android project
         run: npx cap sync android
 
       - name: Build APK
@@ -70,3 +106,4 @@ jobs:
           path: output/ZPH-SCHOOL-MABGAM.apk
           if-no-files-found: error
           retention-days: 30
+
