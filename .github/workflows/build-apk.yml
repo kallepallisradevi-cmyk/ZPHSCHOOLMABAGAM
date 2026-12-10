@@ -1,0 +1,72 @@
+
+name: Build ZPH SCHOOL MABGAM APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Capacitor
+        run: npm install
+
+      - name: Prepare website files
+        run: |
+          mkdir -p www
+          rsync -av ./ www/ \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='node_modules/' \
+            --exclude='android/' \
+            --exclude='www/' \
+            --exclude='package*.json' \
+            --exclude='capacitor.config.*' \
+            --exclude='.gitignore' \
+            --exclude='README*'
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Sync website
+        run: npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Prepare APK
+        run: |
+          mkdir -p output
+          cp android/app/build/outputs/apk/debug/app-debug.apk output/ZPH-SCHOOL-MABGAM.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZPH-SCHOOL-MABGAM-APK
+          path: output/ZPH-SCHOOL-MABGAM.apk
+          if-no-files-found: error
+          retention-days: 30
