@@ -1,0 +1,8 @@
+{
+  "appId": "com.zphschoolmabgam.learning",
+  "appName": "ZPH SCHOOL MABGAM",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
