@@ -1,0 +1,17 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#171717"/>
+  <rect x="18" y="18" width="476" height="476" rx="85"
+        fill="none" stroke="#D5A83C" stroke-width="16"/>
+  <path d="M100 190 L256 105 L412 190 L256 275 Z"
+        fill="#F6CA62"/>
+  <path d="M145 220 V310 Q256 390 367 310 V220"
+        fill="none" stroke="#F6CA62" stroke-width="22"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M412 190 V300" stroke="#F6CA62" stroke-width="18"
+        stroke-linecap="round"/>
+  <circle cx="412" cy="325" r="17" fill="#F6CA62"/>
+  <text x="256" y="445" text-anchor="middle"
+        font-family="Arial,sans-serif" font-size="48"
+        font-weight="bold" fill="#F6CA62">ZPH</text>
+</svg>
